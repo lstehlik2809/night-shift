@@ -1,4 +1,4 @@
-"""Night Shift 2.0 browser regression test. Contains spoilers."""
+"""Night Shift 2.1 browser regression test. Contains spoilers."""
 import os
 import subprocess
 import sys
@@ -63,13 +63,17 @@ with sync_playwright() as pw:
     def board():
         click("board", "check")
         expect(page.locator("#warning")).to_be_visible()
-        click(*(["plus-day"]*4), "plus-night", "plus-night", "check")
+        click(*(["plus-day"]*4), "check")
+        expect(page.locator("#warning")).to_contain_text("Day is right")
+        click("plus-night", "plus-night", "check")
 
     def files():
         click("files", "badge-14", "check")
         expect(page.locator("#warning")).to_be_visible()
         check_layout("files")
-        click("badge-14", "badge-18", "badge-39", "badge-58", "check")
+        click("badge-14", "slip-1", "slip-6", "badge-18", "check")
+        expect(page.locator("#warning")).to_contain_text("no slip")
+        click("badge-39", "badge-58", "check")
         expect(page.locator(".correction")).to_contain_text("3 resigned")
 
     def phone(response):
@@ -82,7 +86,7 @@ with sync_playwright() as pw:
         click("reply-"+response, "close")
         assert state()["reply"] == response
 
-    expect(page).to_have_title("Night Shift 2.0 · A People Analytics Escape Room")
+    expect(page).to_have_title("Night Shift 2.1 · A People Analytics Escape Room")
     expect(page.locator("h1 img")).to_have_attribute("alt", "Night Shift")
     check_layout("home")
     screen(390, 844)
@@ -111,10 +115,12 @@ with sync_playwright() as pw:
     phone("private")
     click("door")
     page.keyboard.type("8800")
-    click("file", "shortcut")
+    click("file")
+    expect(page.locator('[data-do="shortcut"]')).to_have_text("Sign the false count")
+    click("shortcut")
     expect(page.locator(".ending h1")).to_have_text("You caught the train.")
     click("later")
-    expect(page.locator(".ending h1")).to_have_text("Five familiar faces.")
+    expect(page.locator(".ending h1")).to_have_text("Your name is on the report.")
     click("resume")
     page.reload()
     screen(1440, 900)
@@ -127,8 +133,8 @@ with sync_playwright() as pw:
     click("correct-open", "close", "crt", "split", "minus-harbor")
     expect(page.locator("#harbor")).to_have_text("-5 pts")
     click("plus-harbor", "plus-harbor", "plus-harbor", "plus-hill", "plus-hill",
-          "check", "simulate", "batch")
-    expect(page.locator("#draw")).to_contain_text("101")
+          "check", "simulate", "predict-1", "batch")
+    expect(page.locator("#draw")).to_contain_text("200")
     assert page.locator(".ticks i").count() == 80
     check_layout("simulation")
     click("simback", "door", "recall")
@@ -159,7 +165,7 @@ with sync_playwright() as pw:
                 if key not in state()["pins"]:
                     click("pin-"+key)
             click("defend")
-            objections.add(page.locator(".letter p").inner_text())
+            objections.add(page.locator(".letter p").last.inner_text())
             if (a,b) != ("phone", "crt"):
                 click("edit")
         click("insist" if plan == "test" else "send", "later")
@@ -172,7 +178,7 @@ with sync_playwright() as pw:
         click("close")
         if plan != "relief":
             click("decide")
-    assert len(objections) == 6
+    assert len(objections) == 9
     page.reload()
     click("start")
     expect(page.locator(".ending h1")).to_have_text(endings["relief"])

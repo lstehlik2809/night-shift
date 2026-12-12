@@ -24,9 +24,11 @@ Claude Opus 5.5 reviewed the original Night Shift (commit `cc50dd4`). Its centra
 
 Luděk selected the direction for the revision. The coding assistant implemented and tested the revised game. OpenAI image generation added the dawn platform scene. Mid-game calls, marked transfer slips, the amended roster, the handover keypad, the evidence you send and the 30-day follow-up all grew out of the review. The untimed format remains so groups can pause to disagree.
 
+Gemini Neon reviewed the multilingual Night Shift 2.0 (commit `1fa9ccf`). It identified inconsistent objections, misleading hints, missing answers after reloading solved records, and problems with localization and small screens. The review inspired several features in 2.1, including the changing morning brief, interactive transfer slips, the one-slot experiment and a second possible future for the same decision. Luděk chose the changes to pursue. OpenAI’s coding assistant checked the review against the source, implemented the changes in five languages and ran browser tests.
+
 ## Technical choices and privacy
 
-Everything runs in a static page. The browser saves your initial choice, solved puzzles, calls, hints, report status, selected evidence and ending under `northline.night.v2` when local storage is available. The new case starts fresh. It leaves v1 saves untouched. The notebook keeps your findings even when you reopen the case after a hasty departure. The game has no analytics scripts, form submissions, model calls or backend. GitHub Pages receives ordinary requests for static files and [logs visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Sharing uses your device’s clipboard or share sheet. No answers travel in the link.
+Everything runs in a static page. The browser saves your initial choice, solved puzzles, calls, hints, report status, selected evidence and ending under `northline.night.v2` when local storage is available. Version 2.1 reuses the 2.0 save and leaves v1 saves untouched. The extra experiments do not change the evidence. Language selection travels in the URL. The notebook keeps your findings even when you reopen the case after a hasty departure. The game has no analytics scripts, form submissions, model calls or backend. GitHub Pages receives ordinary requests for static files and [logs visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Sharing uses your device’s clipboard or share sheet. No answers travel in the link.
 
 ## Facilitator notes with spoilers
 
@@ -39,7 +41,7 @@ Four of 20 day workers left that roster (20%). Eight of 80 night workers left th
 
 **Personnel files**
 
-The duplicate slip for 33 counts once. The void slip for 18 never took effect. IDs 14, 21, 33, 47 and 62 transferred. IDs 18, 39 and 58 resigned. The case assumes each person has one mutually exclusive outcome and the transfer list is complete. A real team would need to check dates, duplicates, coverage and access permissions before matching records. Night resignations were 3/80, or 3.75% of the starting crew. The day resignation count could be anywhere from zero to four. Leave the ranking blank until the day crew’s records arrive.
+Strike the copy of 33 and the void slip for 18 before identifying leavers. The original slip for 33 counts once. The void slip for 18 never took effect. IDs 14, 21, 33, 47 and 62 transferred. IDs 18, 39 and 58 resigned. The case assumes each person has one mutually exclusive outcome and the transfer list is complete. A real team would need to check dates, duplicates, coverage and access permissions before matching records. Night resignations were 3/80, or 3.75% of the starting crew. The day resignation count could be anywhere from zero to four. Leave the ranking blank until the day crew’s records arrive.
 
 **Desk phone**
 
@@ -51,20 +53,22 @@ Both groups have 10 unfilled shifts in 40. With early publication, 30 of 40 shif
 
 **Why run the month again?**
 
-The optional simulator draws 80 independent outcomes per month. Each relief slot has a 25% chance of going unfilled, regardless of notice or depot. The group sizes stay at 10 early and 30 late for Harbor, 30 early and 10 late for Hill. The screen counts months where both late rates exceed their respective early rates by at least ten percentage points. The comparison uses integer counts before rounding. Your observed frequency will vary.
+The optional simulator draws 80 independent outcomes per month. Within each depot, the model gives early and late slots the same probability of going unfilled. Harbor uses 7/40 (17.5%) and Hill uses 13/40 (32.5%). These are estimates pooled over notice periods from a single fictional month. The earlier uniform 25% model was a simpler illustration. Using different rates makes it easier to follow the same depots across the case and the simulation. The group sizes stay at 10 early and 30 late for Harbor, 30 early and 10 late for Hill. The screen counts months where both late rates exceed their respective early rates by at least ten percentage points. The comparison uses integer counts before rounding. After a prediction, the first run covers 100 months. The display shows the last month alongside the cumulative count. The exact chance of a match under these assumptions is about 8.88% per month. Your observed frequency will vary.
+
+The separate one-slot exercise changes Harbor early from 1/10 to 2/10 or Hill late from 4/10 to 3/10. Each removes the observed difference in that depot. The original data stays intact.
 
 This illustrates variation under one deliberately simple assumption. It gives no probability that the observed difference is due to chance, and no forecast for a policy change. Real crews share workloads, swap shifts and differ across depots. A small pilot can tell us whether a policy can be implemented. Measuring its effect may take many more independent observations.
 
 **Handover codes**
 
-Once two records have been checked, a player can use Jo’s draft, 8800, to catch the train. Signing it spends the fund on a blanket bonus. The partially amended 8860 still counts all eight as resignations and leads to the same decision. The epilogue lets players resume the investigation with their discoveries intact.
+Once two records have been checked, a player can use Jo’s draft, 8800, to catch the train. Signing it spends the fund on a blanket bonus. The partially amended 8860 still counts all eight as resignations and leads to the same decision. If the player has already checked the personnel files, Jo acknowledges the transfers before asking for a signature. Knowingly signing the wrong figure leads to a different conversation with Finance. The epilogue lets players resume the investigation with their discoveries intact.
 
 The corrected code is 8360. Eight positions need cover, three people resigned, and sixty of those still working nights had no opportunity to answer the survey. A corrected report requires all four investigations, an answer to Jo and a correction to the board. The terminal informs the recommendation about posting schedules.
 
 **The last call**
 
-Four plans and six possible pairs of evidence yield 24 combinations. The selected plan and attached evidence determine which concern Jo, Mara, Finance or the Harbor supervisor raises. The player can answer, change the evidence, change the plan or proceed without addressing the concern. Unresolved questions hold up renewal. The debrief records the decision actually sent, even if a player later experiments with another pairing.
+Four plans and six possible pairs of evidence yield 24 combinations. The selected plan and attached evidence determine which concern Jo, Mara, Finance or the Harbor supervisor raises. The caller also reacts to the earlier survey conversation. A request to identify an employee raises a confidentiality concern that the player can address before committing. The player can answer, change the evidence, change the plan or proceed without addressing the concern. Unresolved questions hold up renewal. The debrief records the decision actually sent, even if a player later experiments with another pairing.
 
-Paying a recurring bonus, booking immediate relief, piloting changes alone and arranging a one-night premium all have different consequences. Two questions matter. How do you cover Monday? How do you learn why people left? The five story endings are possibilities written for discussion. Comparing endings cannot identify a causal effect.
+Paying a recurring bonus, booking immediate relief, piloting changes alone and arranging a one-night premium all have different consequences. Two questions matter. How do you cover Monday? How do you learn why people left? The scripted endings are possibilities written for discussion. A second possible future holds the choice fixed while changing circumstances. Ask how much of a decision the team would defend with the information available at the time. Comparing endings cannot identify a causal effect.
 
 </details>

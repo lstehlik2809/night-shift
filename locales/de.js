@@ -37,7 +37,8 @@ messages.de = {
     "Achte auf die Stempel. Nicht jeder Vorgang wurde wirksam.",
   aDuplicateCountsOnceTheCancelled:
     "Doppelte Belege zählen nur einmal. Der Wechsel für Nummer 18 wurde storniert.",
-  markBadges1839And58: "Markiere die Nummern 18, 39 und 58.",
+  markBadges1839And58:
+    "Streiche den stornierten Beleg 18 und die Kopie 33. Markiere 18, 39 und 58.",
   deskPhone: "Telefon",
   onlyTheLateCrewHadA: "Nur wer später ging, konnte antworten",
   nineOfTenRepliesWerePositive:
@@ -79,7 +80,6 @@ messages.de = {
   actionNeeded: ", Aktion nötig",
   solved: ", gelöst",
   label3Quit5Moved: "3 gingen · 5 wechselten",
-  label4Clues: "/ 4 Hinweise",
   sendYourRecommendation: "Empfehlung senden",
   fileYourHandover: "Bericht abgeben",
   searchTheOffice: "Büro durchsuchen",
@@ -101,7 +101,7 @@ messages.de = {
   caseNotebook: "Fallnotizen",
   mondayNight: "Montagnacht",
   joNeedsEightPeopleForMonday:
-    "Jo braucht am Montag acht Leute und hat nur ein Budget. Dein erster Impuls war",
+    "Jo braucht am Montag acht Leute und hat nur ein Budget.",
   unrecorded: "keine Angabe",
   inspectThisObject: "Gegenstand ansehen",
   platformGate: "Bahnsteigtor",
@@ -199,7 +199,7 @@ messages.de = {
   howManyOfThe72Had: "Wie viele der 72 hatten keine Möglichkeit zu antworten?",
   noticeMakesNoDifference: "„Der Vorlauf spielt keine Rolle.“",
   harborSentThisVerdictWithLast:
-    "Das meldet Harbor zu den 80 Vertretungseinsätzen vom letzten Monat. Früh heißt mindestens eine Woche Vorlauf, spät weniger. Gibst du das frei?",
+    "Die Betriebsleitung urteilt so über 80 Vertretungen in Harbor und Hill im Vormonat. Früh heißt mindestens eine Woche vorher ausgeschrieben, spät heißt kürzer. Unterschreibst du das?",
   allSlots: "Gesamt",
   byDepot: "Nach Depot",
   howManyPercentagePointsHigherOr:
@@ -222,18 +222,15 @@ messages.de = {
     "Welche Quote ist in jeder Zeile höher? Positiv bedeutet mehr unbesetzte Einsätze bei später Ankündigung.",
   terminalSimulation: "Rechner / Simulation",
   supposeEveryReliefSlotHasThe:
-    "Jeder Einsatz bleibt mit 25 % Wahrscheinlichkeit unbesetzt. Der Vorlauf hat hier <b>keinen Einfluss</b>. Die Gruppengrößen beider Depots bleiben gleich.",
+    "Angenommen, der Vorlauf hat <b>keinen Einfluss</b>. Unabhängig voneinander bleiben Stellen in Harbor mit 17,5 % und in Hill mit 32,5 % Wahrscheinlichkeit offen. Schätzungen aus einem Monat.",
   anotherMonth: "Noch ein Monat",
   run100More: "100 weitere",
   howOftenIsTheLateRate:
-    "Wie oft liegt die späte Quote in beiden Depots mindestens 10 Punkte höher? Diese Modellwelt verrät uns nicht, wie groß der Effekt bei Northline ist.",
+    "Selbst ohne Wirkung kann dieser Abstand zufällig auftreten. Die Häufigkeit sagt uns nicht, ob frühere Pläne bei Northline helfen.",
   returnToTerminal: "Zurück zum Rechner",
   simulatedMonth: "Simulierter Monat",
   amberMarksAnUnfilledSlotGap:
     "Gelb bedeutet unbesetzt. Abstand = spät − früh.",
-  of: "von",
-  simulatedMonthsMatchedOrExceededThe:
-    "simulierten Monaten mit mindestens diesem Abstand in beiden Depots.",
   waitingForDispatch: "Warten auf die Leitstelle",
   theGateOpensWhenTheHandover:
     "Das Tor öffnet sich nach der Übergabe. Prüfe mindestens zwei Quellen, um die Leitung zu aktivieren.",
@@ -244,8 +241,6 @@ messages.de = {
   fileThisAndYouLlMake: "„Schick das ab, dann kriegst du den Zug.“",
   useYourRecordsOrFileThe:
     "Nutze deine Zahlen oder den Entwurf. Die letzten zwei Stellen geben an, wie viele Personen keinen Zugang zum Terminal hatten.",
-  joSOriginalDraftIsReady: "Jos Entwurf liegt vor. Vor der Korrektur bitte",
-  checkTheRemainingRecords: "die übrigen Quellen prüfen",
   nightGaps: "Offen",
   quit: "Gekündigt",
   excluded: "Ohne Zugang",
@@ -264,7 +259,6 @@ messages.de = {
     "Der Zug steht am Bahnsteig. Du kannst den Bericht noch zurückziehen.",
   signAndBoard: "Abzeichnen und einsteigen",
   keepInvestigating: "Weiter ermitteln",
-  beforeSigningACorrection: "vor der Korrektur.",
   aCorrectionNeedsAllFourChecks:
     "Eine Korrektur erfordert alle vier Prüfungen. Im Notizbuch siehst du, was fehlt.",
   aTransferStillLeavesAGap:
@@ -353,7 +347,7 @@ messages.de = {
     "Geben wir beiden Schichten bezahlte Zeit und einen vertraulichen Kanal. Nur Gruppenergebnisse weitergeben.",
   theHarborSupervisor: "Leitung von Harbor",
   wePostEarlyWhenWeAlready:
-    "Wir veröffentlichen früh, wenn die Besetzung schon steht. Verwechselst du Ursache und Wirkung?",
+    "Ich hänge den Plan früh aus, wenn ich schon weiß, wer kommt. Erklärt das den Unterschied?",
   thatCouldExplainTheGapTest:
     "Das könnte den Unterschied erklären. Testen wir vorab zugeteilte Fristen und erfassen kurzfristige Änderungen.",
   iNeedAnActualNumberFor:
@@ -366,7 +360,7 @@ messages.de = {
     "Nein. Ein Einsatz von zehn kann den Abstand aufheben. Wir brauchen einen fairen Vergleich mit mehr Diensten.",
   pickTwoEntriesFirst: "Wähle zuerst zwei Einträge.",
   conferenceLine2359: "Konferenz / 23:59",
-  oneObjection: "Ein Einwand",
+  oneObjection: "Das letzte Gespräch",
   replyAndCommit: "Antworten und bestätigen",
   standByTheOriginalBrief: "Beim Vorschlag bleiben",
   sendThePlanAndTheTwo: "Sende den Plan und beide Belege unverändert.",
@@ -401,7 +395,7 @@ messages.de = {
   inviteYourTeam: "Team einladen",
   printDebrief: "Auswertung drucken",
   eightNamesHaveVanishedFromA:
-    "Acht Namen fehlen im Nachtdienstplan. Würdest du eine Nachtprämie bewilligen? Spiele Night Shift 2.0, einen kostenlosen Escape Room für People Analytics. Plane 10–15 Minuten ein. Du brauchst weder Konto noch Statistikkenntnisse. Bring deine Empfehlung zum nächsten Teamtreffen mit.",
+    "Acht Namen fehlen im Nachtdienstplan. Würdest du eine Nachtprämie bewilligen? Spiele Night Shift 2.1, einen kostenlosen Escape Room für People Analytics. Plane 10–15 Minuten ein. Du brauchst weder Konto noch Statistikkenntnisse. Bring deine Empfehlung zum nächsten Teamtreffen mit.",
   shareNightShift: "Night Shift teilen",
   shareText:
     "Verschicke das Spiel oder teilt einen Bildschirm. Der Link enthält nur die Sprache. Spielstand, Entscheidungen und Antworten bleiben bei dir.",
@@ -415,14 +409,14 @@ messages.de = {
   copied: "Kopiert.",
   howToPlay: "Spielanleitung",
   howFirst:
-    "Du hast Dienst mit Bahnhofschefin Jo. Halte deinen ersten Impuls fest. Erkunde das Büro per Touch, Maus oder mit Tab und Eingabe. Goldene Rauten markieren die Objekte. Du kannst sie auch im Notizbuch öffnen.",
+    "Du hast Dienst mit Stationsleiterin Jo. Halte deinen ersten Impuls fest. Öffne markierte Objekte per Berührung, Maus oder Tab und Eingabe. Im Notizbuch siehst du die Änderungen an Jos Morgenbericht.",
   howNext:
     "Ein pulsierendes <b>!</b> zeigt neue Erkenntnisse an. Antworte Jo und berichtige den Plan. Das Tor erwartet vier Ziffern für die Übergabe. Welchen Zahlen vertraust du?",
   howLast:
     "Die Uhr läuft nur bei Entdeckungen weiter. Tipp hilft dir, Esc oder × schließt das Fenster. Dein Fortschritt bleibt auf diesem Gerät, wenn der Browser das Speichern erlaubt.",
   gotIt: "Verstanden",
   behindTheGame: "Hintergründe",
-  makingNightShift20: "So entstand Night Shift 2.0",
+  makingNightShift20: "So entstand Night Shift 2.1",
   aboutFirst:
     "Was macht ein People-Analytics-Team, wenn die Führungskraft die Zahlen schon für sich gedeutet hat? Luděk Stehlík wollte diese Frage gemeinsam im Spiel erkunden.",
   production: "Idee und KI-Unterstützung",
@@ -467,4 +461,94 @@ messages.de = {
     "Vergleicht den Entwurf mit euren Notizen. Welche Zahlen würdet ihr unterschreiben? Eine Person hat 30 Sekunden, um einen Vorschlag mit zwei Belegen zu verteidigen. Lasst die Teamvertretung einen Einwand vorbringen.",
   afterPlay:
     "Vergleicht die erste Abstimmung mit der Entscheidung am Ende. Was hat euch umgestimmt? Die Teamauswertung könnt ihr drucken oder als PDF speichern. Wählt eine Kennzahl aus eurem Arbeitsalltag. Wer prüft sie bis wann? Lasst persönliche Daten anderer aus dem Gespräch heraus.",
+  neon: "Gemini Neon hat Night Shift 2.0 geprüft. Die Rückmeldungen flossen in den Morgenbericht, die Belegprüfung und die alternativen Ausgänge in Version 2.1 ein.",
+  morning: "Jos Morgenbericht",
+  draft: "Entwurf",
+  claimLoss: "8 Kündigungen nachts. Doppelt so viele wie tagsüber.",
+  rosterOnly:
+    "Vom Plan gestrichen · nachts 10 %, tagsüber 20 %. Wer hat gekündigt?",
+  trueLoss: "3 Kündigungen, 5 Wechsel. Kündigungen tagsüber unbekannt.",
+  claimSurvey: "90 % des Teams mögen den Dienstplan.",
+  trueSurvey: "9 von 10 Antworten positiv. 60 von 72 ohne Zugang.",
+  trueNotice:
+    "Bei später Meldung in beiden Depots 10 Prozentpunkte mehr Lücken. Ursache unklar.",
+  nightHint:
+    "Tagsüber stimmt es. Nachts fehlen 8 von 80 Namen. Wie viele von 100?",
+  sortSlips:
+    "Streiche ungültige oder doppelte Belege. Erneut antippen macht das rückgängig.",
+  kept: "Belege übrig",
+  keepOriginal:
+    "Behalte das Original jedes vollzogenen Wechsels. Prüfe die Stempel.",
+  dropCopy:
+    "Zwei Belege tragen dieselbe Nummer. Behalte das Original und streiche die Kopie.",
+  voidSlip: "Ein Wechsel wurde storniert. Streiche den Beleg.",
+  missingSlips:
+    "Prüfe auch die Nummern ganz ohne Beleg. Wer gekündigt hat, wurde nicht versetzt.",
+  backFindings: "Zurück zum Befund",
+  whatIf: "Was ändert eine Schicht?",
+  sandbox:
+    "Ändere eine Stelle pro Zehnergruppe. Die Originaldaten bleiben erhalten.",
+  emptyOne: "Eine Lücke mehr",
+  fillOne: "Eine Lücke füllen",
+  undo: "Rückgängig",
+  lateGap: "Abstand · spät − früh",
+  predict:
+    "In wie vielen von 100 Monaten gäbe es in beiden Depots bei später Meldung mindestens 10 Prozentpunkte mehr Lücken?",
+  yourGuess: "Deine Schätzung pro 100",
+  matches: "Monate mit mindestens +10 Prozentpunkten in beiden Depots",
+  amendBoard: "Prüfe zuerst Jos Plan.",
+  amendPhone: "Antworte zuerst Jo.",
+  amendMore: "Prüfe die übrigen Unterlagen, bevor du den Entwurf änderst.",
+  knownDraft:
+    "Die Finanzabteilung hat die Acht schon gesehen. Du hast fünf Wechsel belegt. Bleibt die Zahl stehen, geht die Prämie heute durch. Wer unterschreibt das?",
+  signAnyway: "Falsche Zahl bestätigen",
+  keepCorrect: "Korrektur beibehalten",
+  auditTitle: "Dein Name steht im Bericht.",
+  auditStory:
+    "Die Finanzabteilung vergleicht deine Notizen mit dem Bericht. Hier fünf Wechsel, dort acht Kündigungen. Die Prämie ist ausgezahlt. Jo bittet dich, dem Team die Abweichung zu erklären.",
+  auditLesson:
+    "Die Belege lagen dir vor. Wie korrigierst du den Bericht jetzt und wen informierst du?",
+  bonusCover: "Wer übernimmt Montag, wenn das ganze Budget in Prämien geht?",
+  bonusResponse:
+    "Der Betrieb müsste acht Leute finden. Ich melde das Überstundenrisiko vor der Freigabe.",
+  trialResponse:
+    "Acht Lücken, keine Zusage. Die Leitstelle soll die übliche Liste abtelefonieren und offene Stellen melden.",
+  trialCallback:
+    "„Die Leitstelle hat die Liste. Zwei gehen nicht ran. Wann greifen wir auf die Reserve zurück?“ Im Gespräch hörst du die Türen zufallen.",
+  restRisk: "Letztes Mal waren es dieselben vier. Wer prüft die Ruhezeiten?",
+  restReply:
+    "Die Leitstelle prüft Zeiten und Qualifikation. Fehlt Ruhezeit, buchen wir Ersatz, auch bei einer Zusage.",
+  privacyEcho:
+    "Sol sagt, du wolltest einen Namen. Warum sollte mein Team noch antworten?",
+  promise:
+    "Mara, ich ziehe die Anfrage nach dem Namen zurück. Klären wir zuerst den Datenschutz.",
+  trustOpen: "Mara hilft, die neuen Datenschutzregeln zu formulieren.",
+  trustClosed:
+    "Ohne Vertraulichkeitszusage verteilt Mara keine weitere Umfrage.",
+  payEcho:
+    "Die Finanzabteilung hat deine Anfrage geprüft. Die Umfrage fragte nie nach dem Lohn.",
+  surveyEcho: "Jo hat die 90 % von der Folie gestrichen.",
+  otherFuture: "Ein anderer Verlauf",
+  sameChoice: "Gleiche Entscheidung, anderer Verlauf",
+  futureBonus:
+    "Niemand kündigt. Die Finanzabteilung lobt die Prämie. Mara zeigt dir eine Mail. Der größte Arbeitgeber nebenan hat in derselben Woche die Einstellung gestoppt.",
+  futureRelief:
+    "Zwei Ersatzkräfte melden sich krank. Eine Reparatur verschiebt sich um einen Tag. Das Protokoll zeigt drei späte Änderungen, die im Plan fehlen.",
+  futureTest:
+    "Auf Kundenwunsch rutschen zwei Aufträge auf Dienstag. Montag läuft glatt. Jo fragt, ob es am neuen Plan lag.",
+  futureVolunteer:
+    "Ein Sturm sperrt die Strecke. Die vier Freiwilligen warten im Depot. Die Finanzabteilung fragt, warum ihr eine Schicht ohne Einsatz bezahlt habt.",
+  futureQuestion:
+    "Bewertest du die Entscheidung jetzt anders? Was konntest du um 23:40 wissen?",
+  yourShift: "Deine Schicht in People Analytics",
+  didBoard: "Quoten verschieden großer Teams verglichen",
+  didFiles: "Wechsel und Kündigungen getrennt",
+  didPhone: "Ausgeschlossene Personen erkannt",
+  didCrt: "Zahlen je Depot geprüft",
+  didDefend: "Einen Einwand beantwortet",
+  didCorrect: "Unbelegte Rangfolge hinterfragt",
+  moreBelow: "Weiter unten",
+  progress: "{n} / 4 Hinweise",
+  trialAsk:
+    "Der Versuch startet später. Wer telefoniert jetzt acht Leute für Montag zusammen?",
 };

@@ -24,7 +24,7 @@
   --cream: #fff2d6;
   --gold: #ffbd48;
   --aqua: #7fe9da;
-  --edge: #476068;
+  --edge: #5c7a84;
   --mono: Plex, monospace;
   color-scheme: dark;
 }
@@ -565,7 +565,7 @@ dialog {
   max-width: 96vw;
   max-height: 92svh;
   overscroll-behavior: contain;
-  scrollbar-color: #476068 #09141b;
+  scrollbar-color: #5c7a84 #09141b;
 }
 dialog[open] {
   animation: open 0.18s ease-out;
@@ -1057,7 +1057,7 @@ textarea {
   }
 }
 @media print {
-  #stage,
+  body:has(dialog[open]) #stage,
   #toast,
   dialog button,
   .actions,
@@ -1314,7 +1314,7 @@ dialog::backdrop {
   gap: 6px;
   margin-top: 8px;
 }
-.slips span {
+.slips button {
   min-width: 54px;
   padding: 5px;
   border: 1px dashed #7b654a;
@@ -1563,7 +1563,7 @@ dialog::backdrop {
     padding: 8px 0;
     margin-bottom: 15px;
   }
-  .slips span {
+  .slips button {
     min-width: 43px;
     padding: 3px;
   }
@@ -1609,7 +1609,7 @@ dialog::backdrop {
   .slips {
     gap: 3px;
   }
-  .slips span {
+  .slips button {
     min-width: 44px;
   }
   #screen table {
@@ -1855,5 +1855,408 @@ nav .langpick {
   .note b {
     overflow-wrap: anywhere;
     hyphens: auto;
+  }
+}
+
+/* The dispatcher's carbon copy */
+.report {
+  background:
+    repeating-linear-gradient(#0000 0 23px, #70481a12 23px 24px), #f5e4bd;
+  padding: 14px 18px;
+  font-size: 1.01rem;
+  line-height: 1.32;
+  border-left: 5px double #936147;
+}
+.report .label {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+.reportLine {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0 3px;
+  align-items: flex-start;
+}
+.reportLine svg {
+  color: #783528;
+  margin-top: 1px;
+}
+.reportLine s {
+  color: #85412a;
+  text-decoration-thickness: 2px;
+}
+.reportLine strong {
+  display: block;
+  color: #094c46;
+  margin-top: 2px;
+}
+.instinct {
+  color: var(--gold);
+  font: 600 0.94rem var(--mono);
+}
+.slips button {
+  position: relative;
+  flex-direction: column;
+  gap: 2px;
+  color: #18272e;
+  min-height: 49px;
+  box-shadow: 1px 2px 0 #58360955;
+}
+.slips button:not(:disabled):hover {
+  background: #fffaf0;
+  color: #7a1106;
+  transform: translateY(-2px);
+}
+.slips button:focus-visible {
+  outline-color: #152a38;
+}
+.slips button[aria-pressed="true"] {
+  background: #d6b68d;
+  box-shadow: none;
+}
+.slips button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom right,
+    transparent 47%,
+    #a22711 48% 52%,
+    transparent 53%
+  );
+}
+#kept {
+  margin: 12px 0 0;
+  font: 600 0.87rem var(--mono);
+}
+.files .paper p {
+  margin: 6px 0 10px;
+  font-size: 1rem;
+}
+dialog button:disabled {
+  cursor: default;
+}
+dialog .badges button[aria-pressed="true"]:disabled {
+  color: var(--ink);
+}
+.experiment {
+  margin-top: 17px;
+}
+.experiment + .experiment {
+  border-top: 1px dashed #477a72;
+  padding-top: 16px;
+}
+.tenSlots {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  margin: 9px 0;
+}
+.tenSlots i {
+  height: 21px;
+  border: 1px solid #6cafa6;
+  background: #245955;
+}
+.tenSlots .empty {
+  background: var(--gold);
+  border-color: #ffdf8c;
+}
+.tenSlots .changed {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+.slotMath {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(0.74rem, 3vw, 1rem);
+}
+.experiment button {
+  font-size: 0.9rem;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 13px;
+  color: var(--cream);
+}
+.experiment button:hover {
+  border-color: var(--gold);
+}
+.alternative .label {
+  margin-bottom: 10px;
+}
+.skillList ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 4px 15px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  font-size: 1rem;
+}
+.skillList li {
+  padding-left: 18px;
+  position: relative;
+}
+.skillList li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--aqua);
+}
+.below {
+  display: none;
+  margin-left: auto;
+  order: 1;
+  font: 600 0.77rem var(--mono);
+  color: var(--aqua);
+  white-space: nowrap;
+}
+.top .square {
+  order: 2;
+}
+@media screen {
+  dialog.overflowing .below {
+    display: block;
+  }
+  .top .label {
+    overflow-wrap: anywhere;
+  }
+  dialog {
+    padding-bottom: 18px;
+    scroll-padding-bottom: 16px;
+  }
+  dialog .top {
+    margin-bottom: 13px;
+    padding: 8px 0;
+  }
+  dialog h2,
+  dialog p {
+    margin-bottom: 12px;
+  }
+  dialog .note {
+    padding: 10px 12px;
+    margin: 6px 0;
+  }
+  dialog .letter,
+  dialog .paper {
+    margin: 13px 0 17px;
+  }
+  .decision {
+    width: min(790px, 94vw);
+  }
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .plans .note {
+    align-items: flex-start;
+    margin: 0;
+    padding: 16px;
+  }
+  .plans b {
+    margin-bottom: 6px;
+    font-size: 1.13rem;
+  }
+  .plans .note:hover {
+    background: #193644;
+  }
+  .debrief .link {
+    color: var(--aqua);
+    text-decoration: underline;
+  }
+}
+@media (max-width: 620px) {
+  .plans {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+  .plans .note {
+    padding: 10px;
+    font-size: 1rem;
+  }
+  .plans b {
+    font-size: 1.05rem;
+    margin-bottom: 3px;
+  }
+  .top .label {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+  .below {
+    font-size: 0.69rem;
+  }
+  .reportLine {
+    gap: 7px;
+  }
+  .report {
+    padding: 12px;
+  }
+}
+@media (orientation: portrait), (pointer: coarse) {
+  .world .spot:not(.solved, .urgent, [data-do="door"]) span {
+    width: 36px;
+    height: 36px;
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    color: var(--gold);
+    background: #06131ceb;
+    outline: none;
+    transform: none;
+  }
+  .world .spot:not(.solved, .urgent, [data-do="door"]) span svg {
+    visibility: visible;
+    width: 22px;
+    height: 22px;
+  }
+}
+.world {
+  container-type: inline-size;
+}
+.phoneMemo,
+.boardTag,
+.signal,
+.crtLight {
+  pointer-events: none;
+  position: absolute;
+}
+.phoneMemo,
+.boardTag {
+  background: #f9dd8a;
+  transform: rotate(5deg);
+  left: 62%;
+  top: 71%;
+  color: #351912;
+  padding: 0.35em 0.6em;
+  box-shadow: 2px 3px #0008;
+  font: 600 clamp(9px, 1.3cqw, 18px) var(--mono);
+}
+.boardTag {
+  left: 6%;
+  top: 41%;
+  transform: rotate(-3deg);
+}
+.crtLight {
+  left: 45%;
+  top: 42%;
+  width: 11%;
+  height: 13%;
+  background: #75ffe035;
+  box-shadow: 0 0 26px 8px #2affc980;
+  mix-blend-mode: screen;
+  border-radius: 12%;
+}
+.signal {
+  width: 1.25%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: 44.35%;
+  top: 26.65%;
+  color: #ffb638;
+  background: currentColor;
+  box-shadow: 0 0 12px 4px currentColor;
+}
+.signal.clear {
+  color: #6effa9;
+}
+@media (orientation: portrait) {
+  .signal {
+    left: 42.8%;
+    top: 31.7%;
+    width: 2.6%;
+  }
+  .phoneMemo {
+    left: auto;
+    right: 5%;
+    top: 70%;
+    font-size: 2.65cqw;
+  }
+  .boardTag {
+    left: 4%;
+    top: 35%;
+    font-size: 2.4cqw;
+  }
+  .crtLight {
+    left: 42%;
+    width: 17%;
+    top: 50%;
+    height: 8%;
+  }
+  .world .officeStamp {
+    display: block;
+    max-width: 30%;
+    font-size: clamp(8px, 2.4cqw, 14px);
+    padding: 3px;
+    left: 16%;
+    top: 16%;
+    line-height: 1.05;
+  }
+}
+@media print {
+  .below,
+  header,
+  footer,
+  #sky,
+  #rain {
+    display: none !important;
+  }
+  #stage,
+  #end,
+  #home {
+    min-height: 0;
+    padding: 0;
+  }
+  .debrief[open],
+  .debrief p,
+  .debrief .compare,
+  .debrief .skillList ul {
+    font-size: 10pt;
+    line-height: 1.12;
+  }
+  .debrief h3 {
+    margin: 7pt 0 3pt;
+  }
+  .skillList ul {
+    grid-template-columns: 1fr 1fr;
+    margin: 4pt 0;
+    gap: 1pt 9pt;
+  }
+  .skillList li {
+    padding-left: 12pt;
+  }
+}
+@media screen and (min-width: 800px) {
+  .opening {
+    width: min(870px, 94vw);
+  }
+  .openingGrid {
+    display: grid;
+    grid-template-columns: 1.04fr 1fr;
+    gap: 26px;
+    align-items: start;
+    margin-top: 18px;
+  }
+  .openingGrid .report {
+    margin: 0;
+    transform: rotate(-1deg);
+    padding: 20px;
+  }
+  .openingGrid h3 {
+    margin-top: 0;
+  }
+  .openingGrid .reportLine {
+    padding-top: 16px;
+  }
+  .openingGrid .options button {
+    padding: 10px 15px;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .world .officeStamp {
+    display: block;
+    max-width: 28%;
+    padding: 2px;
+    left: 15%;
+    top: 15%;
+    font-size: 1.8cqw;
+    line-height: 1;
   }
 }

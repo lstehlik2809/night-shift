@@ -44,7 +44,7 @@ with sync_playwright() as pw:
             }""", steps))
 
         play("about")
-        for model in ["Claude Opus 5.5", "ChatGPT Astra 6.3"]:
+        for model in ["Claude Opus 5.5", "ChatGPT Astra 6.3", "Gemini Neon"]:
             assert model in page.locator("dialog").inner_text()
         play("close", "how", "close", "share", "guide", "share", "invite")
         assert page.locator("#url").input_value() == LIVE + suffix
@@ -60,14 +60,14 @@ with sync_playwright() as pw:
         picker.select_option(lang)
         assert page.url == TARGET + suffix
         page.reload()
-        play("start", "notes", "close", "files", "badge-18", "badge-39", "badge-58",
+        play("start", "notes", "close", "files", "slip-1", "slip-6", "badge-18", "badge-39", "badge-58",
              "check", "close", "board", "correct-open", "close", "phone", "call-crew", "call-tech")
         page.fill("#miss", "60")
         play("check", "close", "phone", "reply-survey", "close", "crt", "split",
              "plus-harbor", "plus-harbor", "plus-hill", "plus-hill", "check",
-             "simulate", "batch", "simback", "door", "recall", "key-6", "key-Del",
+             "counterfactual", "flip-0", "flip-1", "simback", "simulate", "predict-1", "batch", "simback", "door", "recall", "key-6", "key-Del",
              "key-2", "key-Clear", "key-8", "key-3", "key-6", "key-0", "file",
-             "plan-relief", "pin-phone", "pin-files", "defend", "send", "later", "debrief")
+             "plan-relief", "pin-phone", "pin-files", "defend", "send", "later", "future", "debrief")
         assert page.locator("#heading").text_content() == page.evaluate("messages[lang].whatChangedYourMind")
         if os.getenv("CHECK_PDF"):
             pdf = page.pdf(format="A4", margin=dict.fromkeys(["top", "bottom", "left", "right"], "10mm"))

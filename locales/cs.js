@@ -37,11 +37,12 @@ messages.cs = {
     "Prohlédni razítka. Některé přesuny se nikdy neuskutečnily.",
   aDuplicateCountsOnceTheCancelled:
     "Duplikát počítej jen jednou. Přesun čísla 18 byl zrušen.",
-  markBadges1839And58: "Označ průkazy 18, 39 a 58.",
+  markBadges1839And58:
+    "Škrtni zrušený doklad 18 a kopii 33. Označ průkazy 18, 39 a 58.",
   deskPhone: "Telefon",
   onlyTheLateCrewHadA: "Slovo dostali jen ti, kdo končí později",
   nineOfTenRepliesWerePositive:
-    "Devět z deseti odpovědí bylo kladných. Z 72 lidí na noční se 60 ke kiosku nedostalo. Další dva mohli odpovědět, ale neudělali to. Chybí i všichni, kdo odešli.",
+    "Devět z deseti odpovědí bylo kladných. Ze 72 lidí na noční se 60 ke kiosku nedostalo. Další dva mohli odpovědět, ale neudělali to. Chybí i všichni, kdo odešli.",
   whoCanTAnswerOurQuestions:
     "Kdo nemůže v práci odpovědět? Jak se na jeho názor bezpečně zeptat?",
   theKioskExcluded60PeopleMara:
@@ -77,7 +78,6 @@ messages.cs = {
   actionNeeded: ", vyžaduje pozornost",
   solved: ", vyřešeno",
   label3Quit5Moved: "3 odešli · 5 přešlo",
-  label4Clues: "/ 4 stop",
   sendYourRecommendation: "Poslat doporučení",
   fileYourHandover: "Odevzdat hlášení",
   searchTheOffice: "Prohledat kancelář",
@@ -99,7 +99,7 @@ messages.cs = {
   caseNotebook: "Zápisník k případu",
   mondayNight: "Pondělní noční",
   joNeedsEightPeopleForMonday:
-    "Jo potřebuje na pondělí osm lidí a má jen jeden rozpočet. První dojem",
+    "Jo potřebuje na pondělí osm lidí a má jen jeden rozpočet.",
   unrecorded: "bez odpovědi",
   inspectThisObject: "Prozkoumat předmět",
   platformGate: "Brána na nástupiště",
@@ -159,7 +159,7 @@ messages.cs = {
   theLineGoesQuiet: "Na lince je ticho.",
   askThePeopleWhoLeftToo:
     "Zeptej se i těch, co odešli. Můžu ti říct, co se stalo s mými směnami. Za ně mluvit nemůžu.",
-  maraCrewRep: "Mara · Za tým",
+  maraCrewRep: "Mara · Zástupkyně směny",
   sixtyOfUsClockOutAt:
     "„Šedesát nás končí v 05:30. Dvanáct v sedm. Já už v 05:38 sedím s termoskou v autobuse. Minulý týden mi dvakrát změnili směnu, když už jsem měla domluvené hlídání.“",
   solItDesk: "Sol · IT podpora",
@@ -196,7 +196,7 @@ messages.cs = {
   howManyOfThe72Had: "Kolik ze 72 lidí vůbec nemělo šanci odpovědět?",
   noticeMakesNoDifference: "„Na předstihu nezáleží.“",
   harborSentThisVerdictWithLast:
-    "Tak hodnotí depo Harbor 80 míst na záskok z minulého měsíce. Včas znamená vypsat směnu aspoň týden předem, pozdě je s kratším předstihem. Podepíšeš to?",
+    "Provoz tak hodnotí 80 záskoků v depech Harbor a Hill z minulého měsíce. Včas znamená vypsat směnu aspoň týden předem. Pozdě znamená méně než týden. Podepíšeš to?",
   allSlots: "Celkem",
   byDepot: "Podle depa",
   howManyPercentagePointsHigherOr:
@@ -220,18 +220,15 @@ messages.cs = {
     "Který podíl je v každém řádku vyšší? Kladné číslo znamená vyšší podíl neobsazených míst při pozdním vypsání.",
   terminalSimulation: "Terminál / Simulace",
   supposeEveryReliefSlotHasThe:
-    "Každé místo má stejnou 25% pravděpodobnost, že zůstane volné. Předstih tu <b>nehraje žádnou roli</b>. Velikosti skupin v obou depech zůstávají stejné.",
+    "Představ si, že předstih <b>nemá žádný vliv</b>. Každé místo zůstane volné nezávisle na ostatních s pravděpodobností 17,5 % v Harbor a 32,5 % v Hill. Jde o odhady z jediného měsíce.",
   anotherMonth: "Další měsíc",
   run100More: "Dalších 100",
   howOftenIsTheLateRate:
-    "Jak často je při pozdním vypsání podíl v obou depech vyšší aspoň o 10 bodů? Tohle je jeden smyšlený scénář. Skutečný vliv v Northline z něj nezjistíme.",
+    "Takový rozdíl může vzniknout náhodou i bez účinku. Tahle četnost nám neřekne, jestli dřívější rozpisy v Northline pomáhají.",
   returnToTerminal: "Zpět na terminál",
   simulatedMonth: "Simulovaný měsíc",
   amberMarksAnUnfilledSlotGap:
     "Oranžová značí volné místo. Rozdíl = pozdě − včas.",
-  of: "z",
-  simulatedMonthsMatchedOrExceededThe:
-    "simulací se stejným nebo větším rozdílem v obou depech.",
   waitingForDispatch: "Čekání na dispečink",
   theGateOpensWhenTheHandover:
     "Brána se otevře po odevzdání hlášení. Pro spojení s dispečinkem prověř aspoň dva podklady.",
@@ -242,8 +239,6 @@ messages.cs = {
   fileThisAndYouLlMake: "„Pošli to a ten vlak stihneš.“",
   useYourRecordsOrFileThe:
     "Použij svá zjištění, nebo pošli původní návrh. Poslední dvě číslice udávají počet lidí bez přístupu ke kiosku.",
-  joSOriginalDraftIsReady: "Návrh od Jo je připravený. Před opravou je potřeba",
-  checkTheRemainingRecords: "prověřit zbývající podklady",
   nightGaps: "Volná místa",
   quit: "Výpovědi",
   excluded: "Bez přístupu",
@@ -262,7 +257,6 @@ messages.cs = {
     "Vlak stojí u nástupiště. Hlášení ještě můžeš stáhnout.",
   signAndBoard: "Podepsat a nastoupit",
   keepInvestigating: "Pokračovat v pátrání",
-  beforeSigningACorrection: "před podpisem opravy.",
   aCorrectionNeedsAllFourChecks:
     "K opravě potřebuješ všechny čtyři stopy. V zápisníku zjistíš, co chybí.",
   aTransferStillLeavesAGap:
@@ -316,7 +310,7 @@ messages.cs = {
     "Jednorázový záskok získá čas. Sleduj, kdo opakovaně bere směny navíc, a hlídej odpočinek. Nabídni důvěrné výstupní rozhovory a sdílej jen témata, ze kterých nejde poznat jednotlivce.",
   signJoSDraft: "Podepsat návrh od Jo",
   releaseTheBonusOnTheStrength: "Uvolnit příplatek podle návrhu.",
-  youCaughtTheTrain: "Vlak jsi stihl!",
+  youCaughtTheTrain: "Vlak ti neujel!",
   theGateClicksYouSlipInto:
     "Brána cvakne. Dosedáš k oknu, právě když se zavírají dveře. Ještě před prvním tunelem píše Jo. „Podepsáno. Díky za rychlost.“",
   fiveFamiliarFaces: "Pět známých tváří.",
@@ -349,7 +343,7 @@ messages.cs = {
     "Dejme oběma směnám čas na důvěrnou odpověď v pracovní době. Sdílejme jen souhrnné výsledky.",
   theHarborSupervisor: "Vedoucí depa Harbor",
   wePostEarlyWhenWeAlready:
-    "Rozpis zveřejňujeme dřív, když už máme lidi jisté. Nepleteš si příčinu a následek?",
+    "Rozpis věším dřív, když už vím, kdo přijde. Nebude ten rozdíl tím?",
   thatCouldExplainTheGapTest:
     "To by rozdíl mohlo vysvětlit. Vyzkoušejme předem přidělené lhůty a sledujme změny na poslední chvíli.",
   iNeedAnActualNumberFor:
@@ -362,7 +356,7 @@ messages.cs = {
     "Ne. Rozdíl může smazat jediné místo z deseti. Potřebujeme férové srovnání na více směnách.",
   pickTwoEntriesFirst: "Nejdřív vyber dva záznamy.",
   conferenceLine2359: "Společný hovor / 23:59",
-  oneObjection: "Jedna námitka",
+  oneObjection: "Poslední hovor",
   replyAndCommit: "Odpovědět a potvrdit",
   standByTheOriginalBrief: "Trvat na původním návrhu",
   sendThePlanAndTheTwo: "Odeslat plán a oba záznamy beze změny.",
@@ -396,7 +390,7 @@ messages.cs = {
   inviteYourTeam: "Pozvat tým",
   printDebrief: "Vytisknout rozbor",
   eightNamesHaveVanishedFromA:
-    "Z noční směny zmizelo osm jmen. Schválíš příplatek? Vyzkoušej Night Shift 2.0, bezplatnou únikovku o People Analytics. Zabere 10–15 minut. Nepotřebuješ účet ani znalost statistiky. Přines své doporučení na příští týmovou poradu.",
+    "Z noční směny zmizelo osm jmen. Schválíš příplatek? Vyzkoušej Night Shift 2.1, bezplatnou únikovku o People Analytics. Zabere 10–15 minut. Nepotřebuješ účet ani znalost statistiky. Přines své doporučení na příští týmovou poradu.",
   shareNightShift: "Sdílet Night Shift",
   shareText:
     "Pošli hru ostatním nebo sdílej obrazovku. Odkaz zachová jazyk. Postup, rozhodnutí ani odpovědi se nesdílejí.",
@@ -410,14 +404,14 @@ messages.cs = {
   copied: "Zkopírováno.",
   howToPlay: "Jak hrát",
   howFirst:
-    "Máš službu s přednostkou Jo. Zaznamenej svůj první dojem. Prozkoumej kancelář dotykem, myší nebo klávesami Tab a Enter. Zlaté kosočtverce označují předměty. Otevřeš je i ze zápisníku.",
+    "Máš službu s přednostkou Jo. Zaznamenej svůj první dojem. Označené předměty otevřeš dotykem, myší nebo klávesami Tab a Enter. V zápisníku uvidíš změny v ranním hlášení od Jo.",
   howNext:
     "Pulzující <b>!</b> značí změnu. Odpověz Jo a oprav rozpis. U dveří zadej čtyřmístné hlášení. Rozhodni, kterým údajům věříš.",
   howLast:
     "Hodiny se posunou jen s každým objevem. Když se zasekneš, použij Nápovědu. Okno zavřeš klávesou Esc nebo křížkem. Pokud to prohlížeč umožní, postup se ukládá na tomto zařízení.",
   gotIt: "Rozumím",
   behindTheGame: "O hře",
-  makingNightShift20: "Jak vznikla hra Night Shift 2.0",
+  makingNightShift20: "Jak vznikla hra Night Shift 2.1",
   aboutFirst:
     "Jak postupuje tým People Analytics, když už má vedení na čísla vlastní názor? Luděk Stehlík navrhl, aby si to kolegové vyzkoušeli ve hře.",
   production: "Lidský námět, tvorba s pomocí AI",
@@ -462,4 +456,90 @@ messages.cs = {
     "Porovnejte návrh hlášení se zápisníkem. Pod která čísla byste se podepsali? Dejte jednomu člověku 30 sekund na obhajobu návrhu pomocí dvou důkazů. Zástupce směny může vznést námitku.",
   afterPlay:
     "Porovnejte první hlasování s konečným rozhodnutím. Co změnilo váš názor? Týmový rozbor můžete vytisknout nebo uložit jako PDF. Vyberte jeden ukazatel, který používáte v práci. Kdo ho prověří a kdy? Osobní údaje zaměstnanců do debaty nepatří.",
+  neon: "Verzi Night Shift 2.0 recenzoval Gemini Neon. Jeho připomínky se ve verzi 2.1 promítly do ranního hlášení, třídění dokumentů a alternativních konců.",
+  morning: "Ranní hlášení od Jo",
+  draft: "Koncept",
+  claimLoss: "Na noční padlo 8 výpovědí. Dvakrát víc než na denní.",
+  rosterOnly:
+    "Z rozpisu zmizelo 10 % lidí na noční a 20 % na denní. Kdo dal výpověď?",
+  trueLoss: "3 výpovědi a 5 přesunů. Počet výpovědí na denní neznáme.",
+  claimSurvey: "90 % lidí je s rozpisem spokojeno.",
+  trueSurvey: "9 z 10 odpovědí kladných. Bez přístupu bylo 60 ze 72 lidí.",
+  trueNotice:
+    "Při pozdním vypsání byl v obou depech podíl volných míst o 10 bodů vyšší. Příčinu neznáme.",
+  nightHint:
+    "Denní sedí. Na noční zmizelo 8 jmen z 80. Kolik by to bylo ze 100?",
+  sortSlips:
+    "Škrtni doklady, které se nemají počítat. Dalším klepnutím škrt vrátíš.",
+  kept: "Zbývá dokladů",
+  keepOriginal: "Ponech originál každého platného přesunu. Zkontroluj razítka.",
+  dropCopy: "Dva doklady mají stejné číslo. Nech originál a škrtni kopii.",
+  voidSlip: "Jeden přesun byl zrušený. Škrtni jeho doklad.",
+  missingSlips:
+    "Zkontroluj i průkazy úplně bez dokladu. Kdo dal výpověď, nemá platný přesun.",
+  backFindings: "Zpět ke zjištěním",
+  whatIf: "Co změní jediný záskok?",
+  sandbox:
+    "Zkus změnit jedno místo v každé desítce. Původní záznamy zůstanou beze změny.",
+  emptyOne: "Neobsadit jedno místo",
+  fillOne: "Obsadit jedno místo",
+  undo: "Vrátit",
+  lateGap: "Rozdíl · pozdě − včas",
+  predict:
+    "V kolika ze 100 měsíců by při pozdním vypsání byl podíl volných míst v obou depech aspoň o 10 bodů vyšší?",
+  yourGuess: "Tvůj odhad ze 100",
+  matches: "Měsíce s rozdílem aspoň +10 bodů v obou depech",
+  amendBoard: "Nejdřív uprav rozpis směn.",
+  amendPhone: "Nejdřív odpověz Jo.",
+  amendMore: "Před změnou hlášení prověř zbývající podklady.",
+  knownDraft:
+    "Na financích už viděli osmičku. Máš doklady o pěti přesunech. Když číslo necháme, příplatek dnes projde. Kdo se pod to podepíše?",
+  signAnyway: "Podepsat chybný údaj",
+  keepCorrect: "Trvat na opravě",
+  auditTitle: "Pod hlášením je tvůj podpis.",
+  auditStory:
+    "Na financích porovnali tvé poznámky s podepsaným hlášením. Tady pět přesunů, tam osm výpovědí. Příplatek už je vyplacený. Jo tě žádá, ať ten rozdíl vysvětlíš směně.",
+  auditLesson:
+    "Při podpisu už byly doklady o přesunech na stole. Jak teď hlášení opravíš a komu to řekneš?",
+  bonusCover: "Když celý rozpočet padne na příplatky, kdo nastoupí v pondělí?",
+  bonusResponse:
+    "Provoz by musel najít osm lidí. Před podpisem upozorním na riziko přesčasů.",
+  trialResponse:
+    "Osm míst, zatím nikdo potvrzený. Dispečink má obvolat obvyklé náhradníky a nahlásit, kolik lidí chybí.",
+  trialCallback:
+    "„Dispečink má seznam. Dva to neberou. Kdy sáhneme do rezervy?“ Než stihneš odpovědět, dveře vlaku se zavřou.",
+  restRisk: "Minule šli ti samí čtyři. Kdo zkontroluje, že měli dost volna?",
+  restReply:
+    "Dispečink prověří odpočinek a kvalifikaci. Kdo nemá dost volna, toho zastoupí náhradník, i kdyby se hlásil sám.",
+  privacyEcho:
+    "Sol mi řekl o té žádosti o jméno. Proč by moje směna měla příště odpovídat?",
+  promise:
+    "Maro, žádost o jméno beru zpět. Domluvme se nejdřív na ochraně soukromí.",
+  trustOpen: "Mara pomůže sepsat nová pravidla ochrany soukromí.",
+  trustClosed: "Bez záruky důvěrnosti Mara další dotazník nerozešle.",
+  payEcho:
+    "Na financích prověřili tvůj návrh. Na mzdu se průzkum vůbec neptal.",
+  surveyEcho: "Jo už ze snímku vyškrtla 90 %.",
+  otherFuture: "Jiný možný výsledek",
+  sameChoice: "Stejné rozhodnutí, jiný měsíc",
+  futureBonus:
+    "Nikdo nedal výpověď. Finance to přičítají příplatku. Mara ti ukáže e-mail. Největší zaměstnavatel v okolí ve stejném týdnu zastavil nábor.",
+  futureRelief:
+    "Dva náhradníci onemocněli. Oprava se o den zpozdila. Záznam z pilotu odhalil tři pozdní změny, které v oficiálním rozpisu chyběly.",
+  futureTest:
+    "Zákazník přesunul dvě práce na úterý. Pondělí proběhlo hladce. Jo se ptá, jestli je to zásluha nového rozpisu.",
+  futureVolunteer:
+    "Bouře uzavřela trať. Čtyři dobrovolníci čekali v depu. Finance se ptají, proč firma zaplatila směnu, na které se nepracovalo.",
+  futureQuestion: "Hodnotíš své rozhodnutí jinak? Co se dalo vědět ve 23:40?",
+  yourShift: "Tvoje směna v People Analytics",
+  didBoard: "Srovnání různě velkých směn",
+  didFiles: "Rozlišení přesunů a výpovědí",
+  didPhone: "Odhalení lidí bez přístupu k průzkumu",
+  didCrt: "Kontrola čísel po jednotlivých depech",
+  didDefend: "Obhajoba doporučení",
+  didCorrect: "Zpochybnění nepodloženého pořadí",
+  moreBelow: "Více níže",
+  progress: "Stopy {n}/4",
+  trialAsk:
+    "Pilot začne později. Kdo teď obvolá lidi, abychom jich na pondělí sehnali osm?",
 };

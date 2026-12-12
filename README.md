@@ -1,4 +1,4 @@
-# Night Shift 2.0
+# Night Shift 2.1
 
 [Play Night Shift](https://lstehlik2809.github.io/night-shift/) · [Invite your colleagues](INVITATION.md) · [Research and production notes](MAKING-OF.md)
 
@@ -14,9 +14,15 @@ A free point-and-click escape room. Allow 10–15 minutes for a first playthroug
 
 The main link opens in English. Use the globe in the top right to switch languages on the title screen, in the office or after the game. Close an open panel first. Switching keeps your progress. The URL remembers your choice on reload. **Share game** copies a link in the current language and offers a translated invitation and facilitator guide. You can play in one language and switch to another for the printable team debrief.
 
+## What changed in 2.1
+
+Gemini Neon reviewed Night Shift 2.0. In this release you can watch Jo’s morning brief change as you uncover evidence, cross out invalid paperwork and see how a single shift can change a comparison. The people on the final call remember what you asked for earlier. After the train leaves, **Another possible future** lets you revisit the same decision under different circumstances.
+
+Version 2.1 also adds a personal summary of the work you did on the case, a revised simulation and a way to return to the office after the debrief. Both the simulation and the alternate story are optional.
+
 ## What changed in 2.0
 
-Claude Opus 5.5 reviewed the original game. Its critique helped shape this edition. Players record an initial judgment, reconcile conflicting records, respond to the station director and put their name to a handover. The train journey is only part of the story. Select **30 days later** to see a possible outcome immediately.
+Claude Opus 5.5 reviewed the original game. Its critique helped shape version 2.0. Players record an initial judgment, reconcile conflicting records, respond to the station director and put their name to a handover. The train journey is only part of the story. Select **30 days later** to see a possible outcome immediately.
 
 ## Facilitator guide
 
@@ -45,13 +51,13 @@ For large groups, collect one proposed check from each group. The game has no sc
 
 ## Controls
 
-Use a pointer or touch, or move with Tab and activate with Enter. Escape closes a panel. Gold diamonds mark objects. A flashing exclamation mark signals a follow-up. The keypad accepts number keys and Backspace. Choose **File report** to submit. The notebook keeps your findings and can open each object directly. Use **Hint** for progressively more help. Sound is optional. The animation respects reduced-motion preferences.
+Use a pointer or touch, or move with Tab and activate with Enter. Escape closes a panel. Gold markers identify objects. Phones show an icon for each one. A flashing exclamation mark signals a follow-up. The keypad accepts number keys. Backspace removes one digit and Delete clears the code. Press Enter after typing the code or choose **File report**. The notebook keeps your findings and can open each object directly. Use **Hint** for progressively more help. Sound is optional. The animation respects reduced-motion preferences.
 
-The menu lets you restart and clear your 2.0 game. The new decisions have a separate save, so returning players start 2.0 at the beginning. Earlier saves are left untouched. A shared link has no state in it. On a shared computer, reset before the next player. If browser storage is disabled the current session still works.
+Version 2.1 reads your 2.0 save. To see the new introduction and play every revised puzzle, choose **Restart game** in the menu. Restarting clears your current case and leaves version 1 saves untouched. A shared link has no state in it. On a shared computer, reset before the next player. If browser storage is disabled the current session still works.
 
 **Optional exercise**
 
-After the dispatch terminal, choose **Run the month again**. In the simulated world, posting early has zero effect. Have the group predict how often both depots will show a gap of at least ten percentage points in the same specified direction. Simulate 100 more months, compare predictions and discuss which assumptions would be shaky in a real depot.
+After the dispatch terminal, choose **What if one slot changed?** and let a colleague change one shift. Then choose **Run the month again**. Each depot has its own vacancy rate in this simulation. Posting early has zero effect by design. Predict how many of the first 100 months will show at least ten percentage points more vacancies with late notice in both depots. Simulate 100 more months and discuss which assumptions would be shaky in a real depot.
 
 ## Running and maintaining the game
 
