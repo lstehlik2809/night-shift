@@ -452,7 +452,7 @@ footer svg,
   visibility: hidden;
 }
 .world.waiting:before {
-  content: "Opening office…";
+  content: attr(data-loading);
   position: absolute;
   inset: 45% 0 auto;
   text-align: center;
@@ -761,7 +761,7 @@ em {
   padding: 13px 4px;
   font-size: 0.95rem;
 }
-label {
+dialog label {
   display: block;
   margin: 16px 0 9px;
 }
@@ -1722,7 +1722,7 @@ dialog::backdrop {
     font-size: 0.75rem;
     gap: 9px;
   }
-  .office .tool {
+  .office button.tool {
     width: 37px;
     height: 37px;
   }
@@ -1742,5 +1742,118 @@ dialog::backdrop {
   }
   .office .bar .row {
     gap: 5px;
+  }
+}
+
+/* The native picker keeps keyboard and mobile language selection familiar. */
+nav .langpick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  position: relative;
+  width: 72px;
+  font: 600 1rem var(--mono);
+  color: var(--cream);
+}
+.langpick svg {
+  width: 21px;
+  height: 21px;
+}
+.langpick select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0;
+}
+.langpick:focus-within {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  nav .langpick {
+    width: 60px;
+    font-size: 0.9rem;
+    gap: 4px;
+  }
+  nav {
+    gap: 6px;
+  }
+}
+@media (max-width: 440px) {
+  header .version {
+    display: none;
+  }
+}
+@media (max-width: 364px) {
+  .railway {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-width: 940px) {
+  .office .version {
+    display: none;
+  }
+  .office .location {
+    font-size: 0.8rem;
+    gap: 7px;
+  }
+  .office .brand {
+    font-size: 0.8rem;
+  }
+}
+@media (orientation: landscape) and (max-width: 715px) {
+  .office .railway {
+    display: none;
+  }
+  .office .location {
+    justify-content: start;
+    padding-left: 13vw;
+  }
+}
+@media (orientation: landscape) and (max-width: 600px) {
+  .office .location {
+    font-size: 0.73rem;
+  }
+  .office .clock {
+    gap: 3px;
+  }
+  footer {
+    gap: 12px;
+  }
+  footer button {
+    font-size: 0.82rem;
+  }
+}
+@media (orientation: landscape) and (max-width: 540px) {
+  .office .location {
+    font-size: 0;
+    gap: 0;
+  }
+  .office .clock {
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 380px) {
+  footer button {
+    white-space: normal;
+  }
+}
+@media (max-width: 480px) {
+  .fields {
+    align-items: end;
+  }
+  .fields div {
+    overflow-wrap: anywhere;
+  }
+  .ending h1,
+  .ending b,
+  dialog h2,
+  .note b {
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 }

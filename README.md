@@ -6,7 +6,13 @@ Eight names have disappeared from a railway roster. The station director wants t
 
 ![A yellow train waits at a rainy platform at night](assets/platform.webp)
 
-A free English-language point-and-click escape room. Allow 10–15 minutes for a first playthrough. No account, technical background or installation required. All organizations, workers, records and outcomes in the story are fictional.
+A free point-and-click escape room. Allow 10–15 minutes for a first playthrough. No account, technical background or installation required. All organizations, workers, records and outcomes in the story are fictional.
+
+## Play in your language
+
+[English](https://lstehlik2809.github.io/night-shift/) · [Français](https://lstehlik2809.github.io/night-shift/?lang=fr) · [Deutsch](https://lstehlik2809.github.io/night-shift/?lang=de) · [Español](https://lstehlik2809.github.io/night-shift/?lang=es) · [Čeština](https://lstehlik2809.github.io/night-shift/?lang=cs)
+
+The main link opens in English. Use the globe in the top right to switch languages on the title screen, in the office or after the game. Close an open panel first. Switching keeps your progress. The URL remembers your choice on reload. **Share game** copies a link in the current language and offers a translated invitation and facilitator guide. You can play in one language and switch to another for the printable team debrief.
 
 ## What changed in 2.0
 
@@ -53,6 +59,7 @@ The GitHub Pages site serves the root of `main` directly. No build step, depende
 
 - `index.html` sets up the screen, social preview and local assets.
 - `game.js` contains the case, scripts, hint ladders, keyboard controls, local saves, canvas rain and Web Audio.
+- `locales/` contains the English text and four AI-assisted translations. These scripts load with the page. There is no translation service at runtime. Keep message keys and placeholders consistent across languages.
 - `style.css` handles layout, interaction states and the printable debrief.
 - `assets/` contains the scenes, a lightweight social image, custom SVG title and icon, Barlow and IBM Plex Mono with their licenses.
 

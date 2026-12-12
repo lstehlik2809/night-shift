@@ -1,0 +1,471 @@
+const messages = {};
+messages.en = {
+  tagline: "A People Analytics Escape Room",
+  intro1: "Eight names are missing from the night roster.",
+  intro2: "Crack the case and catch the last train home.",
+  homeTitle: "Return to the title screen",
+  controls: "Game controls",
+  menu: "Menu",
+  opening: "Opening office…",
+  soundUnavailableInThisBrowser: "Sound unavailable in this browser.",
+  muteSound: "Mute sound",
+  turnSoundOn: "Turn sound on",
+  fundTheBonus: "Fund the bonus",
+  declineTheBonus: "Decline the bonus",
+  iNeedEvidence: "I need evidence",
+  rosterBoard: "Roster board",
+  theBiggerCrew: "The bigger crew",
+  thisMonth4Of20Day:
+    "This month 4 of 20 day workers (20%) and 8 of 80 night workers (10%) left their rosters. One month can’t tell us whether this is typical.",
+  whatWouldWeSeeAcrossA: "What would we see across a year of night rosters?",
+  eightNightPostsAreOpenFour:
+    "Eight night posts are open. Four people left the day roster.",
+  wouldTheSameNumberOfMissing:
+    "Would the same number of missing names mean the same thing on a crew of twenty and a crew of eighty?",
+  divideMissingNamesByThatCrew:
+    "Divide missing names by that crew’s starting size, then multiply by 100.",
+  setDayTo20AndNight: "Set Day to 20 and Night to 10.",
+  personnelFiles: "Personnel files",
+  fivePeopleAreStillHere: "Five people are still here",
+  ofEightMissingNamesFiveTransferred:
+    "Of eight missing names, five transferred and three resigned. We don’t know why they left. The day crew’s resignation count is missing.",
+  whoCountsAsALossTo:
+    "Who counts as a loss to a supervisor but stays on the company payroll?",
+  fiveTransferredThreeResignedNoOne:
+    "Five transferred. Three resigned. No one recorded why.",
+  useTheStampOnEachSlip:
+    "Use the stamp on each slip. Some paperwork in this drawer never took effect.",
+  aDuplicateCountsOnceTheCancelled:
+    "A duplicate counts once. The cancelled transfer for 18 never happened.",
+  markBadges1839And58: "Mark badges 18, 39 and 58.",
+  deskPhone: "Desk phone",
+  onlyTheLateCrewHadA: "Only the late crew had a say",
+  nineOfTenRepliesWerePositive:
+    "Nine of ten replies were positive. Sixty of 72 remaining workers couldn’t use the kiosk. Two could but didn’t. The survey also missed everyone who left.",
+  whoCanTAnswerOurQuestions:
+    "Who can’t answer our questions at work? How could we safely reach them?",
+  theKioskExcluded60PeopleMara:
+    "The kiosk excluded 60 people. Mara’s shift changed twice.",
+  callBothExtensionsListenForTimes:
+    "Call both extensions. Listen for times rather than opinions.",
+  onlyPeopleClockingOutBetween06:
+    "Only people clocking out between 06:00 and 18:00 could answer. How many finished earlier?",
+  enter60TheOther12Could:
+    "Enter 60. The other 12 could answer, even though only 10 did.",
+  dispatchTerminal: "Dispatch terminal",
+  twoIdenticalTotals: "Two identical totals",
+  bothNoticeGroupsHad25Unfilled:
+    "Both notice groups had 25% unfilled. Within each depot the early rate was 10 points lower. One slot in a group of ten can erase that gap. Staffing certainty could also explain it.",
+  whatWouldMakeItEasierBoth:
+    "What would make it easier both to publish early and to fill shifts?",
+  theGapInsideEachDepotWas:
+    "The gap inside each depot was 10 points. We don’t know the cause.",
+  whatSBehindTheTwoTotals:
+    "What’s behind the two totals? Try another view on the terminal.",
+  subtractEarlyFromLateIfEarly:
+    "Subtract early from late. If early is 10% and late is 20%, the gap is +10 percentage points.",
+  chooseByDepotAndSetBoth: "Choose By depot and set both gaps to +10.",
+  correctTheBoard: "Correct the board",
+  answerJo: "Answer Jo",
+  close: "Close",
+  viewEnding: "View ending",
+  continue: "Continue",
+  startGame: "Start game",
+  exitKeypad: "Exit keypad",
+  dispatchOffice: "Dispatch office",
+  aRainyStationOfficeThereAre:
+    "A rainy station office. There are schedules and a filing cabinet on the left, a computer and phone on the desk and a locked door on the right.",
+  actionNeeded: ", action needed",
+  solved: ", solved",
+  label3Quit5Moved: "3 quit · 5 moved",
+  label4Clues: "/ 4 clues",
+  sendYourRecommendation: "Send your recommendation",
+  fileYourHandover: "File your handover",
+  searchTheOffice: "Search the office",
+  notebook: "Notebook",
+  hint: "Hint",
+  label8Resignations: "8 resignations",
+  label3Resigned5Transferred: "3 resigned + 5 transferred",
+  label8NightPostsStillOpen: "8 night posts still open",
+  northlineSunday2340: "Northline  /  Sunday 23:40",
+  theLastTrainLeavesAtMidnight: "The last train leaves at midnight.",
+  joStationDirector: "Jo · Station director",
+  iCircledTheEightOnThe:
+    "I circled the eight on the board. Eight names off nights in one month. Twice as many as the day crew. I need eight people for Monday night. Should I spend our staffing fund on a bonus to keep people from quitting?",
+  youReThePeopleAnalyticsPartner:
+    "You’re the People Analytics partner on duty. The platform gate has locked for the night. File your shift handover at the door to get out.",
+  whatSYourFirstInstinct: "What’s your first instinct?",
+  thisStaysInYourNotebookJo:
+    "This stays in your notebook. Jo can wait for your final call.",
+  caseNotebook: "Case notebook",
+  mondayNight: "Monday night",
+  joNeedsEightPeopleForMonday:
+    "Jo needs eight people for Monday. She has one staffing fund. Your first instinct was",
+  unrecorded: "unrecorded",
+  inspectThisObject: "Inspect this object",
+  platformGate: "Platform gate",
+  fieldManual: "Field manual",
+  whereAreYouStuck: "Where are you stuck?",
+  seeAHintForThisObject: "See a hint for this object",
+  theOverallNumbersMatchWithinEach:
+    "The overall numbers match. Within each row, which group left more slots empty per hundred?",
+  whichClockOutTimeFallsOutside:
+    "Which clock-out time falls outside the kiosk’s opening hours?",
+  anotherHint: "Another hint",
+  showSolution: "Show solution",
+  goToTheGate: "Go to the gate",
+  backToTheOffice: "Back to the office",
+  joIsOnTheOtherLine: "Jo is on the other line",
+  theTransferSlipsBelongWithJo:
+    "The transfer slips belong with Jo’s roster. Check the figure she circled.",
+  runTheMonthAgain: "Run the month again",
+  reviewEvidence: "Review evidence",
+  nightRosterCorrection: "Night roster  /  Correction",
+  whatGoesInJoSReport: "What goes in Jo’s report?",
+  threeOf80NightWorkersResigned:
+    "Three of 80 night workers resigned. The day roster lost four of 20 people. Finance wants the shift with the higher <b>resignation rate</b>.",
+  dayShift: "Day shift",
+  fourOutOfTwentyIsHigher:
+    "Four out of twenty is higher than three out of eighty.",
+  nightShift: "Night shift",
+  eightNamesCameOffTheNight: "Eight names came off the night roster.",
+  leaveTheRankingBlank: "Leave the ranking blank",
+  requestTheDayCrewSExit: "Request the day crew’s exit records.",
+  weKnowFourLeftTheDay:
+    "We know four left the day roster. How many stayed on the payroll?",
+  allEightPlacesNeedCoverHow:
+    "All eight places need cover. How many people actually left Northline?",
+  dispatchAmended: "Dispatch  /  Amended",
+  joCrossesOutALine: "Jo crosses out a line.",
+  iWasAboutToPutEight:
+    "I was about to put ‘eight resignations’ in the morning brief. I’ll ask Day for their transfer slips. I still need eight people on Monday.",
+  sendTheResponseCount: "Send the response count",
+  nineHappyWorkersOutOfTen:
+    "Nine happy workers out of ten replies. Sixty couldn’t use the kiosk.",
+  joWithdrawsThe90HeadlineMara:
+    "Jo withdraws the 90% headline. Mara asks for a confidential way to answer on paid time.",
+  requestAnIndividualFollowUp: "Request an individual follow-up",
+  askItToIdentifyTheUnhappy:
+    "Ask IT to identify the unhappy respondent for a private call.",
+  solRefusesWePromisedConfidentialityGive:
+    "Sol refuses. “We promised confidentiality. Give me ten minutes with Mara and we can get both shifts a way to reply.”",
+  putPayFirst: "Put pay first",
+  schedulingLooksPopularTellFinanceTo:
+    "Scheduling looks popular. Tell Finance to price the bonus.",
+  financeAsksWhyPayCameUp:
+    "Finance asks why pay came up. Nobody asked about it, and all eight people who left the roster missed this survey.",
+  incomingCallJo: "Incoming call  /  Jo",
+  canIQuoteThe90: "Can I quote the 90%?",
+  financeWantsAReasonForThe:
+    "Finance wants a reason for the bonus. If nine out of ten like the timetable, that leaves pay, right?",
+  callLoggedJo: "Call logged  /  Jo",
+  theLineGoesQuiet: "The line goes quiet.",
+  askThePeopleWhoLeftToo:
+    "Ask the people who left, too. I can tell you what happened to my shifts. I can’t speak for them.",
+  maraCrewRep: "Mara · Crew rep",
+  sixtyOfUsClockOutAt:
+    "“Sixty of us clock out at 05:30. Twelve finish at seven. I’m on the 05:38 bus, thermos in hand. Last week they changed my shift twice after I’d booked childcare.”",
+  solItDesk: "Sol · IT desk",
+  foundTheLogKioskOpen06:
+    "“Found the log. Kiosk open 06:00 to 18:00 all week. One reply per person, only at clock-out. Same hours every day. Counts, yes. Names, no.”",
+  decrease: "Decrease",
+  increase: "Increase",
+  unfilledAdvertisedReliefSlots: "Unfilled / advertised relief slots",
+  depot: "Depot",
+  early: "Early",
+  late: "Late",
+  all: "All",
+  whichCrewTookTheBiggerHit: "Which crew took the bigger hit?",
+  trackCrewsLastMonth: "Track crews • Last month",
+  crew: "Crew",
+  atStart: "At start",
+  missing: "Missing",
+  day: "Day",
+  night: "Night",
+  joCircledTheEightIfEach:
+    "Jo circled the eight. If each crew had started with 100 people, how many names would have disappeared from each roster at last month’s rates?",
+  someoneFiledThisTwice: "Someone filed this twice.",
+  everyMissingNightWorkerEitherMoved:
+    "Every missing night worker either moved within Northline or resigned. Payroll confirms all completed moves are here.",
+  internalTransfersBadgeId: "Internal transfers • Badge ID",
+  moved: "Moved",
+  void: "Void",
+  copy: "Copy",
+  theseEightBadgesLeftNightsMark:
+    "These eight badges left nights. Mark the ones that <b>left Northline</b>.",
+  label90AreHappyWithScheduling: "“90% are happy with scheduling.”",
+  tenRepliesNinePositiveTheSurvey:
+    "Ten replies, nine positive. The survey was for the 72 workers still on nights. Two extensions are pencilled on the handset.",
+  howManyOfThe72Had: "How many of the 72 had no chance to reply?",
+  noticeMakesNoDifference: "“Notice makes no difference.”",
+  harborSentThisVerdictWithLast:
+    "Harbor sent this verdict with last month’s 80 relief slots. Early means posted at least a week ahead. Late means less. Can you sign off?",
+  allSlots: "All slots",
+  byDepot: "By depot",
+  howManyPercentagePointsHigherOr:
+    "How many percentage points higher (+) or lower (−) was the unfilled rate with late notice than with early notice?",
+  reviewClue: "Review",
+  investigation: "Investigation",
+  fileFinding: "File finding",
+  checkEvidence: "Check evidence",
+  imagineFiveIdenticalDayCrewsStanding:
+    "Imagine five identical day crews standing side by side. How many names would be missing?",
+  payrollStillHasSomeoneYouMarked:
+    "Payroll still has someone you marked. Which transfers took effect?",
+  isEverySlipProofOfA: "Is every slip proof of a move? Check the stamps.",
+  twoPeopleHaveDifferentPiecesOf:
+    "Two people have different pieces of this story. Call both first.",
+  whoWasShutOutEvenIf: "Who was shut out even if they wanted to reply?",
+  harborSSupervisorCallsBackWait:
+    "Harbor’s supervisor calls back. “Wait. Is that our figure or the network’s?”",
+  whoseRateIsHigherInEach:
+    "Whose rate is higher in each row? A positive gap means more empty slots with late notice.",
+  terminalSimulation: "Terminal  /  Simulation",
+  supposeEveryReliefSlotHasThe:
+    "Suppose every relief slot has the same 25% chance of going unfilled. Notice makes <b>no difference</b> here. Keep the two depots’ original group sizes.",
+  anotherMonth: "Another month",
+  run100More: "Run 100 more",
+  howOftenIsTheLateRate:
+    "How often is the late rate at least 10 points higher in both depots? This is one imaginary world. It can’t tell you the effect at Northline.",
+  returnToTerminal: "Return to terminal",
+  simulatedMonth: "Simulated month",
+  amberMarksAnUnfilledSlotGap:
+    "Amber marks an unfilled slot. Gap = late − early.",
+  of: "of",
+  simulatedMonthsMatchedOrExceededThe:
+    "simulated months matched or exceeded the observed gap in both depots.",
+  waitingForDispatch: "Waiting for dispatch",
+  theGateOpensWhenTheHandover:
+    "The gate opens when the handover goes through. Check at least two records to bring the line online.",
+  platformGateHandover: "Platform gate  /  Handover",
+  keyInYourReport: "Key in your report",
+  label2340Draft8800: "23:40 draft · 8800",
+  label8NightGaps8Quit00: "8 night gaps · 8 quit · 00 excluded",
+  fileThisAndYouLlMake: "“File this and you’ll make the train.”",
+  useYourRecordsOrFileThe:
+    "Use your records or file the draft. The last two digits count the workers the kiosk shut out.",
+  joSOriginalDraftIsReady: "Jo’s original draft is ready. To amend it,",
+  checkTheRemainingRecords: "check the remaining records",
+  nightGaps: "Night gaps",
+  quit: "Quit",
+  excluded: "Excluded",
+  clear: "Clear",
+  del: "Del",
+  fileReport: "File report",
+  notes: "Notes",
+  stillToCheck: "Still to check ·",
+  showGateCode: "Show gate code",
+  theHandoverNeedsAllFourDigits: "The handover needs all four digits.",
+  gateReleasedDraft: "Gate released  /  Draft",
+  joHasTheBonusFormOpen: "Jo has the bonus form open.",
+  eightResignationsThenGiveMeThe:
+    "Eight resignations, then. Give me the word and I’ll use the fund for a night bonus.",
+  theTrainIsAtThePlatform:
+    "The train is at the platform. You can still pull the report back.",
+  signAndBoard: "Sign and board",
+  keepInvestigating: "Keep investigating",
+  beforeSigningACorrection: "before signing a correction.",
+  aCorrectionNeedsAllFourChecks:
+    "A correction needs all four checks. Open your notes to see what’s missing.",
+  aTransferStillLeavesAGap:
+    "A transfer still leaves a gap. How many posts need cover?",
+  howManyActuallyLeftNorthline: "How many actually left Northline?",
+  countThoseUnableToUseThe:
+    "Count those unable to use the kiosk, even if they wanted to reply.",
+  fundANightBonus: "Fund a night bonus",
+  payEveryoneWhoStaysOnNights:
+    "Pay everyone who stays on nights for three months. Ask Operations to absorb Monday’s gaps.",
+  theMoneyIsCommitted: "The money is committed.",
+  financeApprovesThePaymentJoTurns:
+    "Finance approves the payment. Jo turns over the form. “Where’s the part about Monday?”",
+  thePaymentLanded: "The payment landed.",
+  twoCrewMembersTellMaraThe:
+    "Two crew members tell Mara the money helped. Monday still needed emergency cover. Finance asks how many resignations the bonus prevented. There’s no comparison group.",
+  aBonusMightHelpRetentionIt:
+    "A bonus might help retention. It cannot fill an empty post on its own. Ask leavers about pay and other reasons in confidence.",
+  bookTheReliefCrew: "Book the relief crew",
+  buyEightQualifiedReliefSlotsFor:
+    "Buy eight qualified relief slots for Monday. Test earlier schedules with both depots and invite leavers to talk.",
+  eightNamesInInk: "Eight names in ink.",
+  joBooksTheReliefCrewMara:
+    "Jo books the relief crew. Mara texts from the bus. “I’m in for the trial. Count changes after posting too, will you?”",
+  thePencilMarksMatter: "The pencil marks matter.",
+  mondayRanWithAFullCrew:
+    "Monday ran with a full crew. On paper every trial roster went up early. Mara brings one covered in pencil marks. Three shifts moved after posting. The team adds a measure of how much notice people actually got.",
+  compareTeamsAssignedToEarlyOr:
+    "Compare teams assigned to early or usual notice within depots. Track changes and overtime, check for swaps between teams and plan enough observations before promising a result.",
+  startASchedulingPilot: "Start a scheduling pilot",
+  keepTheFundInReserveWhile:
+    "Keep the fund in reserve while two depots test a week’s notice. Leave Monday to the usual call list.",
+  joCallsYouBack: "Jo calls you back.",
+  theTrialCanWaitUntilBreakfast:
+    "“The trial can wait until breakfast. I’ve got eight empty lines on Monday’s sheet. Who do I call first?” The doors close while you’re still on the platform.",
+  theTrialHasABlindSpot: "The trial has a blind spot.",
+  dispatchFilledSixGapsAndPostponed:
+    "Dispatch filled six gaps and postponed two jobs. Harbor posted early whenever cover was already lined up. The supervisor asks whether certainty made early posting possible in the first place.",
+  arrangeShortTermCoverFirstAssign:
+    "Arrange short-term cover first. Assign posting schedules in advance and check how teams follow them. A small trial can expose practical hurdles before it can establish an effect.",
+  payForMondayOnly: "Pay for Monday only",
+  offerAOneNightPremiumTo:
+    "Offer a one-night premium to qualified volunteers within rest limits. Use relief staff for any gaps. Ask why people left before a longer commitment.",
+  theCallListOpens: "The call list opens.",
+  maraGetsFourVolunteersDispatchBooks:
+    "Mara gets four volunteers. Dispatch books relief for the rest. Jo puts the recurring bonus on hold. “I want to hear from the people who moved, too.”",
+  oneShiftAtATime: "One shift at a time.",
+  mondayWasCoveredAWorkerWho:
+    "Monday was covered. A worker who transferred says the new depot is closer to home. One leaver mentions pay. Another declines to talk. Jo asks how to learn more without putting anyone on the spot.",
+  oneOffCoverBuysTimeCheck:
+    "One-off cover buys time. Check who repeatedly takes extra shifts and protect rest. Invite confidential exit feedback and report themes only when people cannot be identified.",
+  signJoSDraft: "Sign Jo’s draft",
+  releaseTheBonusOnTheStrength:
+    "Release the bonus on the strength of the draft.",
+  youCaughtTheTrain: "You caught the train.",
+  theGateClicksYouSlipInto:
+    "The gate clicks. You slip into a window seat just as the doors close. Jo’s message arrives before the first tunnel. “Signed. Thanks for being quick.”",
+  fiveFamiliarFaces: "Five familiar faces.",
+  youSpotFiveOfTheMissing:
+    "You spot five of the missing crew at another Northline depot. They transferred. Only three resigned. The bonus used the fund, and Monday’s cover came out of emergency overtime. Nobody knows whether the bonus helped anyone stay.",
+  goBackToTheRecordsThe:
+    "Go back to the records. The same eight names mean different things to payroll and to the supervisor filling Monday’s shifts.",
+  handoverAccepted2359: "Handover accepted  /  23:59",
+  oneFundEightOpenPosts: "One fund. Eight open posts.",
+  iCanPayForABlanket:
+    "I can pay for a blanket bonus or buy cover for Monday. Dispatch can mix volunteers and relief. A scheduling trial uses staff time. What do I sign?",
+  reviewTheEvidence: "Review the evidence",
+  callToJoEvidence: "Call to Jo  /  Evidence",
+  pinTwoNotebookEntriesToYour:
+    "Pin two notebook entries to your advice. Jo will take them into her call with Finance.",
+  callJo: "Call Jo",
+  changePlan: "Change plan",
+  unpinOneEntryBeforeYouSwap: "Unpin one entry before you swap it.",
+  eightNamesCostMeEightPlaces:
+    "Eight names cost me eight places. Why are you telling me about transfers?",
+  weStillNeedEightPeopleOn:
+    "We still need eight people on Monday. We need to know why people switched jobs before we price a bonus.",
+  finance: "Finance",
+  whatMakesYouThinkThoseThree:
+    "What makes you think those three left over pay?",
+  weDonTKnowInviteThe:
+    "We don’t know. Invite the three leavers to a confidential conversation.",
+  iMOnThe0538:
+    "I’m on the 05:38 bus. Who spoke for the sixty of us who’d gone home?",
+  giveBothShiftsPaidTimeAnd:
+    "Give both shifts paid time and a confidential way to answer. Report groups only.",
+  theHarborSupervisor: "The Harbor supervisor",
+  wePostEarlyWhenWeAlready:
+    "We post early when we already have cover. Have you got cause and effect the right way round?",
+  thatCouldExplainTheGapTest:
+    "That could explain the gap. Test assigned notice periods and track late changes.",
+  iNeedAnActualNumberFor:
+    "I need an actual number for Dispatch. What have you allowed for Monday?",
+  allEightOpeningsCheckTheRelief:
+    "All eight openings. Check the relief list against rest and qualification requirements.",
+  canIPutTenPointsFewer:
+    "Can I put ten points fewer empty shifts in my forecast?",
+  noOneSlotInTenCan:
+    "No. One slot in ten can erase that gap. We need a fair comparison over more shifts.",
+  pickTwoEntriesFirst: "Pick two entries first.",
+  conferenceLine2359: "Conference line  /  23:59",
+  oneObjection: "One objection",
+  replyAndCommit: "Reply and commit",
+  standByTheOriginalBrief: "Stand by the original brief",
+  sendThePlanAndTheTwo: "Send the plan and the two entries as they are.",
+  swapEvidence: "Swap evidence",
+  noPrediction: "No prediction",
+  finalCall: "Final call",
+  joFiledTheDraftBeforeAll:
+    "Jo filed the draft before all the questions were settled.",
+  responded: "Your reply to {who} was “{answer}”",
+  unanswered:
+    "{who} flags the unanswered question in the minutes. Finance puts renewal on hold.",
+  label30DaysLater0530: "30 days later  /  05:30",
+  label0001Platform4: "00:01  /  Platform 4",
+  label0000OnBoard: "00:00  /  On board",
+  teamDebrief: "Team debrief",
+  tryAnotherEnding: "Try another ending",
+  reopenTheCase: "Reopen the case",
+  rewindTo2340: "Rewind to 23:40",
+  shareGame: "Share game",
+  label30DaysLater: "30 days later",
+  titleScreen: "Title screen",
+  playWithYourTeam: "Play with your team",
+  allow15MinutesPlusDiscussionShare:
+    "Allow 15 minutes plus discussion. Share a screen. One person plays Jo, the station director, one speaks for the crew and one operates the controls. Swap after each clue. Ask everyone to vote before you file the handover.",
+  evidenceSent: "Evidence sent",
+  and: "and",
+  northlineTeamDebrief: "Northline  /  Team debrief",
+  whatChangedYourMind: "What changed your mind?",
+  backAtWork: "Back at work",
+  whichNumberWouldYourTeamCheck:
+    "Which number would your team check before spending money? Who will check it? The ending is one fictional possibility. It can’t tell us what would have happened under another plan.",
+  inviteYourTeam: "Invite your team",
+  printDebrief: "Print debrief",
+  eightNamesHaveVanishedFromA:
+    "Eight names have vanished from a railway roster. Would you approve a night bonus? Try Night Shift 2.0, a free People Analytics escape room. Allow 10–15 minutes. No sign-in or stats background needed. Bring your recommendation to our next team discussion.",
+  shareNightShift: "Share Night Shift",
+  shareText:
+    "Send the game or play together on one screen. The link leaves out your progress, decisions and answers.",
+  gameLink: "Game link",
+  copyLink: "Copy link",
+  share: "Share",
+  copyInvitation: "Copy invitation",
+  gameLinkCopied: "Game link copied.",
+  invitationAndLinkCopied: "Invitation and link copied.",
+  copyManually: "Copy manually",
+  copied: "Copied.",
+  howToPlay: "How to play",
+  howFirst:
+    "You’re on duty with Jo, the station director. Record your first instinct. Search the office by touch, mouse or Tab and Enter. A gold diamond marks each object. Your notebook can open it too.",
+  howNext:
+    "Watch for a pulsing <b>!</b> when evidence changes. Answer Jo’s call and correct the roster. The door accepts a four-digit handover. Decide whose numbers you trust.",
+  howLast:
+    "Only discoveries advance the clock. Use Hint for more help, and Esc or × to close a panel. Progress stays on this device when browser storage is available.",
+  gotIt: "Got it",
+  behindTheGame: "Behind the game",
+  makingNightShift20: "Making Night Shift 2.0",
+  aboutFirst:
+    "What does a People Analytics team do when a manager has already decided what the numbers mean? Luděk Stehlík proposed a playable way to explore that question with colleagues.",
+  production: "Human direction, AI-assisted production",
+  made: "Luděk chose ChatGPT Astra 6.3 for the experiment and set the brief and audience. OpenAI’s coding assistant researched public examples, designed this fictional railway case, wrote the dialogue and code, and ran tests. OpenAI image generation produced the station, office, carriage and dawn scenes. The title and controls use vector graphics. The browser synthesizes rain and sound effects.",
+  review: "Independent review",
+  reviewBody:
+    "Claude Opus 5.5 reviewed the original Night Shift. Its feedback shaped version 2.0, including the red eight, Jo’s follow-up call and the chance to see where a hasty decision leads.",
+  under: "Under the hood",
+  privacy:
+    "The data, people and outcomes are fictional. The choices and consequences are scripted. The optional simulation draws new numbers in your browser. No live AI, accounts, tracking scripts or player data submissions. Your first instinct, evidence and decisions stay in browser storage. GitHub Pages serves the files and may log requests.",
+  sources: "The general format has precedents, including",
+  original:
+    "The railway story, puzzles and artwork were created for Night Shift.",
+  sourceLink: "Source code and design notes",
+  fonts: "Barlow and IBM Plex Mono under the SIL Open Font License.",
+  gameMenu: "Game menu",
+  resume: "Resume",
+  shareWithYourTeam: "Share with your team",
+  restartGame: "Restart game",
+  eightGapsThreeResignationsSixtyExcluded:
+    "Eight gaps, three resignations, sixty excluded. Enter 8360.",
+  restart: "Restart",
+  clearYourProgress: "Clear your progress?",
+  thisErasesTheCluesAndEnding:
+    "This erases the clues and ending saved on this browser.",
+  startOver: "Start over",
+  cancel: "Cancel",
+  fullScreenIsUnavailableHere: "Full screen is unavailable here.",
+  exitFullScreen: "Exit full screen",
+  fullScreen: "Full screen",
+  pts: "pts",
+  langGuide: "Game language",
+  quote: "“{line}”",
+  translations:
+    "An AI assistant translated the English script into French, German, Spanish and Czech. All five scripts ship with the game.",
+  facilitatorGuide: "Facilitator guide",
+  beforePlay: "Before you play",
+  setup:
+    "Allow 15 minutes to play and 5–10 minutes to talk. Each group can share one screen. For individual play, send the link in each player’s preferred language. Everyone keeps their own notes and decisions.",
+  inOffice:
+    "Have one person play Jo, one represent the crew and one operate the controls. Vote on the bonus before you open any records. Swap roles after each clue. When a number seems convincing, ask who might be missing from it.",
+  atGate:
+    "Compare the draft with your notes. Which figures would you sign? Give one person 30 seconds to defend a plan using two pieces of evidence. Let the crew representative challenge it.",
+  afterPlay:
+    "Compare your first vote with the final decision. What changed your mind? Open the team debrief to print or save a PDF. Pick one number you use at work and agree who will check it and when. Leave personal employee information out of the discussion.",
+};

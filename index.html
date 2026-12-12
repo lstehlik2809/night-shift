@@ -40,8 +40,13 @@
       as="image"
       media="(orientation: landscape)"
     />
-    <link rel="stylesheet" href="style.css?v=20" />
-    <script defer src="game.js?v=20"></script>
+    <link rel="stylesheet" href="style.css?v=21" />
+    <script defer src="locales/en.js?v=21"></script>
+    <script defer src="locales/fr.js?v=21"></script>
+    <script defer src="locales/de.js?v=21"></script>
+    <script defer src="locales/es.js?v=21"></script>
+    <script defer src="locales/cs.js?v=21"></script>
+    <script defer src="game.js?v=21"></script>
   </head>
   <body>
     <main id="stage">
@@ -49,10 +54,33 @@
       <canvas id="rain" aria-hidden="true"></canvas>
       <header>
         <button class="brand" data-do="home" title="Return to the title screen">
-          <img src="assets/train.svg" alt="" />NORTHLINE
+          <img src="assets/train.svg" alt="" /><span class="railway"
+            >NORTHLINE</span
+          >
           <span class="version">2.0</span>
         </button>
         <nav aria-label="Game controls">
+          <label class="tool langpick" title="Game language">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3 12h18" />
+            </svg>
+            <span id="langCode" aria-hidden="true">EN</span>
+            <select id="language" aria-label="Game language">
+              <option lang="en" value="en">English</option>
+              <option lang="fr" value="fr">Français</option>
+              <option lang="de" value="de">Deutsch</option>
+              <option lang="es" value="es">Español</option>
+              <option lang="cs" value="cs">Čeština</option>
+            </select>
+          </label>
           <button
             class="tool"
             data-do="sound"

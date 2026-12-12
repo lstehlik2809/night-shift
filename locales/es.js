@@ -1,0 +1,470 @@
+messages.es = {
+  tagline: "Un escape room de People Analytics",
+  intro1: "Faltan ocho nombres en el turno de noche.",
+  intro2: "Resuelve el caso y alcanza el último tren.",
+  homeTitle: "Volver al inicio",
+  controls: "Controles del juego",
+  menu: "Menú",
+  opening: "Abriendo la oficina…",
+  soundUnavailableInThisBrowser:
+    "El sonido no está disponible en este navegador.",
+  muteSound: "Silenciar",
+  turnSoundOn: "Activar sonido",
+  fundTheBonus: "Aprobar el plus",
+  declineTheBonus: "Rechazar el plus",
+  iNeedEvidence: "Necesito más datos",
+  rosterBoard: "Tablón de turnos",
+  theBiggerCrew: "El equipo más numeroso",
+  thisMonth4Of20Day:
+    "Este mes salieron del turno de día 4 de 20 personas (20 %) y del de noche 8 de 80 (10 %). Un mes no basta para saber si es habitual.",
+  whatWouldWeSeeAcrossA: "¿Qué veríamos al revisar un año de turnos nocturnos?",
+  eightNightPostsAreOpenFour:
+    "Hay ocho vacantes de noche. Cuatro personas salieron del turno de día.",
+  wouldTheSameNumberOfMissing:
+    "¿Significa lo mismo perder a varias personas en un equipo de veinte que en uno de ochenta?",
+  divideMissingNamesByThatCrew:
+    "Divide las bajas de cada turno entre su plantilla inicial y multiplica por 100.",
+  setDayTo20AndNight: "Pon Día en 20 y Noche en 10.",
+  personnelFiles: "Expedientes de personal",
+  fivePeopleAreStillHere: "Cinco siguen aquí",
+  ofEightMissingNamesFiveTransferred:
+    "De las ocho personas, cinco cambiaron de puesto y tres renunciaron. No sabemos por qué. Falta el número de renuncias del turno de día.",
+  whoCountsAsALossTo:
+    "¿A quién pierde el supervisor aunque siga en la nómina de la empresa?",
+  fiveTransferredThreeResignedNoOne:
+    "Cinco traslados y tres renuncias. No constan los motivos.",
+  useTheStampOnEachSlip:
+    "Fíjate en los sellos. Algunos trámites no llegaron a hacerse efectivos.",
+  aDuplicateCountsOnceTheCancelled:
+    "Cada duplicado cuenta una sola vez. El traslado del número 18 se anuló.",
+  markBadges1839And58: "Marca las credenciales 18, 39 y 58.",
+  deskPhone: "Teléfono",
+  onlyTheLateCrewHadA: "Solo pudieron opinar quienes salían más tarde",
+  nineOfTenRepliesWerePositive:
+    "Nueve de diez respuestas fueron positivas. De las 72 personas que quedaban, 60 no pudieron usar el quiosco. Dos pudieron y no respondieron. Tampoco se encuestó a quienes se fueron.",
+  whoCanTAnswerOurQuestions:
+    "¿Quién no puede responder en el trabajo? ¿Cómo recabar su opinión sin exponer a nadie?",
+  theKioskExcluded60PeopleMara:
+    "60 personas sin acceso al quiosco. A Mara le cambiaron el turno dos veces.",
+  callBothExtensionsListenForTimes:
+    "Llama a las dos extensiones. Fíjate en los horarios.",
+  onlyPeopleClockingOutBetween06:
+    "Solo podían responder al fichar la salida entre las 06:00 y las 18:00. ¿Cuántas personas salían antes?",
+  enter60TheOther12Could:
+    "Escribe 60. Las otras 12 podían responder, aunque solo 10 lo hicieron.",
+  dispatchTerminal: "Terminal de control",
+  twoIdenticalTotals: "Dos totales idénticos",
+  bothNoticeGroupsHad25Unfilled:
+    "Con ambos plazos quedó vacante el 25 %. En cada depósito la tasa fue 10 puntos menor con aviso temprano. Una plaza de diez puede borrar la diferencia. Saber de antemano con quién contar también podría explicarla.",
+  whatWouldMakeItEasierBoth:
+    "¿Qué podría facilitar tanto publicar antes como cubrir las plazas?",
+  theGapInsideEachDepotWas:
+    "Diferencia de 10 puntos en cada depósito. Se desconoce la causa.",
+  whatSBehindTheTwoTotals: "¿Qué ocultan los totales? Prueba otra vista.",
+  subtractEarlyFromLateIfEarly:
+    "Resta la tasa temprana de la tardía. Si son 10 % y 20 %, la diferencia es de +10 puntos porcentuales.",
+  chooseByDepotAndSetBoth: "Elige Por depósito y pon ambas diferencias en +10.",
+  correctTheBoard: "Corregir el tablón",
+  answerJo: "Contestar a Jo",
+  close: "Cerrar",
+  viewEnding: "Ver final",
+  continue: "Continuar",
+  startGame: "Jugar",
+  exitKeypad: "Teclado de salida",
+  dispatchOffice: "Sala de control",
+  aRainyStationOfficeThereAre:
+    "Oficina de la estación bajo la lluvia. Horarios y archivador a la izquierda, ordenador y teléfono sobre la mesa y puerta cerrada a la derecha.",
+  actionNeeded: ", pendiente",
+  solved: ", resuelto",
+  label3Quit5Moved: "3 bajas · 5 traslados",
+  label4Clues: "/ 4 pistas",
+  sendYourRecommendation: "Enviar propuesta",
+  fileYourHandover: "Enviar informe",
+  searchTheOffice: "Explorar la sala",
+  notebook: "Cuaderno",
+  hint: "Ayuda",
+  label8Resignations: "8 renuncias",
+  label3Resigned5Transferred: "3 renuncias + 5 traslados",
+  label8NightPostsStillOpen: "8 vacantes de noche",
+  northlineSunday2340: "Northline / Domingo 23:40",
+  theLastTrainLeavesAtMidnight: "El último tren sale a medianoche.",
+  joStationDirector: "Jo · Jefa de estación",
+  iCircledTheEightOnThe:
+    "He rodeado el ocho. Ocho nombres menos de noche en un mes, el doble que de día. Necesito ocho personas para el lunes por la noche. ¿Uso el presupuesto para pagar un plus y evitar más renuncias?",
+  youReThePeopleAnalyticsPartner:
+    "Estás de guardia en People Analytics. La puerta del andén está cerrada. Entrega el informe de turno en la puerta para salir.",
+  whatSYourFirstInstinct: "¿Qué te dice la intuición?",
+  thisStaysInYourNotebookJo:
+    "Se guarda en tu cuaderno. Jo puede esperar tu decisión final.",
+  caseNotebook: "Cuaderno del caso",
+  mondayNight: "Lunes por la noche",
+  joNeedsEightPeopleForMonday:
+    "Jo necesita ocho personas para el lunes. Tiene un solo presupuesto. Tu primera idea fue",
+  unrecorded: "sin respuesta",
+  inspectThisObject: "Examinar objeto",
+  platformGate: "Acceso al andén",
+  fieldManual: "Guía de juego",
+  whereAreYouStuck: "¿Dónde te has atascado?",
+  seeAHintForThisObject: "Ver una pista sobre este objeto",
+  theOverallNumbersMatchWithinEach:
+    "Los totales coinciden. En cada fila, ¿qué grupo deja más plazas vacantes de cada cien?",
+  whichClockOutTimeFallsOutside:
+    "¿Qué salida queda fuera del horario del quiosco?",
+  anotherHint: "Otra pista",
+  showSolution: "Ver solución",
+  goToTheGate: "Ir a la puerta",
+  backToTheOffice: "Volver a la sala",
+  joIsOnTheOtherLine: "Jo está en la otra línea",
+  theTransferSlipsBelongWithJo:
+    "Compara los traslados con el cuadrante de Jo. Revisa la cifra marcada.",
+  runTheMonthAgain: "Repetir el mes",
+  reviewEvidence: "Revisar pistas",
+  nightRosterCorrection: "Turno de noche / Corrección",
+  whatGoesInJoSReport: "¿Qué debe incluir Jo en el informe?",
+  threeOf80NightWorkersResigned:
+    "De noche renunciaron 3 de 80. Del turno de día salieron 4 de 20. Finanzas pregunta qué turno tiene la mayor <b>tasa de renuncias</b>.",
+  dayShift: "Turno de día",
+  fourOutOfTwentyIsHigher: "Cuatro de veinte es más que tres de ochenta.",
+  nightShift: "Turno de noche",
+  eightNamesCameOffTheNight: "Del turno de noche desaparecieron ocho nombres.",
+  leaveTheRankingBlank: "Dejar la comparación en blanco",
+  requestTheDayCrewSExit: "Pide los registros de bajas del turno de día.",
+  weKnowFourLeftTheDay:
+    "Cuatro salieron del turno de día. ¿Cuántas siguen en nómina?",
+  allEightPlacesNeedCoverHow:
+    "Hay ocho plazas por cubrir. ¿Cuántas personas dejaron Northline?",
+  dispatchAmended: "Control / Informe corregido",
+  joCrossesOutALine: "Jo tacha una línea.",
+  iWasAboutToPutEight:
+    "Iba a poner «ocho renuncias» en el informe de mañana. Pediré los traslados del turno de día. Para el lunes me siguen faltando ocho personas.",
+  sendTheResponseCount: "Enviar el recuento",
+  nineHappyWorkersOutOfTen:
+    "Nueve opiniones positivas de diez. Sesenta personas sin acceso al quiosco.",
+  joWithdrawsThe90HeadlineMara:
+    "Jo retira el titular del 90 %. Mara pide poder responder de forma confidencial en horario laboral.",
+  requestAnIndividualFollowUp: "Pedir una llamada individual",
+  askItToIdentifyTheUnhappy:
+    "Pide a Informática el nombre de la persona insatisfecha para llamarla en privado.",
+  solRefusesWePromisedConfidentialityGive:
+    "Sol se niega. «Prometimos confidencialidad. Dame diez minutos con Mara y buscaremos la forma de que respondan ambos turnos».",
+  putPayFirst: "Dar prioridad al sueldo",
+  schedulingLooksPopularTellFinanceTo:
+    "Los horarios parecen gustar. Pide a Finanzas que calcule el coste del plus.",
+  financeAsksWhyPayCameUp:
+    "Finanzas pregunta de dónde sale el tema del sueldo. Nadie preguntó por él y quienes salieron del turno no participaron.",
+  incomingCallJo: "Llamada entrante / Jo",
+  canIQuoteThe90: "¿Puedo citar el 90 %?",
+  financeWantsAReasonForThe:
+    "Finanzas quiere una justificación para el plus. Si a nueve de cada diez les gusta el horario, será el sueldo, ¿no?",
+  callLoggedJo: "Llamada registrada / Jo",
+  theLineGoesQuiet: "Silencio al otro lado.",
+  askThePeopleWhoLeftToo:
+    "Pregunta también a quienes se fueron. Puedo contarte lo de mis turnos, pero no hablar por ellos.",
+  maraCrewRep: "Mara · Delegada",
+  sixtyOfUsClockOutAt:
+    "«Sesenta fichamos la salida a las 05:30. Doce terminan a las siete. Yo voy en el autobús de las 05:38, termo en mano. La semana pasada me cambiaron dos veces el turno cuando ya tenía a alguien para cuidar a los niños».",
+  solItDesk: "Sol · Informática",
+  foundTheLogKioskOpen06:
+    "«Encontré el registro. Quiosco abierto de 06:00 a 18:00 toda la semana. Una respuesta por persona, solo al fichar la salida. El mismo horario todos los días. Cifras sí, nombres no».",
+  decrease: "Reducir",
+  increase: "Aumentar",
+  unfilledAdvertisedReliefSlots: "Refuerzos sin cubrir / ofertados",
+  depot: "Depósito",
+  early: "Antes",
+  late: "Tarde",
+  all: "Total",
+  whichCrewTookTheBiggerHit: "¿Qué turno perdió más personal?",
+  trackCrewsLastMonth: "Equipos de vía • Mes pasado",
+  crew: "Turno",
+  atStart: "Inicio",
+  missing: "Bajas",
+  day: "Día",
+  night: "Noche",
+  joCircledTheEightIfEach:
+    "Jo ha rodeado el ocho. Si cada turno hubiera empezado con 100 personas, ¿cuántas habrían salido de cada uno con las tasas del mes pasado?",
+  someoneFiledThisTwice: "Hay un documento duplicado.",
+  everyMissingNightWorkerEitherMoved:
+    "Cada persona que dejó el turno de noche se trasladó dentro de Northline o renunció. Nóminas confirma que aquí figuran todos los traslados efectivos.",
+  internalTransfersBadgeId: "Traslados internos • N.º de empleado",
+  moved: "Traslado",
+  void: "Nulo",
+  copy: "Copia",
+  theseEightBadgesLeftNightsMark:
+    "Estas ocho personas salieron del turno de noche. Marca las que <b>dejaron Northline</b>.",
+  label90AreHappyWithScheduling: "«El 90 % está satisfecho con los horarios».",
+  tenRepliesNinePositiveTheSurvey:
+    "Diez respuestas, nueve positivas. La encuesta iba dirigida a las 72 personas que seguían de noche. Hay dos extensiones anotadas en el teléfono.",
+  howManyOfThe72Had:
+    "¿Cuántas de las 72 personas no tuvieron ocasión de responder?",
+  noticeMakesNoDifference: "«El plazo de aviso no influye».",
+  harborSentThisVerdictWithLast:
+    "Es el veredicto de Harbor sobre las 80 plazas de refuerzo del mes pasado. «Antes» significa con al menos una semana de antelación y «Tarde», con menos. ¿Lo apruebas?",
+  allSlots: "Todas",
+  byDepot: "Por depósito",
+  howManyPercentagePointsHigherOr:
+    "¿Cuántos puntos porcentuales mayor (+) o menor (−) fue la tasa de vacantes con aviso tardío respecto al temprano?",
+  reviewClue: "Revisión",
+  investigation: "Investigación",
+  fileFinding: "Registrar",
+  checkEvidence: "Comprobar",
+  imagineFiveIdenticalDayCrewsStanding:
+    "Imagina cinco equipos de día idénticos. ¿Cuántos nombres faltarían en total?",
+  payrollStillHasSomeoneYouMarked:
+    "Alguien que has marcado sigue en nómina. ¿Qué traslados se hicieron efectivos?",
+  isEverySlipProofOfA:
+    "¿Todos los documentos acreditan traslados? Revisa los sellos.",
+  twoPeopleHaveDifferentPiecesOf:
+    "Dos personas conocen partes distintas de la historia. Llama a ambas.",
+  whoWasShutOutEvenIf: "¿Quién no podía responder aunque quisiera?",
+  harborSSupervisorCallsBackWait:
+    "Llama el encargado de Harbor. «Un momento, ¿esa cifra es nuestra o de toda la red?»",
+  whoseRateIsHigherInEach:
+    "¿Qué tasa es mayor en cada fila? Un valor positivo indica más vacantes con aviso tardío.",
+  terminalSimulation: "Terminal / Simulación",
+  supposeEveryReliefSlotHasThe:
+    "Supón que cada plaza tiene un 25 % de probabilidad de quedar vacante. El plazo <b>no influye</b>. Conservamos los tamaños de los grupos de ambos depósitos.",
+  anotherMonth: "Otro mes",
+  run100More: "Simular 100 más",
+  howOftenIsTheLateRate:
+    "¿Con qué frecuencia la tasa tardía supera a la temprana en al menos 10 puntos en ambos depósitos? Este escenario ficticio no mide el efecto en Northline.",
+  returnToTerminal: "Volver al terminal",
+  simulatedMonth: "Mes simulado",
+  amberMarksAnUnfilledSlotGap:
+    "Ámbar indica vacantes. Diferencia = tarde − antes.",
+  of: "de",
+  simulatedMonthsMatchedOrExceededThe:
+    "meses simulados con una diferencia igual o mayor en ambos depósitos.",
+  waitingForDispatch: "Esperando conexión",
+  theGateOpensWhenTheHandover:
+    "La puerta se abre al enviar el informe. Comprueba al menos dos registros para activar la línea.",
+  platformGateHandover: "Acceso al andén / Relevo",
+  keyInYourReport: "Introduce el informe",
+  label2340Draft8800: "Borrador de las 23:40 · 8800",
+  label8NightGaps8Quit00: "8 vacantes · 8 renuncias · 00 sin acceso",
+  fileThisAndYouLlMake: "«Envía esto y llegarás a tiempo al tren».",
+  useYourRecordsOrFileThe:
+    "Usa tus datos o el borrador. Las dos últimas cifras indican cuántas personas no pudieron usar el quiosco.",
+  joSOriginalDraftIsReady:
+    "El borrador de Jo está listo. Para corregirlo, toca",
+  checkTheRemainingRecords: "revisar los demás registros",
+  nightGaps: "Vacantes",
+  quit: "Renuncias",
+  excluded: "Sin acceso",
+  clear: "Borrar",
+  del: "Quitar",
+  fileReport: "Enviar",
+  notes: "Notas",
+  stillToCheck: "Pendiente ·",
+  showGateCode: "Ver código",
+  theHandoverNeedsAllFourDigits: "El informe requiere cuatro cifras.",
+  gateReleasedDraft: "Acceso autorizado / Borrador",
+  joHasTheBonusFormOpen: "Jo tiene listo el formulario.",
+  eightResignationsThenGiveMeThe:
+    "Ocho renuncias, entonces. Dame el visto bueno y destino el presupuesto al plus de noche.",
+  theTrainIsAtThePlatform:
+    "El tren está en el andén. Aún puedes retirar el informe.",
+  signAndBoard: "Firmar y subir",
+  keepInvestigating: "Seguir investigando",
+  beforeSigningACorrection: "antes de firmar la corrección.",
+  aCorrectionNeedsAllFourChecks:
+    "Una corrección requiere las cuatro comprobaciones. Consulta el cuaderno para ver qué falta.",
+  aTransferStillLeavesAGap:
+    "Un traslado también deja una vacante. ¿Cuántas plazas debes cubrir?",
+  howManyActuallyLeftNorthline:
+    "¿Cuántas personas dejaron realmente Northline?",
+  countThoseUnableToUseThe:
+    "Cuenta a quienes no podían usar el quiosco aunque quisieran.",
+  fundANightBonus: "Pagar un plus nocturno",
+  payEveryoneWhoStaysOnNights:
+    "Pagar a quienes sigan de noche tres meses. Pedir a Operaciones que cubra las vacantes del lunes.",
+  theMoneyIsCommitted: "El dinero está comprometido.",
+  financeApprovesThePaymentJoTurns:
+    "Finanzas aprueba el pago. Jo da la vuelta al formulario. «¿Dónde está lo del lunes?»",
+  thePaymentLanded: "El plus ya se ha pagado.",
+  twoCrewMembersTellMaraThe:
+    "Dos personas le dicen a Mara que el dinero les ayudó. Aun así hubo que buscar refuerzos de urgencia el lunes. Finanzas pregunta cuántas renuncias evitó el plus. No hay grupo de comparación.",
+  aBonusMightHelpRetentionIt:
+    "Un plus puede favorecer la permanencia, pero no cubre por sí solo un puesto. Pregunta en privado a quienes se fueron por el sueldo y otros motivos.",
+  bookTheReliefCrew: "Reservar refuerzos",
+  buyEightQualifiedReliefSlotsFor:
+    "Reservar ocho refuerzos cualificados para el lunes. Probar horarios anticipados en ambos depósitos y ofrecer entrevistas a quienes se fueron.",
+  eightNamesInInk: "Ocho nombres a tinta.",
+  joBooksTheReliefCrewMara:
+    "Jo reserva los refuerzos. Mara escribe desde el autobús. «Me apunto a la prueba. ¿Vais a contar también los cambios después de publicar el horario?»",
+  thePencilMarksMatter: "Marcas de lápiz.",
+  mondayRanWithAFullCrew:
+    "El lunes se cubrieron todos los puestos. En teoría, todos los horarios de la prueba se publicaron antes. Mara trae uno lleno de anotaciones. Tres turnos cambiaron después. El equipo empieza a medir el aviso real que recibió cada persona.",
+  compareTeamsAssignedToEarlyOr:
+    "Compara en cada depósito los equipos asignados al aviso anticipado o al habitual. Registra cambios, horas extra e intercambios entre equipos. Planifica suficientes observaciones antes de prometer resultados.",
+  startASchedulingPilot: "Probar nuevos plazos",
+  keepTheFundInReserveWhile:
+    "Reservar el presupuesto mientras ambos depósitos prueban una semana de aviso. Recurrir a la lista habitual para el lunes.",
+  joCallsYouBack: "Jo vuelve a llamar.",
+  theTrialCanWaitUntilBreakfast:
+    "«La prueba puede esperar al desayuno. Tengo ocho líneas vacías para el lunes. ¿A quién llamo primero?» Las puertas se cierran y sigues en el andén.",
+  theTrialHasABlindSpot: "El punto ciego.",
+  dispatchFilledSixGapsAndPostponed:
+    "Control cubrió seis plazas y aplazó dos trabajos. Harbor publicaba antes cuando ya tenía al personal confirmado. El encargado pregunta si esa certeza permitió publicar con antelación.",
+  arrangeShortTermCoverFirstAssign:
+    "Resuelve primero la cobertura inmediata. Asigna los plazos de antemano y comprueba su cumplimiento. Una prueba pequeña puede revelar obstáculos prácticos antes de demostrar un efecto.",
+  payForMondayOnly: "Pagar solo el lunes",
+  offerAOneNightPremiumTo:
+    "Ofrecer un plus de una noche a voluntarios cualificados respetando los descansos. Completar con refuerzos. Preguntar por los motivos de salida antes de comprometerse a largo plazo.",
+  theCallListOpens: "Empiezan las llamadas.",
+  maraGetsFourVolunteersDispatchBooks:
+    "Mara consigue cuatro voluntarios. Control reserva el resto. Jo aplaza el plus recurrente. «También quiero escuchar a quienes cambiaron de puesto».",
+  oneShiftAtATime: "Turno a turno.",
+  mondayWasCoveredAWorkerWho:
+    "El lunes se cubrió el turno. Una persona trasladada vive más cerca del nuevo depósito. Otra que se fue menciona el sueldo. Alguien prefiere no hablar. Jo pregunta cómo saber más sin presionar a nadie.",
+  oneOffCoverBuysTimeCheck:
+    "Un refuerzo puntual da margen. Vigila quién repite turnos extra y protege el descanso. Ofrece entrevistas de salida confidenciales y comunica solo temas que no identifiquen a nadie.",
+  signJoSDraft: "Firmar el borrador de Jo",
+  releaseTheBonusOnTheStrength: "Autorizar el plus según el borrador.",
+  youCaughtTheTrain: "¡Llegaste al tren!",
+  theGateClicksYouSlipInto:
+    "La puerta hace clic. Te sientas junto a la ventana justo cuando se cierran las puertas. Antes del primer túnel llega un mensaje de Jo. «Firmado. Gracias por la rapidez».",
+  fiveFamiliarFaces: "Cinco caras conocidas.",
+  youSpotFiveOfTheMissing:
+    "Ves a cinco de las personas que faltaban en otro depósito de Northline. Se trasladaron. Solo tres renunciaron. El plus agotó el presupuesto y hubo que cubrir el lunes con horas extra de urgencia. Nadie sabe si el plus consiguió que alguien se quedara.",
+  goBackToTheRecordsThe:
+    "Vuelve a los registros. Esos ocho nombres significan algo distinto para Nóminas y para quien debe cubrir el lunes.",
+  handoverAccepted2359: "Informe aceptado / 23:59",
+  oneFundEightOpenPosts: "Un presupuesto. Ocho vacantes.",
+  iCanPayForABlanket:
+    "Puedo pagar un plus general o refuerzos para el lunes. Control puede combinar voluntarios y suplentes. Una prueba requiere tiempo del personal. ¿Qué firmo?",
+  reviewTheEvidence: "Revisar las pruebas",
+  callToJoEvidence: "Llamada a Jo / Pruebas",
+  pinTwoNotebookEntriesToYour:
+    "Adjunta dos entradas del cuaderno a tu recomendación. Jo las usará en su llamada con Finanzas.",
+  callJo: "Llamar a Jo",
+  changePlan: "Cambiar plan",
+  unpinOneEntryBeforeYouSwap: "Quita una entrada antes de añadir otra.",
+  eightNamesCostMeEightPlaces:
+    "Ocho nombres, ocho vacantes. ¿Por qué me hablas de traslados?",
+  weStillNeedEightPeopleOn:
+    "Aún necesitamos ocho personas para el lunes. Antes de calcular el plus debemos saber por qué cambiaron de puesto.",
+  finance: "Finanzas",
+  whatMakesYouThinkThoseThree:
+    "¿Por qué crees que esas tres personas se fueron por el sueldo?",
+  weDonTKnowInviteThe:
+    "No lo sabemos. Ofrezcamos a las tres una conversación confidencial.",
+  iMOnThe0538:
+    "Yo tomo el autobús de las 05:38. ¿Quién habló por las sesenta personas que ya nos habíamos ido?",
+  giveBothShiftsPaidTimeAnd:
+    "Demos a ambos turnos tiempo remunerado y una vía confidencial. Comuniquemos solo resultados agregados.",
+  theHarborSupervisor: "Responsable de Harbor",
+  wePostEarlyWhenWeAlready:
+    "Publicamos antes cuando ya tenemos a la gente. ¿No estarás invirtiendo causa y efecto?",
+  thatCouldExplainTheGapTest:
+    "Eso podría explicar la diferencia. Probemos plazos asignados de antemano y registremos los cambios tardíos.",
+  iNeedAnActualNumberFor:
+    "Necesito una cifra para Control. ¿Cuántas personas has previsto para el lunes?",
+  allEightOpeningsCheckTheRelief:
+    "Las ocho plazas. Comprobemos los descansos y la cualificación de los suplentes.",
+  canIPutTenPointsFewer: "¿Puedo prever diez puntos menos de vacantes?",
+  noOneSlotInTenCan:
+    "No. Una plaza de diez puede borrar la diferencia. Necesitamos una comparación justa con más turnos.",
+  pickTwoEntriesFirst: "Elige primero dos entradas.",
+  conferenceLine2359: "Conferencia / 23:59",
+  oneObjection: "Una objeción",
+  replyAndCommit: "Responder y confirmar",
+  standByTheOriginalBrief: "Mantener la propuesta",
+  sendThePlanAndTheTwo: "Enviar el plan y las dos entradas sin cambios.",
+  swapEvidence: "Cambiar pruebas",
+  noPrediction: "Sin predicción",
+  finalCall: "Decisión final",
+  joFiledTheDraftBeforeAll:
+    "Jo envió el borrador antes de resolver todas las dudas.",
+  responded: "Tu respuesta ({who}) · «{answer}»",
+  unanswered: "Pregunta pendiente ({who}). Finanzas suspende la renovación.",
+  label30DaysLater0530: "30 días después / 05:30",
+  label0001Platform4: "00:01 / Andén 4",
+  label0000OnBoard: "00:00 / A bordo",
+  teamDebrief: "Debate en equipo",
+  tryAnotherEnding: "Probar otro final",
+  reopenTheCase: "Reabrir el caso",
+  rewindTo2340: "Volver a las 23:40",
+  shareGame: "Compartir juego",
+  label30DaysLater: "30 días después",
+  titleScreen: "Inicio",
+  playWithYourTeam: "Jugar en equipo",
+  allow15MinutesPlusDiscussionShare:
+    "Reservad 15 minutos más el debate. Compartid pantalla. Una persona hace de Jo, la jefa de estación, otra representa al equipo y otra maneja el juego. Cambiad de papel tras cada pista. Votad antes de entregar el informe.",
+  evidenceSent: "Pruebas enviadas",
+  and: "y",
+  northlineTeamDebrief: "Northline / Debate en equipo",
+  whatChangedYourMind: "¿Qué te hizo cambiar de opinión?",
+  backAtWork: "De vuelta al trabajo",
+  whichNumberWouldYourTeamCheck:
+    "¿Qué cifra comprobaría tu equipo antes de gastar dinero? ¿Quién lo haría? El final es una posibilidad ficticia. No sabemos qué habría ocurrido con otro plan.",
+  inviteYourTeam: "Invitar al equipo",
+  printDebrief: "Imprimir resumen",
+  eightNamesHaveVanishedFromA:
+    "Faltan ocho nombres en el turno de noche. ¿Aprobarías un plus? Prueba Night Shift 2.0, un escape room gratuito de People Analytics. Reserva de 10 a 15 minutos. No hace falta registrarse ni saber estadística. Trae tu recomendación a la próxima reunión.",
+  shareNightShift: "Compartir Night Shift",
+  shareText:
+    "Envía el juego o comparte pantalla. El enlace conserva el idioma, sin incluir tu progreso, tus decisiones ni tus respuestas.",
+  gameLink: "Enlace del juego",
+  copyLink: "Copiar enlace",
+  share: "Compartir",
+  copyInvitation: "Copiar invitación",
+  gameLinkCopied: "Enlace copiado.",
+  invitationAndLinkCopied: "Invitación y enlace copiados.",
+  copyManually: "Copiar manualmente",
+  copied: "Copiado.",
+  howToPlay: "Cómo jugar",
+  howFirst:
+    "Estás de guardia con Jo, la jefa de estación. Anota tu primera impresión. Explora la oficina tocando la pantalla, con el ratón o con Tab y Enter. Los rombos dorados señalan objetos. También puedes abrirlos desde el cuaderno.",
+  howNext:
+    "Un signo <b>!</b> parpadeante indica novedades. Contesta a Jo y corrige el tablón. La puerta acepta un informe de cuatro cifras. Decide en qué datos confías.",
+  howLast:
+    "El reloj avanza con cada hallazgo. Pulsa Ayuda para ver pistas y Esc o × para cerrar. El progreso se guarda en este dispositivo si el navegador lo permite.",
+  gotIt: "Entendido",
+  behindTheGame: "Sobre el juego",
+  makingNightShift20: "Cómo se creó Night Shift 2.0",
+  aboutFirst:
+    "¿Qué hace un equipo de People Analytics cuando la dirección ya ha decidido qué significan los datos? Luděk Stehlík propuso explorarlo jugando entre colegas.",
+  production: "Idea humana, producción con IA",
+  made: "Luděk eligió ChatGPT Astra 6.3 para el experimento y definió el encargo y el público. El asistente de programación de OpenAI investigó ejemplos públicos, diseñó este caso ferroviario ficticio, escribió diálogos y código y ejecutó pruebas. Las escenas de la estación, la oficina, el tren y el amanecer se generaron con OpenAI. El título y los controles son vectoriales. El navegador genera la lluvia y los sonidos.",
+  review: "Revisión independiente",
+  reviewBody:
+    "Claude Opus 5.5 revisó la primera versión de Night Shift. Sus comentarios inspiraron el ocho rojo, la llamada de Jo y las consecuencias de una decisión precipitada en la versión 2.0.",
+  under: "Cómo funciona",
+  privacy:
+    "Datos, personas y resultados son ficticios. Las decisiones y consecuencias siguen un guion. La simulación genera números en el navegador. No hay IA en directo, cuentas, seguimiento ni envío de datos del juego. Las decisiones se guardan en el navegador. GitHub Pages sirve los archivos y puede registrar las solicitudes.",
+  sources: "Hay precedentes en",
+  original:
+    "La historia, los acertijos y las ilustraciones se crearon para Night Shift.",
+  sourceLink: "Código y diseño (inglés)",
+  fonts: "Barlow e IBM Plex Mono bajo la licencia SIL Open Font License.",
+  gameMenu: "Menú del juego",
+  resume: "Reanudar",
+  shareWithYourTeam: "Compartir con tu equipo",
+  restartGame: "Reiniciar juego",
+  eightGapsThreeResignationsSixtyExcluded:
+    "Ocho vacantes, tres renuncias, sesenta sin acceso. Escribe 8360.",
+  restart: "Reiniciar",
+  clearYourProgress: "¿Borrar tu progreso?",
+  thisErasesTheCluesAndEnding:
+    "Se borrarán las pistas y el final guardados en este navegador.",
+  startOver: "Empezar de nuevo",
+  cancel: "Cancelar",
+  fullScreenIsUnavailableHere: "La pantalla completa no está disponible.",
+  exitFullScreen: "Salir de pantalla completa",
+  fullScreen: "Pantalla completa",
+  pts: "pp",
+  langGuide: "Idioma del juego",
+  quote: "«{line}»",
+  translations:
+    "Un asistente de IA tradujo el guion en inglés al francés, alemán, español y checo. El juego incluye las cinco versiones.",
+  facilitatorGuide: "Guía de facilitación",
+  beforePlay: "Antes de jugar",
+  setup:
+    "Reserva 15 minutos para jugar y de 5 a 10 para debatir. Cada grupo puede compartir una pantalla. Si juegan por separado, envía a cada persona el enlace en su idioma. Las notas y decisiones se quedan en su dispositivo.",
+  inOffice:
+    "Una persona interpreta a Jo, otra representa al equipo y otra maneja los controles. Votad sobre el plus antes de consultar los registros. Cambiad de papel tras cada pista. Si una cifra parece convincente, preguntaos quién se ha quedado fuera del recuento.",
+  atGate:
+    "Comparad el borrador con las notas. ¿Qué cifras firmaríais? Dad a una persona 30 segundos para defender un plan con dos pruebas. Quien representa al equipo puede plantear una objeción.",
+  afterPlay:
+    "Comparad la votación inicial con la decisión final. ¿Qué os hizo cambiar de opinión? Abrid el debate en equipo para imprimirlo o guardarlo en PDF. Elegid una cifra del trabajo y acordad quién la comprobará y cuándo. Evitad compartir datos personales.",
+};

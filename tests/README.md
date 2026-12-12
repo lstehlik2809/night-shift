@@ -7,3 +7,5 @@ The test opens a fresh browser context, switches screen sizes, checks a clean sh
 Version 2.0 also covers both orders of the personnel files and board, all three replies to Jo, the shortcut ending and recovery, the optional simulation, all 24 combinations of four plans and two pinned records, the six objections and the 30-day follow-up.
 
 Optional checks use environment variables. Set `AXE_PATH` to an installed axe-core browser bundle to print accessibility findings. Set `CHECK_PDF` to an output PDF path to verify printable content and page count with Poppler’s `pdftotext`. The latter keeps the most recent report at that path. These tools run during testing only.
+
+Run `python3 tests/languages.py http://localhost:3000/` to check the five languages on a small screen. This plays a full case per language, including the simulator, and checks switching during play, saving, sharing, the facilitator guide and fallback to English. Set `CHECK_PDF=1` to check each printed debrief on A4 with Poppler.

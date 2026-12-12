@@ -1,0 +1,85 @@
+"""Language switching, sharing and one complete investigation per locale. Spoilers."""
+import os
+import subprocess
+import sys
+from playwright.sync_api import sync_playwright
+
+LIVE = "https://lstehlik2809.github.io/night-shift/"
+TARGET = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:3000/"
+START = {"en": "Start game", "fr": "Jouer", "de": "Spiel starten",
+         "es": "Jugar", "cs": "Spustit hru"}
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
+    for lang, label in START.items():
+        page = browser.new_page(viewport={"width": 320, "height": 568},
+                                reduced_motion="reduce", locale="de-DE",
+                                permissions=["clipboard-read", "clipboard-write"])
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
+        page.set_default_timeout(6000)
+        suffix = "?lang=" + lang if lang != "en" else ""
+        page.goto(TARGET + suffix)
+        page.evaluate("document.fonts.ready")
+        assert page.locator("html").get_attribute("lang") == lang
+        assert page.locator('[data-do="start"]').text_content() == label
+        assert page.evaluate("""() => Object.keys(messages.en).every(key =>
+            messages[lang][key] && messages[lang][key].length > 0)""")
+
+        def play(*steps):
+            errors.extend(page.evaluate("""steps => {
+              const failures = [];
+              for (const step of steps) {
+                const root = document.querySelector("dialog[open]") || document.querySelector("#stage");
+                const el = root.querySelector('[data-do="' + step + '"]');
+                if (!el) throw Error(step);
+                el.click();
+                const visible = document.querySelector("dialog[open]") || document.body;
+                if (/undefined|\\{who\\}|\\{answer\\}/.test(visible.innerText)) failures.push(step);
+                if (visible.scrollWidth > visible.clientWidth + 1)
+                  failures.push([step,visible.scrollWidth,visible.clientWidth]);
+              }
+              return failures;
+            }""", steps))
+
+        play("about")
+        for model in ["Claude Opus 5.5", "ChatGPT Astra 6.3"]:
+            assert model in page.locator("dialog").inner_text()
+        play("close", "how", "close", "share", "guide", "share", "invite")
+        assert page.locator("#url").input_value() == LIVE + suffix
+        page.wait_for_function('document.querySelector("#feedback").innerText.length > 0')
+        invite = page.evaluate("navigator.clipboard.readText()")
+        assert invite == page.locator("#invite").text_content() + "\n" + LIVE + suffix
+        play("close", "start", "gut-wait", "board", "reveal",
+             *(["plus-day"] * 4), "plus-night", "plus-night", "check", "close")
+        progress = page.evaluate("JSON.stringify(state)")
+        picker = page.locator("#language")
+        picker.select_option("fr" if lang == "en" else "en")
+        assert page.evaluate("JSON.stringify(state)") == progress
+        picker.select_option(lang)
+        assert page.url == TARGET + suffix
+        page.reload()
+        play("start", "notes", "close", "files", "badge-18", "badge-39", "badge-58",
+             "check", "close", "board", "correct-open", "close", "phone", "call-crew", "call-tech")
+        page.fill("#miss", "60")
+        play("check", "close", "phone", "reply-survey", "close", "crt", "split",
+             "plus-harbor", "plus-harbor", "plus-hill", "plus-hill", "check",
+             "simulate", "batch", "simback", "door", "recall", "key-6", "key-Del",
+             "key-2", "key-Clear", "key-8", "key-3", "key-6", "key-0", "file",
+             "plan-relief", "pin-phone", "pin-files", "defend", "send", "later", "debrief")
+        assert page.locator("#heading").text_content() == page.evaluate("messages[lang].whatChangedYourMind")
+        if os.getenv("CHECK_PDF"):
+            pdf = page.pdf(format="A4", margin=dict.fromkeys(["top", "bottom", "left", "right"], "10mm"))
+            content = subprocess.check_output(["pdftotext", "-", "-"], input=pdf).decode()
+            assert page.evaluate("messages[lang].backAtWork") in content
+            if content.count("\x0c") != 1:
+                errors.append("PDF too long")
+        play("close")
+        picker.select_option("en")
+        assert page.locator("#end h1").text_content() == "The pencil marks matter."
+        page.goto(TARGET + "?lang=bogus")
+        assert picker.input_value() == "en"
+        print(lang,errors or "passed",flush=True)
+        assert not errors, errors
+        page.close()

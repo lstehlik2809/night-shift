@@ -1,0 +1,465 @@
+messages.cs = {
+  tagline: "Úniková hra o People Analytics",
+  intro1: "V rozpisu noční směny chybí osm jmen.",
+  intro2: "Vyřeš případ a stihni poslední vlak domů.",
+  homeTitle: "Zpět na úvod",
+  controls: "Ovládání hry",
+  menu: "Nabídka",
+  opening: "Otevírám kancelář…",
+  soundUnavailableInThisBrowser: "Tento prohlížeč nepodporuje zvuk.",
+  muteSound: "Vypnout zvuk",
+  turnSoundOn: "Zapnout zvuk",
+  fundTheBonus: "Schválit příplatek",
+  declineTheBonus: "Zamítnout příplatek",
+  iNeedEvidence: "Potřebuju víc podkladů",
+  rosterBoard: "Rozpis směn",
+  theBiggerCrew: "Početnější směna",
+  thisMonth4Of20Day:
+    "Tento měsíc odešli z denní směny 4 lidé z 20 (20 %) a z noční 8 z 80 (10 %). Z jednoho měsíce nepoznáme, jestli je to obvyklé.",
+  whatWouldWeSeeAcrossA:
+    "Co bychom zjistili z rozpisů nočních směn za celý rok?",
+  eightNightPostsAreOpenFour:
+    "Na noční chybí osm lidí. Z denní směny odešli čtyři.",
+  wouldTheSameNumberOfMissing:
+    "Znamená stejný počet odchodů totéž pro dvacetičlennou a osmdesátičlennou směnu?",
+  divideMissingNamesByThatCrew:
+    "Počet chybějících jmen vyděl původní velikostí dané směny a vynásob stem.",
+  setDayTo20AndNight: "Nastav denní na 20 a noční na 10.",
+  personnelFiles: "Osobní složky",
+  fivePeopleAreStillHere: "Pět jich tu pořád pracuje",
+  ofEightMissingNamesFiveTransferred:
+    "Z osmi lidí jich pět přešlo jinam v rámci firmy a tři dali výpověď. Důvody neznáme. Počet výpovědí na denní směně chybí.",
+  whoCountsAsALossTo:
+    "Kdo chybí vedoucímu směny, ale pořád je na výplatní listině firmy?",
+  fiveTransferredThreeResignedNoOne:
+    "Pět přesunů, tři výpovědi. Důvody nikdo nezapsal.",
+  useTheStampOnEachSlip:
+    "Prohlédni razítka. Některé přesuny se nikdy neuskutečnily.",
+  aDuplicateCountsOnceTheCancelled:
+    "Duplikát počítej jen jednou. Přesun čísla 18 byl zrušen.",
+  markBadges1839And58: "Označ průkazy 18, 39 a 58.",
+  deskPhone: "Telefon",
+  onlyTheLateCrewHadA: "Slovo dostali jen ti, kdo končí později",
+  nineOfTenRepliesWerePositive:
+    "Devět z deseti odpovědí bylo kladných. Z 72 lidí na noční se 60 ke kiosku nedostalo. Další dva mohli odpovědět, ale neudělali to. Chybí i všichni, kdo odešli.",
+  whoCanTAnswerOurQuestions:
+    "Kdo nemůže v práci odpovědět? Jak se na jeho názor bezpečně zeptat?",
+  theKioskExcluded60PeopleMara:
+    "Ke kiosku se nedostalo 60 lidí. Maře dvakrát změnili směnu.",
+  callBothExtensionsListenForTimes:
+    "Zavolej na obě linky. Všímej si hlavně časů.",
+  onlyPeopleClockingOutBetween06:
+    "Odpovědět šlo jen při odchodu mezi 06:00 a 18:00. Kolik lidí končilo dřív?",
+  enter60TheOther12Could:
+    "Zadej 60. Zbylých 12 odpovědět mohlo, i když to udělalo jen 10.",
+  dispatchTerminal: "Dispečerský terminál",
+  twoIdenticalTotals: "Dva stejné výsledky",
+  bothNoticeGroupsHad25Unfilled:
+    "Při obou lhůtách zůstalo celkem 25 % míst neobsazených. V každém depu byl při včasném vypsání podíl o 10 bodů nižší. U deseti míst může rozdíl smazat jediné místo. Možná se rozpis zveřejňuje dřív, když je obsazení jisté.",
+  whatWouldMakeItEasierBoth:
+    "Co by mohlo usnadnit jak dřívější vypsání, tak obsazení směn?",
+  theGapInsideEachDepotWas:
+    "V každém depu byl rozdíl 10 bodů. Příčinu neznáme.",
+  whatSBehindTheTwoTotals: "Co se skrývá za součty? Zkus jiné zobrazení.",
+  subtractEarlyFromLateIfEarly:
+    "Od podílu u pozdě vypsaných směn odečti podíl u včas vypsaných. Z 10 % na 20 % je rozdíl +10 procentních bodů.",
+  chooseByDepotAndSetBoth: "Zvol Podle depa a nastav oba rozdíly na +10.",
+  correctTheBoard: "Opravit rozpis",
+  answerJo: "Odpovědět Jo",
+  close: "Zavřít",
+  viewEnding: "Zobrazit konec",
+  continue: "Pokračovat",
+  startGame: "Spustit hru",
+  exitKeypad: "Klávesnice u dveří",
+  dispatchOffice: "Dispečink",
+  aRainyStationOfficeThereAre:
+    "Za oknem nádražní kanceláře prší. Vlevo jsou rozpisy a kartotéka, na stole počítač a telefon, vpravo zamčené dveře.",
+  actionNeeded: ", vyžaduje pozornost",
+  solved: ", vyřešeno",
+  label3Quit5Moved: "3 odešli · 5 přešlo",
+  label4Clues: "/ 4 stop",
+  sendYourRecommendation: "Poslat doporučení",
+  fileYourHandover: "Odevzdat hlášení",
+  searchTheOffice: "Prohledat kancelář",
+  notebook: "Zápisník",
+  hint: "Nápověda",
+  label8Resignations: "8 výpovědí",
+  label3Resigned5Transferred: "3 výpovědi + 5 přesunů",
+  label8NightPostsStillOpen: "Na noční pořád chybí 8 lidí",
+  northlineSunday2340: "Northline / Neděle 23:40",
+  theLastTrainLeavesAtMidnight: "Poslední vlak jede o půlnoci.",
+  joStationDirector: "Jo · Přednostka stanice",
+  iCircledTheEightOnThe:
+    "Zakroužkovala jsem tu osmičku. Za měsíc zmizelo z noční osm jmen, dvakrát víc než z denní. V pondělí v noci mi bude chybět osm lidí. Mám dát peníze na příplatek, aby nám lidi nedávali výpověď?",
+  youReThePeopleAnalyticsPartner:
+    "Máš službu za tým People Analytics. Brána na nástupiště je zamčená. Ven se dostaneš, až u dveří odevzdáš hlášení o směně.",
+  whatSYourFirstInstinct: "Co ti říká první dojem?",
+  thisStaysInYourNotebookJo:
+    "Odpověď zůstane v zápisníku. Na konečné doporučení si Jo počká.",
+  caseNotebook: "Zápisník k případu",
+  mondayNight: "Pondělní noční",
+  joNeedsEightPeopleForMonday:
+    "Jo potřebuje na pondělí osm lidí a má jen jeden rozpočet. První dojem",
+  unrecorded: "bez odpovědi",
+  inspectThisObject: "Prozkoumat předmět",
+  platformGate: "Brána na nástupiště",
+  fieldManual: "Příručka",
+  whereAreYouStuck: "S čím potřebuješ pomoct?",
+  seeAHintForThisObject: "Zobrazit nápovědu k předmětu",
+  theOverallNumbersMatchWithinEach:
+    "Celkové podíly jsou stejné. Která skupina má v každém řádku víc neobsazených míst ze sta?",
+  whichClockOutTimeFallsOutside: "Která směna končí mimo provozní dobu kiosku?",
+  anotherHint: "Další nápověda",
+  showSolution: "Ukázat řešení",
+  goToTheGate: "Jít k bráně",
+  backToTheOffice: "Zpět do kanceláře",
+  joIsOnTheOtherLine: "Na druhé lince čeká Jo",
+  theTransferSlipsBelongWithJo:
+    "Porovnej záznamy o přesunech s rozpisem od Jo. Zkontroluj zakroužkované číslo.",
+  runTheMonthAgain: "Simulovat měsíc",
+  reviewEvidence: "Znovu projít stopu",
+  nightRosterCorrection: "Noční směna / Oprava",
+  whatGoesInJoSReport: "Co má Jo napsat do hlášení?",
+  threeOf80NightWorkersResigned:
+    "Na noční dali výpověď 3 lidé z 80. Z denní směny odešli 4 lidé z 20. Finanční oddělení zajímá, která směna má vyšší <b>podíl výpovědí</b>.",
+  dayShift: "Denní směna",
+  fourOutOfTwentyIsHigher: "Čtyři z dvaceti je víc než tři z osmdesáti.",
+  nightShift: "Noční směna",
+  eightNamesCameOffTheNight: "Z rozpisu noční směny zmizelo osm jmen.",
+  leaveTheRankingBlank: "Zatím neurčovat pořadí",
+  requestTheDayCrewSExit: "Vyžádej si záznamy o odchodech z denní směny.",
+  weKnowFourLeftTheDay:
+    "Z denní směny odešli čtyři. Kolik z nich dál pracuje ve firmě?",
+  allEightPlacesNeedCoverHow:
+    "Potřebujeme obsadit osm míst. Kolik lidí opravdu odešlo z Northline?",
+  dispatchAmended: "Dispečink / Hlášení opraveno",
+  joCrossesOutALine: "Jo škrtá jeden řádek.",
+  iWasAboutToPutEight:
+    "Málem jsem do ranní zprávy napsala „osm výpovědí“. Od denní směny si vyžádám záznamy o přesunech. Na pondělí mi pořád chybí osm lidí.",
+  sendTheResponseCount: "Poslat počty odpovědí",
+  nineHappyWorkersOutOfTen:
+    "Devět spokojených z deseti odpovědí. Šedesát lidí se ke kiosku nedostalo.",
+  joWithdrawsThe90HeadlineMara:
+    "Jo škrtá 90 % z titulku. Mara žádá možnost odpovídat důvěrně v placené pracovní době.",
+  requestAnIndividualFollowUp: "Požádat o osobní rozhovor",
+  askItToIdentifyTheUnhappy:
+    "Požádej IT o jméno nespokojeného člověka kvůli důvěrnému hovoru.",
+  solRefusesWePromisedConfidentialityGive:
+    "Sol to odmítá. „Slíbili jsme důvěrnost. Dej mi deset minut s Marou a vymyslíme, jak umožnit odpovědět oběma směnám.“",
+  putPayFirst: "Zaměřit se na mzdu",
+  schedulingLooksPopularTellFinanceTo:
+    "Rozpis zřejmě vyhovuje. Ať finanční oddělení spočítá náklady na příplatek.",
+  financeAsksWhyPayCameUp:
+    "Finanční oddělení se ptá, jak jsme přišli na mzdu. Na tu se nikdo neptal a chybí odpovědi všech osmi lidí, kteří ze směny odešli.",
+  incomingCallJo: "Příchozí hovor / Jo",
+  canIQuoteThe90: "Můžu uvést těch 90 %?",
+  financeWantsAReasonForThe:
+    "Finanční chce zdůvodnit příplatek. Když devíti z deseti rozpis vyhovuje, zbývá přece mzda, ne?",
+  callLoggedJo: "Záznam hovoru / Jo",
+  theLineGoesQuiet: "Na lince je ticho.",
+  askThePeopleWhoLeftToo:
+    "Zeptej se i těch, co odešli. Můžu ti říct, co se stalo s mými směnami. Za ně mluvit nemůžu.",
+  maraCrewRep: "Mara · Za tým",
+  sixtyOfUsClockOutAt:
+    "„Šedesát nás končí v 05:30. Dvanáct v sedm. Já už v 05:38 sedím s termoskou v autobuse. Minulý týden mi dvakrát změnili směnu, když už jsem měla domluvené hlídání.“",
+  solItDesk: "Sol · IT podpora",
+  foundTheLogKioskOpen06:
+    "„Mám záznam. Kiosek byl celý týden v provozu od 06:00 do 18:00. Jedna odpověď na osobu, pouze při odchodu. Každý den stejně. Počty ano, jména ne.“",
+  decrease: "Snížit",
+  increase: "Zvýšit",
+  unfilledAdvertisedReliefSlots: "Neobsazená / vypsaná místa na záskok",
+  depot: "Depo",
+  early: "Včas",
+  late: "Pozdě",
+  all: "Celkem",
+  whichCrewTookTheBiggerHit: "Která směna přišla o větší část týmu?",
+  trackCrewsLastMonth: "Traťové čety • Minulý měsíc",
+  crew: "Směna",
+  atStart: "Na začátku",
+  missing: "Chybí",
+  day: "Denní",
+  night: "Noční",
+  joCircledTheEightIfEach:
+    "Jo zakroužkovala osmičku. Kdyby každá směna začínala se 100 lidmi, kolik jmen by z každé zmizelo při stejném podílu odchodů jako minulý měsíc?",
+  someoneFiledThisTwice: "Někdo to založil dvakrát.",
+  everyMissingNightWorkerEitherMoved:
+    "Každý, kdo z noční zmizel, buď přešel jinam v Northline, nebo dal výpověď. Podle mzdové účtárny jsou tu všechny uskutečněné přesuny.",
+  internalTransfersBadgeId: "Interní přesuny • Číslo průkazu",
+  moved: "Přesun",
+  void: "Zrušeno",
+  copy: "Kopie",
+  theseEightBadgesLeftNightsMark:
+    "Těchto osm průkazů chybí v rozpisu noční směny. Označ ty, jejichž držitelé <b>odešli z Northline</b>.",
+  label90AreHappyWithScheduling: "„90 % je s rozpisem spokojeno.“",
+  tenRepliesNinePositiveTheSurvey:
+    "Deset odpovědí, devět kladných. Průzkum byl určen pro 72 lidí, kteří zůstali na noční. Na sluchátku jsou tužkou napsané dvě linky.",
+  howManyOfThe72Had: "Kolik ze 72 lidí vůbec nemělo šanci odpovědět?",
+  noticeMakesNoDifference: "„Na předstihu nezáleží.“",
+  harborSentThisVerdictWithLast:
+    "Tak hodnotí depo Harbor 80 míst na záskok z minulého měsíce. Včas znamená vypsat směnu aspoň týden předem, pozdě je s kratším předstihem. Podepíšeš to?",
+  allSlots: "Celkem",
+  byDepot: "Podle depa",
+  howManyPercentagePointsHigherOr:
+    "O kolik procentních bodů byl u pozdě vypsaných směn podíl neobsazených míst vyšší (+) nebo nižší (−) než u včas vypsaných?",
+  reviewClue: "Kontrola",
+  investigation: "Pátrání",
+  fileFinding: "Zapsat závěr",
+  checkEvidence: "Ověřit",
+  imagineFiveIdenticalDayCrewsStanding:
+    "Představ si vedle sebe pět stejných denních směn. Kolik jmen by celkem chybělo?",
+  payrollStillHasSomeoneYouMarked:
+    "Někdo z označených je pořád na výplatní listině. Které přesuny se uskutečnily?",
+  isEverySlipProofOfA:
+    "Dokládá každý lístek skutečný přesun? Zkontroluj razítka.",
+  twoPeopleHaveDifferentPiecesOf:
+    "Každý ví něco jiného. Nejdřív zavolej na obě linky.",
+  whoWasShutOutEvenIf: "Kdo by nemohl odpovědět, ani kdyby chtěl?",
+  harborSSupervisorCallsBackWait:
+    "Volá vedoucí depa Harbor. „Počkej, to je naše číslo, nebo údaj za celou síť?“",
+  whoseRateIsHigherInEach:
+    "Který podíl je v každém řádku vyšší? Kladné číslo znamená vyšší podíl neobsazených míst při pozdním vypsání.",
+  terminalSimulation: "Terminál / Simulace",
+  supposeEveryReliefSlotHasThe:
+    "Každé místo má stejnou 25% pravděpodobnost, že zůstane volné. Předstih tu <b>nehraje žádnou roli</b>. Velikosti skupin v obou depech zůstávají stejné.",
+  anotherMonth: "Další měsíc",
+  run100More: "Dalších 100",
+  howOftenIsTheLateRate:
+    "Jak často je při pozdním vypsání podíl v obou depech vyšší aspoň o 10 bodů? Tohle je jeden smyšlený scénář. Skutečný vliv v Northline z něj nezjistíme.",
+  returnToTerminal: "Zpět na terminál",
+  simulatedMonth: "Simulovaný měsíc",
+  amberMarksAnUnfilledSlotGap:
+    "Oranžová značí volné místo. Rozdíl = pozdě − včas.",
+  of: "z",
+  simulatedMonthsMatchedOrExceededThe:
+    "simulací se stejným nebo větším rozdílem v obou depech.",
+  waitingForDispatch: "Čekání na dispečink",
+  theGateOpensWhenTheHandover:
+    "Brána se otevře po odevzdání hlášení. Pro spojení s dispečinkem prověř aspoň dva podklady.",
+  platformGateHandover: "Brána na nástupiště / Předání směny",
+  keyInYourReport: "Zadej hlášení",
+  label2340Draft8800: "Návrh z 23:40 · 8800",
+  label8NightGaps8Quit00: "8 míst · 8 výpovědí · 00 bez přístupu",
+  fileThisAndYouLlMake: "„Pošli to a ten vlak stihneš.“",
+  useYourRecordsOrFileThe:
+    "Použij svá zjištění, nebo pošli původní návrh. Poslední dvě číslice udávají počet lidí bez přístupu ke kiosku.",
+  joSOriginalDraftIsReady: "Návrh od Jo je připravený. Před opravou je potřeba",
+  checkTheRemainingRecords: "prověřit zbývající podklady",
+  nightGaps: "Volná místa",
+  quit: "Výpovědi",
+  excluded: "Bez přístupu",
+  clear: "Smazat",
+  del: "Zpět",
+  fileReport: "Odevzdat",
+  notes: "Zápisky",
+  stillToCheck: "Zbývá ověřit ·",
+  showGateCode: "Ukázat kód",
+  theHandoverNeedsAllFourDigits: "Hlášení musí mít čtyři číslice.",
+  gateReleasedDraft: "Brána odemčena / Návrh",
+  joHasTheBonusFormOpen: "Jo má před sebou žádost o příplatek.",
+  eightResignationsThenGiveMeThe:
+    "Takže osm výpovědí. Stačí říct a použiju peníze na noční příplatek.",
+  theTrainIsAtThePlatform:
+    "Vlak stojí u nástupiště. Hlášení ještě můžeš stáhnout.",
+  signAndBoard: "Podepsat a nastoupit",
+  keepInvestigating: "Pokračovat v pátrání",
+  beforeSigningACorrection: "před podpisem opravy.",
+  aCorrectionNeedsAllFourChecks:
+    "K opravě potřebuješ všechny čtyři stopy. V zápisníku zjistíš, co chybí.",
+  aTransferStillLeavesAGap:
+    "I po přesunu zbude volné místo. Kolik jich musíme obsadit?",
+  howManyActuallyLeftNorthline: "Kolik lidí skutečně odešlo z Northline?",
+  countThoseUnableToUseThe:
+    "Spočítej lidi, kteří nemohli použít kiosek, ani kdyby chtěli.",
+  fundANightBonus: "Schválit noční příplatek",
+  payEveryoneWhoStaysOnNights:
+    "Vyplatit příplatek všem, kdo zůstanou tři měsíce na noční. Pondělní výpadek vyřeší provoz.",
+  theMoneyIsCommitted: "Peníze jsou přislíbené.",
+  financeApprovesThePaymentJoTurns:
+    "Finanční oddělení schvaluje platbu. Jo otočí formulář. „A kde se tu píše o pondělku?“",
+  thePaymentLanded: "Příplatek je na účtu.",
+  twoCrewMembersTellMaraThe:
+    "Dva lidé říkají Maře, že jim peníze pomohly. V pondělí se přesto musel narychlo shánět záskok. Finanční oddělení chce vědět, kolika výpovědím příplatek zabránil. Chybí srovnávací skupina.",
+  aBonusMightHelpRetentionIt:
+    "Příplatek může pomoct lidi udržet. Sám o sobě ale prázdné místo neobsadí. Nabídni lidem, kteří odešli, důvěrný rozhovor o mzdě i dalších důvodech.",
+  bookTheReliefCrew: "Zajistit záskoky",
+  buyEightQualifiedReliefSlotsFor:
+    "Na pondělí objednat osm kvalifikovaných náhradníků. V obou depech zkusit dřívější rozpisy a nabídnout rozhovor lidem, kteří odešli.",
+  eightNamesInInk: "Osm jmen perem.",
+  joBooksTheReliefCrewMara:
+    "Jo zajišťuje záskoky. Mara píše z autobusu. „Do toho pokusu jdu. Budete počítat i změny po zveřejnění rozpisu?“",
+  thePencilMarksMatter: "Stopy po tužce.",
+  mondayRanWithAFullCrew:
+    "V pondělí byla směna kompletní. Na papíře vyšly všechny zkušební rozpisy včas. Mara přináší jeden plný poznámek tužkou. Po vyvěšení se posunuly tři směny. Tým začíná měřit, s jakým předstihem lidé skutečně znali svou směnu.",
+  compareTeamsAssignedToEarlyOr:
+    "V každém depu porovnej týmy zařazené do režimu s dřívějším a běžným rozpisem. Sleduj změny, přesčasy a výměny mezi týmy. Než slíbíš výsledek, naplánuj dost pozorování.",
+  startASchedulingPilot: "Vyzkoušet dřívější rozpisy",
+  keepTheFundInReserveWhile:
+    "Nechat peníze v záloze a v obou depech zkusit týdenní předstih. Na pondělí obvolat obvyklé náhradníky.",
+  joCallsYouBack: "Jo volá zpátky.",
+  theTrialCanWaitUntilBreakfast:
+    "„Ten pokus počká do snídaně. Na pondělí mám v rozpisu osm prázdných řádků. Komu mám zavolat jako prvnímu?“ Dveře se zavřou. Pořád stojíš na nástupišti.",
+  theTrialHasABlindSpot: "Slepé místo pokusu.",
+  dispatchFilledSixGapsAndPostponed:
+    "Dispečink obsadil šest míst a dvě práce odložil. V depu Harbor zveřejňovali rozpis dřív, když už měli lidi jisté. Vedoucí se ptá, jestli právě tahle jistota neumožnila dřívější zveřejnění.",
+  arrangeShortTermCoverFirstAssign:
+    "Nejdřív zajisti záskoky. Předem urči termíny zveřejnění a sleduj jejich dodržování. Malý pilot může odhalit praktické překážky dřív, než prokáže účinek.",
+  payForMondayOnly: "Připlatit jen za pondělí",
+  offerAOneNightPremiumTo:
+    "Nabídnout kvalifikovaným dobrovolníkům jednorázový příplatek při dodržení doby odpočinku. Zbytek doplnit záskoky. Před delším závazkem zjistit důvody odchodů.",
+  theCallListOpens: "Začíná obvolávání.",
+  maraGetsFourVolunteersDispatchBooks:
+    "Mara sežene čtyři dobrovolníky. Dispečink objedná zbytek. Jo odkládá pravidelný příplatek. „Chci si poslechnout i lidi, kteří přešli jinam.“",
+  oneShiftAtATime: "Směnu po směně.",
+  mondayWasCoveredAWorkerWho:
+    "Pondělní směna byla obsazená. Jeden člověk má po přesunu nové depo blíž domovu. Další při odchodu zmínil mzdu. Jiný rozhovor odmítl. Jo chce vědět, jak zjistit víc a nikoho nedostat pod tlak.",
+  oneOffCoverBuysTimeCheck:
+    "Jednorázový záskok získá čas. Sleduj, kdo opakovaně bere směny navíc, a hlídej odpočinek. Nabídni důvěrné výstupní rozhovory a sdílej jen témata, ze kterých nejde poznat jednotlivce.",
+  signJoSDraft: "Podepsat návrh od Jo",
+  releaseTheBonusOnTheStrength: "Uvolnit příplatek podle návrhu.",
+  youCaughtTheTrain: "Vlak jsi stihl!",
+  theGateClicksYouSlipInto:
+    "Brána cvakne. Dosedáš k oknu, právě když se zavírají dveře. Ještě před prvním tunelem píše Jo. „Podepsáno. Díky za rychlost.“",
+  fiveFamiliarFaces: "Pět známých tváří.",
+  youSpotFiveOfTheMissing:
+    "Pět chybějících lidí potkáš v jiném depu Northline. Přešli tam. Výpověď dali jen tři. Příplatek vyčerpal rozpočet, pondělí zachránily narychlo domluvené přesčasy. Nikdo neví, jestli díky příplatku někdo zůstal.",
+  goBackToTheRecordsThe:
+    "Vrať se k podkladům. Stejných osm jmen znamená něco jiného pro mzdovou účtárnu a pro člověka, který obsazuje pondělní směnu.",
+  handoverAccepted2359: "Hlášení přijato / 23:59",
+  oneFundEightOpenPosts: "Jeden rozpočet. Osm volných míst.",
+  iCanPayForABlanket:
+    "Můžu zaplatit plošný příplatek, nebo náhradníky na pondělí. Dispečink může zkombinovat dobrovolníky se záskoky. Pilotní zkouška zabere lidem čas. Co mám podepsat?",
+  reviewTheEvidence: "Projít podklady",
+  callToJoEvidence: "Hovor s Jo / Podklady",
+  pinTwoNotebookEntriesToYour:
+    "Přilož k doporučení dva záznamy ze zápisníku. Jo je použije při hovoru s finančním oddělením.",
+  callJo: "Zavolat Jo",
+  changePlan: "Změnit plán",
+  unpinOneEntryBeforeYouSwap: "Nejdřív jeden záznam odepni.",
+  eightNamesCostMeEightPlaces:
+    "Osm jmen, osm volných míst. Proč mi vykládáš o přesunech?",
+  weStillNeedEightPeopleOn:
+    "Na pondělí pořád potřebujeme osm lidí. Než stanovíme příplatek, potřebujeme vědět, proč lidé přešli jinam.",
+  finance: "Finanční oddělení",
+  whatMakesYouThinkThoseThree:
+    "Podle čeho soudíš, že ti tři odešli kvůli mzdě?",
+  weDonTKnowInviteThe: "To nevíme. Nabídněme všem třem důvěrný rozhovor.",
+  iMOnThe0538:
+    "Jezdím autobusem v 05:38. Kdo mluvil za nás šedesát, co už jsme byli pryč?",
+  giveBothShiftsPaidTimeAnd:
+    "Dejme oběma směnám čas na důvěrnou odpověď v pracovní době. Sdílejme jen souhrnné výsledky.",
+  theHarborSupervisor: "Vedoucí depa Harbor",
+  wePostEarlyWhenWeAlready:
+    "Rozpis zveřejňujeme dřív, když už máme lidi jisté. Nepleteš si příčinu a následek?",
+  thatCouldExplainTheGapTest:
+    "To by rozdíl mohlo vysvětlit. Vyzkoušejme předem přidělené lhůty a sledujme změny na poslední chvíli.",
+  iNeedAnActualNumberFor:
+    "Dispečink chce konkrétní číslo. S kolika lidmi počítáš na pondělí?",
+  allEightOpeningsCheckTheRelief:
+    "Se všemi osmi. Prověřme u náhradníků kvalifikaci a dodržení doby odpočinku.",
+  canIPutTenPointsFewer:
+    "Můžu v prognóze počítat s poklesem neobsazenosti o deset bodů?",
+  noOneSlotInTenCan:
+    "Ne. Rozdíl může smazat jediné místo z deseti. Potřebujeme férové srovnání na více směnách.",
+  pickTwoEntriesFirst: "Nejdřív vyber dva záznamy.",
+  conferenceLine2359: "Společný hovor / 23:59",
+  oneObjection: "Jedna námitka",
+  replyAndCommit: "Odpovědět a potvrdit",
+  standByTheOriginalBrief: "Trvat na původním návrhu",
+  sendThePlanAndTheTwo: "Odeslat plán a oba záznamy beze změny.",
+  swapEvidence: "Vyměnit podklady",
+  noPrediction: "Bez odhadu",
+  finalCall: "Rozhodnutí",
+  joFiledTheDraftBeforeAll: "Jo odevzdala návrh dřív, než se vše vyjasnilo.",
+  responded: "Tvoje odpověď ({who}) · „{answer}“",
+  unanswered:
+    "Nezodpovězená otázka ({who}). Finanční oddělení pozastavuje prodloužení.",
+  label30DaysLater0530: "O 30 dní později / 05:30",
+  label0001Platform4: "00:01 / Nástupiště 4",
+  label0000OnBoard: "00:00 / Ve vlaku",
+  teamDebrief: "Týmový rozbor",
+  tryAnotherEnding: "Zkusit jiný konec",
+  reopenTheCase: "Znovu otevřít případ",
+  rewindTo2340: "Zpět na 23:40",
+  shareGame: "Sdílet hru",
+  label30DaysLater: "O 30 dní později",
+  titleScreen: "Úvod",
+  playWithYourTeam: "Hra v týmu",
+  allow15MinutesPlusDiscussionShare:
+    "Počítejte s 15 minutami plus diskusí. Sdílejte jednu obrazovku. Jeden člověk hraje přednostku Jo, druhý zastupuje směnu a třetí ovládá hru. Po každé stopě se vystřídejte. Před odevzdáním hlášení hlasujte.",
+  evidenceSent: "Odeslané podklady",
+  and: "a",
+  northlineTeamDebrief: "Northline / Týmový rozbor",
+  whatChangedYourMind: "Co změnilo tvůj názor?",
+  backAtWork: "Zpátky v práci",
+  whichNumberWouldYourTeamCheck:
+    "Který údaj by váš tým před utracením peněz ověřil? Kdo to udělá? Konec je jedna smyšlená možnost. Neříká, co by se stalo při jiném rozhodnutí.",
+  inviteYourTeam: "Pozvat tým",
+  printDebrief: "Vytisknout rozbor",
+  eightNamesHaveVanishedFromA:
+    "Z noční směny zmizelo osm jmen. Schválíš příplatek? Vyzkoušej Night Shift 2.0, bezplatnou únikovku o People Analytics. Zabere 10–15 minut. Nepotřebuješ účet ani znalost statistiky. Přines své doporučení na příští týmovou poradu.",
+  shareNightShift: "Sdílet Night Shift",
+  shareText:
+    "Pošli hru ostatním nebo sdílej obrazovku. Odkaz zachová jazyk. Postup, rozhodnutí ani odpovědi se nesdílejí.",
+  gameLink: "Odkaz na hru",
+  copyLink: "Kopírovat odkaz",
+  share: "Sdílet",
+  copyInvitation: "Kopírovat pozvánku",
+  gameLinkCopied: "Odkaz zkopírován.",
+  invitationAndLinkCopied: "Pozvánka s odkazem zkopírována.",
+  copyManually: "Zkopírovat ručně",
+  copied: "Zkopírováno.",
+  howToPlay: "Jak hrát",
+  howFirst:
+    "Máš službu s přednostkou Jo. Zaznamenej svůj první dojem. Prozkoumej kancelář dotykem, myší nebo klávesami Tab a Enter. Zlaté kosočtverce označují předměty. Otevřeš je i ze zápisníku.",
+  howNext:
+    "Pulzující <b>!</b> značí změnu. Odpověz Jo a oprav rozpis. U dveří zadej čtyřmístné hlášení. Rozhodni, kterým údajům věříš.",
+  howLast:
+    "Hodiny se posunou jen s každým objevem. Když se zasekneš, použij Nápovědu. Okno zavřeš klávesou Esc nebo křížkem. Pokud to prohlížeč umožní, postup se ukládá na tomto zařízení.",
+  gotIt: "Rozumím",
+  behindTheGame: "O hře",
+  makingNightShift20: "Jak vznikla hra Night Shift 2.0",
+  aboutFirst:
+    "Jak postupuje tým People Analytics, když už má vedení na čísla vlastní názor? Luděk Stehlík navrhl, aby si to kolegové vyzkoušeli ve hře.",
+  production: "Lidský námět, tvorba s pomocí AI",
+  made: "Luděk zvolil pro experiment ChatGPT Astra 6.3, určil zadání a publikum. Programovací asistent OpenAI prozkoumal veřejné příklady, navrhl fiktivní příběh ze železnice, napsal dialogy i kód a hru otestoval. Ilustrace stanice, kanceláře, vlaku a svítání vznikly generováním obrázků v OpenAI. Název a ovládací prvky tvoří vektorová grafika. Déšť a zvuky vytváří prohlížeč.",
+  review: "Nezávislá recenze",
+  reviewBody:
+    "Původní verzi Night Shift recenzoval Claude Opus 5.5. Z jeho podnětů vznikla ve verzi 2.0 červená osmička, další hovor s Jo a možnost zjistit, kam vede ukvapené rozhodnutí.",
+  under: "Jak hra funguje",
+  privacy:
+    "Data, lidé i výsledky jsou smyšlené. Volby a důsledky mají předem napsaný scénář. Simulace losuje čísla přímo v prohlížeči. Hra nepoužívá živou AI, účty ani sledovací skripty a neodesílá herní údaje. Rozhodnutí zůstávají v prohlížeči. Soubory poskytuje GitHub Pages a může zaznamenávat požadavky.",
+  sources: "Podobný formát už představily",
+  original: "Železniční příběh, hádanky i ilustrace vznikly pro Night Shift.",
+  sourceLink: "Zdrojový kód a návrh hry (EN)",
+  fonts: "Písma Barlow a IBM Plex Mono pod licencí SIL Open Font License.",
+  gameMenu: "Herní nabídka",
+  resume: "Pokračovat",
+  shareWithYourTeam: "Sdílet s týmem",
+  restartGame: "Hrát znovu",
+  eightGapsThreeResignationsSixtyExcluded:
+    "Osm míst, tři výpovědi, šedesát lidí bez přístupu. Zadej 8360.",
+  restart: "Nová hra",
+  clearYourProgress: "Smazat postup?",
+  thisErasesTheCluesAndEnding:
+    "Smažeš stopy a zakončení uložené v tomto prohlížeči.",
+  startOver: "Začít znovu",
+  cancel: "Zrušit",
+  fullScreenIsUnavailableHere: "Celá obrazovka tu není k dispozici.",
+  exitFullScreen: "Ukončit celou obrazovku",
+  fullScreen: "Celá obrazovka",
+  pts: "p. b.",
+  langGuide: "Jazyk hry",
+  quote: "„{line}“",
+  translations:
+    "AI asistent přeložil anglický scénář do francouzštiny, němčiny, španělštiny a češtiny. Všech pět verzí je součástí hry.",
+  facilitatorGuide: "Návod pro moderátory",
+  beforePlay: "Před hrou",
+  setup:
+    "Vyhraď 15 minut na hru a dalších 5 až 10 minut na debatu. Každé skupině stačí jedna obrazovka. Kdo hraje sám, může dostat odkaz ve svém jazyce. Poznámky i rozhodnutí zůstanou na jeho zařízení.",
+  inOffice:
+    "Jeden člověk hraje Jo, druhý zastupuje směnu a třetí ovládá hru. Než otevřete podklady, hlasujte o příplatku. Po každé stopě si vyměňte role. Když vás nějaké číslo přesvědčí, zkuste přijít na to, kdo v něm může chybět.",
+  atGate:
+    "Porovnejte návrh hlášení se zápisníkem. Pod která čísla byste se podepsali? Dejte jednomu člověku 30 sekund na obhajobu návrhu pomocí dvou důkazů. Zástupce směny může vznést námitku.",
+  afterPlay:
+    "Porovnejte první hlasování s konečným rozhodnutím. Co změnilo váš názor? Týmový rozbor můžete vytisknout nebo uložit jako PDF. Vyberte jeden ukazatel, který používáte v práci. Kdo ho prověří a kdy? Osobní údaje zaměstnanců do debaty nepatří.",
+};
