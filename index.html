@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Night Shift · A People Analytics Escape Room</title>
+    <title>Night Shift 2.0 · A People Analytics Escape Room</title>
     <meta
       name="description"
       content="Eight names have vanished from a railway roster. Search the office, question the numbers and catch the last train home. A free point-and-click game for one or a team."
@@ -14,16 +14,16 @@
     <meta name="theme-color" content="#061319" />
     <meta
       property="og:title"
-      content="Night Shift · A People Analytics Escape Room"
+      content="Night Shift 2.0 · A People Analytics Escape Room"
     />
     <meta
       property="og:description"
-      content="Eight names are missing. One train left. Can you crack the case? A free 10-minute mystery for you and your team."
+      content="Eight names are missing. One train left. Can you crack the case? A free 10–15 minute mystery for you and your team."
     />
     <meta property="og:type" content="website" />
     <meta
       property="og:image"
-      content="https://lstehlik2809.github.io/night-shift/assets/platform.png"
+      content="https://lstehlik2809.github.io/night-shift/assets/share.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/train.svg" />
@@ -40,20 +40,17 @@
       as="image"
       media="(orientation: landscape)"
     />
-    <link rel="stylesheet" href="style.css?v=3" />
-    <script defer src="game.js?v=3"></script>
+    <link rel="stylesheet" href="style.css?v=20" />
+    <script defer src="game.js?v=20"></script>
   </head>
   <body>
     <main id="stage">
       <div id="sky"></div>
       <canvas id="rain" aria-hidden="true"></canvas>
       <header>
-        <button
-          class="brand"
-          data-do="home"
-          aria-label="Night Shift title screen"
-        >
+        <button class="brand" data-do="home" title="Return to the title screen">
           <img src="assets/train.svg" alt="" />NORTHLINE
+          <span class="version">2.0</span>
         </button>
         <nav aria-label="Game controls">
           <button

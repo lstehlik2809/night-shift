@@ -32,15 +32,22 @@ const primary = (a, t) => btn(a, t, "primary");
 const el = (a) => $('[data-do="' + a + '"]');
 const url = "https://lstehlik2809.github.io/night-shift/";
 const repo = "https://github.com/lstehlik2809/night-shift";
-const storage = "northline.night.v1";
+
+const storage = "northline.night.v2";
 const fresh = () => ({
   started: false,
   found: [],
   unlocked: false,
-  ending: "",
-  hints: [],
+  gut: "",
   called: [],
-  choice: "",
+  hints: {},
+  corrected: false,
+  reply: "",
+  ending: "",
+  pins: [],
+  plan: "",
+  epilogue: false,
+  sent: [],
 });
 let state = fresh(),
   scene = "home",
@@ -50,7 +57,8 @@ let state = fresh(),
   pin = "",
   audio,
   ambient,
-  sound = false;
+  sound = false,
+  syncRain = () => {};
 try {
   state = { ...state, ...JSON.parse(localStorage.getItem(storage)) };
 } catch {}
@@ -122,13 +130,14 @@ function rain() {
   }
   size();
   new ResizeObserver(size).observe(c);
-  let last = 0;
+  let last = 0,
+    ticker = 0;
   function frame(t) {
-    requestAnimationFrame(frame);
+    ticker = requestAnimationFrame(frame);
     if (t - last < 32) return;
     last = t;
     ctx.clearRect(0, 0, c.width, c.height);
-    if (reduced.matches || scene === "office" || document.hidden) return;
+
     ctx.strokeStyle = "#c1eaff40";
     ctx.beginPath();
     for (const d of drops) {
@@ -144,79 +153,103 @@ function rain() {
     }
     ctx.stroke();
   }
-  requestAnimationFrame(frame);
+  syncRain = () => {
+    cancelAnimationFrame(ticker);
+    ctx.clearRect(0, 0, c.width, c.height);
+    if (
+      !reduced.matches &&
+      scene !== "office" &&
+      !document.hidden &&
+      !(scene === "end" && state.epilogue)
+    )
+      ticker = requestAnimationFrame(frame);
+  };
+  document.addEventListener("visibilitychange", syncRain);
+  reduced.addEventListener("change", syncRain);
+  syncRain();
 }
+const instincts = {
+  yes: "Fund the bonus",
+  no: "Decline the bonus",
+  wait: "I need evidence",
+};
 const clues = {
   board: {
     name: "Roster board",
-    digit: 2,
     x: 14,
     y: 32,
     w: 22,
     h: 37,
+    title: "The bigger crew",
     summary:
-      "Day lost twice the share of its crew. Four of 20 day staff left their roster, against eight of 80 at night.",
-    lesson: "Use the right comparison",
-    ask: "Which team looks unusually bad just because it is large?",
+      "This month 4 of 20 day workers (20%) and 8 of 80 night workers (10%) left their rosters. One month can’t tell us whether this is typical.",
+    ask: "What would we see across a year of night rosters?",
+    short: "Eight night posts are open. Four people left the day roster.",
     hints: [
-      "Start with the original size of each crew. The roster counts everyone who left that shift.",
-      "8 out of 80 is 10%. What is 4 out of 20?",
-      "Set Day to 20% and Night to 10%.",
+      "Would the same number of missing names mean the same thing on a crew of twenty and a crew of eighty?",
+      "Divide missing names by that crew’s starting size, then multiply by 100.",
+      "Set Day to 20 and Night to 10.",
     ],
   },
   files: {
     name: "Personnel files",
-    digit: 3,
     x: 14,
     y: 73,
     w: 16,
     h: 35,
+    title: "Five people are still here",
     summary:
-      "Five of the eight moved within Northline. Three resigned. The night supervisor still needs to fill eight places.",
-    lesson: "Agree on what “leaving” means",
-    ask: "When someone switches teams, which of our measures should change?",
+      "Of eight missing names, five transferred and three resigned. We don’t know why they left. The day crew’s resignation count is missing.",
+    ask: "Who counts as a loss to a supervisor but stays on the company payroll?",
+    short: "Five transferred. Three resigned. No one recorded why.",
     hints: [
-      "The transfer slips cover every internal move. Match their IDs against the missing badges.",
-      "Cross out 14, 21, 33, 47 and 62 on paper. Who is left?",
-      "Mark 18, 39 and 58 as resignations.",
+      "Use the stamp on each slip. Some paperwork in this drawer never took effect.",
+      "A duplicate counts once. The cancelled transfer for 18 never happened.",
+      "Mark badges 18, 39 and 58.",
     ],
   },
   phone: {
     name: "Desk phone",
-    digit: 6,
     x: 69,
     y: 60,
     w: 13,
     h: 15,
+    title: "Only the late crew had a say",
     summary:
-      "The kiosk excluded 60 of 72 remaining night workers. Two more could reply but did not. Nine happy respondents cannot speak for the crew.",
-    lesson: "Find out whose voice is missing",
-    ask: "Who cannot easily answer our surveys, and how could we reach them safely?",
+      "Nine of ten replies were positive. Sixty of 72 remaining workers couldn’t use the kiosk. Two could but didn’t. The survey also missed everyone who left.",
+    ask: "Who can’t answer our questions at work? How could we safely reach them?",
+    short: "The kiosk excluded 60 people. Mara’s shift changed twice.",
     hints: [
-      "Call both extensions. Compare the kiosk hours with the two clock-out times.",
-      "The kiosk is shut at 05:30. Count the workers who finish then.",
+      "Call both extensions. Listen for times rather than opinions.",
+      "Only people clocking out between 06:00 and 18:00 could answer. How many finished earlier?",
       "Enter 60. The other 12 could answer, even though only 10 did.",
     ],
   },
   crt: {
     name: "Dispatch terminal",
-    digit: 1,
     x: 50,
     y: 55,
     w: 13,
     h: 20,
+    title: "Two identical totals",
     summary:
-      "Overall, 25% of shifts went unfilled with either notice period. Within each depot the early rate was 10 percentage points lower. Other differences could explain it.",
-    lesson: "Check the mix before claiming cause",
-    ask: "What else might differ between teams that publish schedules early and late?",
+      "Both notice groups had 25% unfilled. Within each depot the early rate was 10 points lower. One slot in a group of ten can erase that gap. Staffing certainty could also explain it.",
+    ask: "What would make it easier both to publish early and to fill shifts?",
+    short: "The gap inside each depot was 10 points. We don’t know the cause.",
     hints: [
-      "Split the records by depot. Their staffing conditions differ.",
-      "Read across each row. Subtract the early rate from the late rate in percentage points.",
-      "Select By depot. Set both gaps to 10 points.",
+      "What’s behind the two totals? Try another view on the terminal.",
+      "Subtract early from late. If early is 10% and late is 20%, the gap is +10 percentage points.",
+      "Choose By depot and set both gaps to +10.",
     ],
   },
 };
-const order = ["phone", "board", "crt", "files"];
+function pending() {
+  if (solved("board") && solved("files") && !state.corrected)
+    return { task: "Correct the board", key: "board" };
+  if (solved("phone") && !state.reply)
+    return { task: "Answer Jo", key: "phone" };
+  return null;
+}
 const solved = (k) => state.found.includes(k);
 const panel = $("#panel");
 function close() {
@@ -225,6 +258,7 @@ function close() {
 }
 function show(tag, title, body, kind = "") {
   panel.className = kind;
+  if (!panel.open) memo.returnFocus = document.activeElement?.dataset.do;
   panel.innerHTML =
     '<div class="top"><div class="label">' +
     tag +
@@ -241,6 +275,7 @@ function show(tag, title, body, kind = "") {
 function change(to) {
   close();
   scene = to;
+  syncRain();
   $("#stage").className = to;
   for (const id of ["home", "office", "end"]) $("#" + id).hidden = to !== id;
   el("start").innerHTML =
@@ -248,30 +283,32 @@ function change(to) {
     (state.ending ? "View ending" : state.started ? "Continue" : "Start game");
   if (to === "office") room();
   if (to === "end") ending();
+  if (to === "office" && !state.started) brief();
   window.scrollTo(0, 0);
 }
 function room() {
   const count = state.found.length;
+  const urgent = pending()?.key;
   const items = {
     ...clues,
     door: { name: "Exit keypad", x: 84, y: 50, w: 9, h: 22 },
   };
   $("#office").innerHTML =
-    '<div class="location"><span class="clock">' +
+    '<h1 class="location"><span class="clock">' +
     icon("time") +
     " 23:" +
     [40, 44, 48, 53, 58][count] +
-    '</span>Dispatch office</div><div class="viewport"><div class="world waiting"><picture><source media="(orientation: portrait)" srcset="assets/portrait.webp"><img src="assets/office.webp" alt="A rainy station office. There are schedules and a filing cabinet on the left, a computer and phone on the desk and a locked door on the right."></picture>' +
+    '</span>Dispatch office</h1><div class="viewport"><div class="world waiting"><picture><source media="(orientation: portrait)" srcset="assets/portrait.webp"><img src="assets/office.webp" alt="A rainy station office. There are schedules and a filing cabinet on the left, a computer and phone on the desk and a locked door on the right."></picture>' +
     Object.entries(items)
       .map(
         ([k, v]) =>
           '<button data-do="' +
           k +
           '" class="spot ' +
-          (solved(k) ? "solved" : "") +
+          (k === urgent ? "urgent" : solved(k) ? "solved" : "") +
           '" aria-label="' +
           v.name +
-          (solved(k) ? ", solved" : "") +
+          (k === urgent ? ", action needed" : solved(k) ? ", solved" : "") +
           '" style="left:' +
           v.x +
           "%;top:" +
@@ -281,29 +318,34 @@ function room() {
           "%;height:" +
           v.h +
           '%"><span>' +
-          (solved(k) ? icon("tick") : icon(k)) +
+          (k === urgent ? "!" : solved(k) ? icon("tick") : icon(k)) +
           "</span><b>" +
           v.name +
           "</b></button>",
       )
       .join("") +
+    (solved("files")
+      ? '<div class="officeStamp" aria-hidden="true">3 quit · 5 moved</div>'
+      : '<div class="officeStamp initial" aria-hidden="true"><em>8</em></div>') +
     '</div></div><div class="bar"><div class="mission"><small>' +
     count +
     " / 4 clues</small><strong>" +
     (state.unlocked
       ? "Send your recommendation"
-      : count === 4
-        ? "Decode the door keypad"
-        : "Search the office") +
+      : pending()
+        ? pending().task
+        : count === 4
+          ? "File your handover"
+          : "Search the office") +
     '</strong></div><div class="slots">' +
-    order
+    Object.keys(clues)
       .map(
         (k) =>
           '<span class="' +
           (solved(k) ? "got" : "") +
           '">' +
           icon(k) +
-          (solved(k) ? clues[k].digit : "–") +
+          (solved(k) ? icon("tick") : "–") +
           "</span>",
       )
       .join("") +
@@ -317,92 +359,282 @@ function room() {
   img.onload = ready;
   img.onerror = ready;
   if (img.complete) ready();
-  if (count === 3) {
+  if (count >= 2) {
     const preload = new Image();
     preload.src = "assets/carriage.webp";
   }
 }
+
+const note = (action, title, detail) =>
+  btn(action, "<span><b>" + title + "</b>" + detail + "</span>", "note");
+const letter = (from, t) =>
+  '<div class="letter"><b>' + from + "</b><p>“" + t + "”</p></div>";
+const redEight = () =>
+  '<div class="correction"><span><s>8 resignations</s></span><b>3 resigned + 5 transferred</b><span>8 night posts still open</span></div>';
 function brief() {
   show(
-    "Northline  /  23:40",
+    "Northline  /  Sunday 23:40",
     "The last train leaves at midnight.",
-    `<div class="letter"><b>From Jo, station director</b><p>“Eight people off the night roster in one month. That’s twice as many as days. Should I spend our staffing budget on a night bonus to stop people quitting?”</p></div>
- <p>You’re the People Analytics partner on duty. The office door just clicked shut. The night crew hid the four digits of the exit code in a training exercise. Somewhere on the platform, a whistle blows.</p>
- <p>Find the digits, send Jo your advice and catch the train. The clock moves only when you solve a clue.</p>` +
-      primary("investigate", "Search the office"),
+    letter(
+      "Jo · Station director",
+      "I circled the eight on the board. Eight names off nights in one month. Twice as many as the day crew. I need eight people for Monday night. Should I spend our staffing fund on a bonus to keep people from quitting?",
+    ) +
+      '<p>You’re the People Analytics partner on duty. The platform gate has locked for the night. File your shift handover at the door to get out.</p><h3>What’s your first instinct?</h3><p>This stays in your notebook. Jo can wait for your final call.</p><div class="options">' +
+      Object.entries(instincts)
+        .map(([k, v]) => btn("gut-" + k, v))
+        .join("") +
+      "</div>",
   );
+}
+function startCase(gut) {
+  state.gut = gut;
+  state.started = true;
+  save();
+  close();
 }
 function notes() {
   show(
     "Case notebook",
-    "Should Jo fund a night bonus?",
-    `<p>Jo needs to fill open shifts and thinks a bonus will prevent resignations. Find out what the records support.</p>` +
-      order
-        .map((k) =>
+    "Monday night",
+    "<p>Jo needs eight people for Monday. She has one staffing fund. Your first instinct was <b>" +
+      (instincts[state.gut] || "unrecorded") +
+      "</b>.</p>" +
+      (solved("files") ? redEight() : "") +
+      Object.entries(clues)
+        .map(([k, c]) =>
           btn(
             k,
             icon(k) +
               "<span><b>" +
-              clues[k].name +
-              "</b><br>" +
-              (solved(k) ? clues[k].summary : "Inspect this object") +
-              "</span><strong>" +
-              (solved(k) ? clues[k].digit : "?") +
-              "</strong>",
+              c.name +
+              "</b>" +
+              (solved(k) ? c.summary : "Inspect this object") +
+              "</span>" +
+              (solved(k) ? icon("tick") : ""),
             "note",
           ),
         )
         .join("") +
-      btn("door", icon("door") + " Exit keypad"),
+      (state.reply
+        ? '<p class="question">' + replies[state.reply].response + "</p>"
+        : "") +
+      btn("door", icon("door") + " Platform gate"),
   );
 }
 function hint() {
-  const k = Object.keys(clues).find((k) => !solved(k));
-  if (!k) return door();
-  puzzle(k);
-  reveal();
+  const keys = Object.keys(clues).filter((k) => !solved(k));
+  const next = pending();
+  if (!keys.length && !next) return door();
+  show(
+    "Field manual",
+    "Where are you stuck?",
+    (next ? btn(next.key, next.task, "primary") : "") +
+      keys
+        .map((k) =>
+          note("help-" + k, clues[k].name, "See a hint for this object"),
+        )
+        .join("") +
+      btn("door", "Platform gate", "link"),
+  );
+}
+function hintList(k) {
+  const list = clues[k].hints.slice();
+  if (k === "crt" && memo.split)
+    list[0] =
+      "The overall numbers match. Within each row, which group left more slots empty per hundred?";
+  if (k === "phone" && state.called.length === 2)
+    list[0] = "Which clock-out time falls outside the kiosk’s opening hours?";
+  return list;
+}
+function showTip() {
+  const n = state.hints[active] || 0;
+  if (!n) return;
+  $("#tip").textContent = hintList(active)[n - 1];
+  el("reveal").hidden = n === 3;
+  el("reveal").textContent = n === 1 ? "Another hint" : "Show solution";
 }
 function reveal() {
-  const k = active;
-  if (!clues[k]) return;
-  const level = Math.min(2, state.hints.filter((x) => x === k).length);
-  if (level < 2) state.hints.push(k);
+  if (!clues[active]) return;
+  state.hints[active] = Math.min(3, (state.hints[active] || 0) + 1);
   save();
-  $("#tip").innerHTML = clues[k].hints[level];
-  if (level === 2) el("reveal").hidden = true;
-  else
-    el("reveal").textContent = level === 1 ? "Show solution" : "Another hint";
+  showTip();
   $("#tip").scrollIntoView({ block: "nearest" });
 }
+function nextStep() {
+  const next = pending();
+  return next
+    ? primary(next.key, next.task)
+    : state.found.length === 4
+      ? primary("door", "Go to the gate")
+      : primary("close", "Back to the office");
+}
 function win(k) {
-  if (!solved(k)) {
+  const justSolved = !solved(k);
+  if (justSolved) {
     state.found.push(k);
     save();
     room();
     [392, 523, 659].forEach((v, i) => tone(v, 0.45, i * 0.11));
+    if (k === "phone") {
+      tone(880, 0.3, 0.55);
+      tone(880, 0.3, 0.9);
+    }
   }
   const c = clues[k];
+  const extra =
+    k === "phone" && !state.reply
+      ? '<div class="incoming">' +
+        icon("phone") +
+        " Jo is on the other line</div>"
+      : (k === "files" || k === "board") && solved("files")
+        ? redEight()
+        : "";
   show(
-    c.name + "  /  Evidence logged",
-    c.lesson,
-    '<div class="code">' +
-      icon(k) +
-      "<strong>" +
-      c.digit +
-      "</strong><span>Exit digit<br>Saved in notebook</span></div><p>" +
+    c.name + "  /  Notebook",
+    c.title,
+    extra +
+      "<p>" +
       c.summary +
       "</p>" +
-      primary(
-        state.found.length === 4 ? "door" : "close",
-        state.found.length === 4 ? "Go to the door" : "Back to the office",
-      ) +
-      btn("review-" + k, "Review evidence", "link"),
+      (k === "files" && !solved("board")
+        ? '<p class="question">The transfer slips belong with Jo’s roster. Check the figure she circled.</p>'
+        : "") +
+      (k === "crt"
+        ? btn("simulate", icon("crt") + " Run the month again")
+        : "") +
+      '<div class="actions">' +
+      nextStep() +
+      btn("review-" + k, "Review evidence", "link") +
+      "</div>",
   );
 }
 function warn(s) {
   tone(110, 0.25);
   $("#warning").textContent = s;
   $("#warning").scrollIntoView({ block: "nearest" });
+}
+function correctBoard() {
+  show(
+    "Night roster  /  Correction",
+    "What goes in Jo’s report?",
+    redEight() +
+      "<p>Three of 80 night workers resigned. The day roster lost four of 20 people. Finance wants the shift with the higher <b>resignation rate</b>.</p>" +
+      note(
+        "correct-day",
+        "Day shift",
+        "Four out of twenty is higher than three out of eighty.",
+      ) +
+      note(
+        "correct-night",
+        "Night shift",
+        "Eight names came off the night roster.",
+      ) +
+      note(
+        "correct-open",
+        "Leave the ranking blank",
+        "Request the day crew’s exit records.",
+      ) +
+      '<p id="warning" role="alert"></p>',
+  );
+}
+function correct(choice) {
+  if (choice !== "open")
+    return warn(
+      choice === "day"
+        ? "We know four left the day roster. How many stayed on the payroll?"
+        : "All eight places need cover. How many people actually left Northline?",
+    );
+  state.corrected = true;
+  save();
+  room();
+  tone(760, 0.3);
+  show(
+    "Dispatch  /  Amended",
+    "Jo crosses out a line.",
+    letter(
+      "Jo",
+      "I was about to put ‘eight resignations’ in the morning brief. I’ll ask Day for their transfer slips. I still need eight people on Monday.",
+    ) + nextStep(),
+  );
+}
+const replies = {
+  survey: {
+    line: "Send the response count",
+    detail:
+      "Nine happy workers out of ten replies. Sixty couldn’t use the kiosk.",
+    response:
+      "Jo withdraws the 90% headline. Mara asks for a confidential way to answer on paid time.",
+  },
+  private: {
+    line: "Request an individual follow-up",
+    detail: "Ask IT to identify the unhappy respondent for a private call.",
+    response:
+      "Sol refuses. “We promised confidentiality. Give me ten minutes with Mara and we can get both shifts a way to reply.”",
+  },
+  pay: {
+    line: "Put pay first",
+    detail: "Scheduling looks popular. Tell Finance to price the bonus.",
+    response:
+      "Finance asks why pay came up. Nobody asked about it, and all eight people who left the roster missed this survey.",
+  },
+};
+function joCall() {
+  show(
+    "Incoming call  /  Jo",
+    "Can I quote the 90%?",
+    letter(
+      "Jo",
+      "Finance wants a reason for the bonus. If nine out of ten like the timetable, that leaves pay, right?",
+    ) +
+      Object.entries(replies)
+        .map(([k, v]) => note("reply-" + k, v.line, v.detail))
+        .join(""),
+  );
+}
+function reply(k) {
+  state.reply = k;
+  save();
+  room();
+  show(
+    "Call logged  /  Jo",
+    "The line goes quiet.",
+    "<p>" +
+      replies[k].response +
+      "</p>" +
+      letter(
+        "Mara",
+        "Ask the people who left, too. I can tell you what happened to my shifts. I can’t speak for them.",
+      ) +
+      nextStep(),
+  );
+}
+const badgeIds = [14, 18, 21, 33, 39, 47, 58, 62];
+const calls = {
+  crew: [
+    "41",
+    "Mara · Crew rep",
+    "“Sixty of us clock out at 05:30. Twelve finish at seven. I’m on the 05:38 bus, thermos in hand. Last week they changed my shift twice after I’d booked childcare.”",
+  ],
+  tech: [
+    "76",
+    "Sol · IT desk",
+    "“Found the log. Kiosk open 06:00 to 18:00 all week. One reply per person, only at clock-out. Same hours every day. Counts, yes. Names, no.”",
+  ],
+};
+function call(k, restore = false) {
+  if (!state.called.includes(k)) {
+    state.called.push(k);
+    save();
+  }
+  const b = el("call-" + k);
+  b.classList.add("picked");
+  b.setAttribute("aria-expanded", "true");
+  $("#voice-" + k).innerHTML =
+    "<p><b>" + calls[k][1] + "</b><br>" + calls[k][2] + "</p>";
+  if (!restore) {
+    tone(480, 0.18);
+    tone(615, 0.23, 0.17);
+  }
 }
 function dial(key, label, unit) {
   return (
@@ -412,11 +644,12 @@ function dial(key, label, unit) {
     label +
     '" data-do="minus-' +
     key +
-    '">−</button><output id="' +
+    '">−</button><output aria-label="' +
+    label +
+    '" id="' +
     key +
     '">' +
-    (memo[key] || 0) +
-    unit +
+    valueLabel(key, unit) +
     '</output><button aria-label="Increase ' +
     label +
     '" class="square" data-do="plus-' +
@@ -424,33 +657,11 @@ function dial(key, label, unit) {
     '">+</button></div>'
   );
 }
-const badgeIds = [14, 18, 21, 33, 39, 47, 58, 62];
-const calls = {
-  crew: [
-    "41",
-    "Mara · crew rep",
-    "“Sixty of us finish at 05:30. The other twelve clock out at 07:00. We head straight home. My last shift changed twice. A bit more notice would help.”",
-  ],
-  tech: [
-    "76",
-    "Sol · IT desk",
-    "“That survey ran on the exit kiosk for one week, 06:00 to 18:00. People could only reply at clock-out, once each. I can give you counts, no names.”",
-  ],
-};
-function call(k) {
-  if (!state.called.includes(k)) state.called.push(k);
-  save();
-  const b = el("call-" + k);
-  b.classList.add("picked");
-  b.setAttribute("aria-pressed", "true");
-  $("#voice-" + k).innerHTML =
-    "<p><b>" + calls[k][1] + "</b><br>" + calls[k][2] + "</p>";
-  tone(480, 0.18);
-  tone(615, 0.23, 0.17);
-}
+const valueLabel = (k, unit) =>
+  (unit === " pts" && memo[k] > 0 ? "+" : "") + (memo[k] || 0) + unit;
 function table(by) {
   return (
-    "<table><caption>Unfilled shifts / scheduled shifts</caption><thead><tr><th>Depot</th><th>Early</th><th>Late</th></tr></thead><tbody>" +
+    "<table><caption>Unfilled / advertised relief slots</caption><thead><tr><th>Depot</th><th>Early</th><th>Late</th></tr></thead><tbody>" +
     (by
       ? [
           ["Harbor", 1, 10, 6, 30],
@@ -459,9 +670,9 @@ function table(by) {
       : [["All", 10, 40, 10, 40]]
     )
       .map(
-        ([name, a, b, c, d]) =>
+        ([depot, a, b, c, d]) =>
           "<tr><th>" +
-          name +
+          depot +
           "</th><td>" +
           a +
           "/" +
@@ -486,26 +697,44 @@ function split(by) {
   el("pool").setAttribute("aria-pressed", String(!by));
   $("#screen").innerHTML = table(by);
   $("#gaps").hidden = !by;
+  $("#warning").textContent = "";
+  if (state.hints.crt) showTip();
 }
 function puzzle(k, review = false) {
-  if (solved(k) && !review) return win(k);
+  if (!review && pending()?.key === k)
+    return k === "board" ? correctBoard() : joCall();
+  if (!review && solved(k)) return win(k);
   active = k;
   let body = "",
     title = "";
   if (k === "board") {
-    title = "Which shift lost more of its crew?";
+    title = "Which crew took the bigger hit?";
     body =
-      `<p>Jo circled the eight in red. Put both crews on the same scale. Dial in the percentage of each starting crew missing from its roster at month end.</p>
-  <div class="paper"><div class="label">Northline • Monthly roster</div><table><tr><th>Shift</th><th>At start</th><th>Missing</th></tr><tr><td>Day</td><td>20</td><td>4</td></tr><tr><td>Night</td><td>80</td><td><em>8</em></td></tr></table></div>` +
-      dial("day", "Day", "%") +
-      dial("night", "Night", "%");
+      '<div class="paper"><div class="label">Track crews • Last month</div><table><tr><th>Crew</th><th>At start</th><th>Missing</th></tr><tr><td>Day</td><td>20</td><td>4</td></tr><tr><td>Night</td><td>80</td><td><em>8</em></td></tr></table></div>' +
+      (solved("files") ? redEight() : "") +
+      "<p>Jo circled the eight. If each crew had started with 100 people, how many names would have disappeared from each roster at last month’s rates?</p>" +
+      dial("day", "Day", "") +
+      dial("night", "Night", "");
   }
   if (k === "files") {
-    title = "Who actually left Northline?";
+    title = "Someone filed this twice.";
     body =
-      `<p>Every missing night worker either resigned or moved to another Northline job. The transfer drawer has a complete set of slips.</p>
-  <div class="paper"><div class="label">Internal moves • This month</div><div class="stamps">47 &nbsp; 14 &nbsp; 62 &nbsp; 33 &nbsp; 21</div></div><p>Flag only the badges of people who <b>resigned</b>.</p>
-  <div class="badges">` +
+      '<p>Every missing night worker either moved within Northline or resigned. Payroll confirms all completed moves are here.</p><div class="paper"><div class="label">Internal transfers • Badge ID</div><div class="slips">' +
+      [
+        [47, "Moved"],
+        [18, "Void"],
+        [14, "Moved"],
+        [62, "Moved"],
+        [33, "Moved"],
+        [21, "Moved"],
+        [33, "Copy"],
+      ]
+        .map(
+          ([id, t]) =>
+            '<span class="' + t + '">' + id + "<small>" + t + "</small></span>",
+        )
+        .join("") +
+      '</div></div><p>These eight badges left nights. Mark the ones that <b>left Northline</b>.</p><div class="badges">' +
       badgeIds
         .map(
           (id) =>
@@ -523,25 +752,23 @@ function puzzle(k, review = false) {
   if (k === "phone") {
     title = "“90% are happy with scheduling.”";
     body =
-      `<p>That’s 9 out of 10 replies from the 72 workers still on nights. Call both extensions to find out who had a chance to answer.</p><div class="row calls">` +
+      '<p>Ten replies, nine positive. The survey was for the 72 workers still on nights. Two extensions are pencilled on the handset.</p><div class="row calls">' +
       Object.entries(calls)
         .map(([key, v]) =>
           btn("call-" + key, icon("phone") + v[0] + " " + v[1].split(" · ")[1]),
         )
         .join("") +
-      '</div><div class="voices" aria-live="polite"><div id="voice-crew"></div><div id="voice-tech"></div></div><label for="miss">How many of the 72 could never use the kiosk?</label><input id="miss" type="number" inputmode="numeric" min="0" max="72" placeholder="00" value="' +
+      '</div><div class="voices" aria-live="polite"><div id="voice-crew"></div><div id="voice-tech"></div></div><label for="miss">How many of the 72 had no chance to reply?</label><input id="miss" type="number" inputmode="numeric" min="0" max="72" placeholder="00" value="' +
       (memo.miss ?? "") +
       '">';
   }
   if (k === "crt") {
-    title = "Would earlier schedules help?";
+    title = "“Notice makes no difference.”";
     body =
-      `<p>Early rosters go up at least a week ahead. Late ones give less notice. The two depots have different staffing problems. Check the gap within each depot.</p>
-  <div class="switch">` +
-      btn("pool", "All shifts", "chip") +
+      '<p>Harbor sent this verdict with last month’s 80 relief slots. Early means posted at least a week ahead. Late means less. Can you sign off?</p><div class="switch">' +
+      btn("pool", "All slots", "chip") +
       btn("split", "By depot", "chip") +
-      `</div><div id="screen"></div>
-  <div id="gaps" hidden><p>Set the difference in percentage points for each depot. Subtract the early rate from the late rate.</p>` +
+      '</div><div id="screen"></div><div id="gaps" hidden><p>How many percentage points higher (+) or lower (−) was the unfilled rate with late notice than with early notice?</p>' +
       dial("harbor", "Harbor", " pts") +
       dial("hill", "Hill", " pts") +
       "</div>";
@@ -551,218 +778,545 @@ function puzzle(k, review = false) {
     title,
     body +
       '<p id="warning" role="alert"></p><div class="actions">' +
-      primary("check", "Check evidence") +
-      btn("reveal", icon("hint") + "Hint", "link") +
+      primary("check", k === "crt" ? "File finding" : "Check evidence") +
+      btn("reveal", icon("hint") + " Hint", "link") +
       '</div><p id="tip" aria-live="polite"></p>',
     k,
   );
-  if (k === "phone") state.called.forEach(call);
+  if (k === "phone") state.called.forEach((key) => call(key, true));
   if (k === "crt") split(!!memo.split);
+  showTip();
 }
 function check() {
   if (active === "board" && (memo.day !== 20 || memo.night !== 10))
     return warn(
-      "Check each crew separately. Divide missing by starting crew, then multiply by 100.",
+      "Imagine five identical day crews standing side by side. How many names would be missing?",
     );
   if (active === "files") {
     if ([14, 21, 33, 47, 62].some((id) => memo[id]))
       return warn(
-        "A badge you marked also appears in the transfer drawer. That person still works here.",
+        "Payroll still has someone you marked. Which transfers took effect?",
       );
     if (![18, 39, 58].every((id) => memo[id]))
-      return warn(
-        "There are more badges with no transfer slip. Check all eight.",
-      );
+      return warn("Is every slip proof of a move? Check the stamps.");
   }
   if (active === "phone") {
     if (state.called.length < 2)
       return warn(
-        "Call both extensions to check the kiosk hours against clock-out times.",
+        "Two people have different pieces of this story. Call both first.",
       );
     if (Number($("#miss").value) !== 60)
-      return warn(
-        "Count people who could never take part. Some people had the chance and skipped it.",
-      );
+      return warn("Who was shut out even if they wanted to reply?");
   }
   if (active === "crt") {
     if (!memo.split)
       return warn(
-        "The overall rates hide a difference. Switch to the depot view.",
+        "Harbor’s supervisor calls back. “Wait. Is that our figure or the network’s?”",
       );
     if (memo.harbor !== 10 || memo.hill !== 10)
       return warn(
-        "Look at the percentages, then subtract. For example, 30% minus 15% is 15 points.",
+        "Whose rate is higher in each row? A positive gap means more empty slots with late notice.",
       );
   }
   win(active);
+}
+
+// A deliberately simple no-effect world, separate from the case records.
+function simulate() {
+  memo.months = 0;
+  memo.matches = 0;
+  show(
+    "Terminal  /  Simulation",
+    "Run the month again",
+    "<p>Suppose every relief slot has the same 25% chance of going unfilled. Notice makes <b>no difference</b> here. Keep the two depots’ original group sizes.</p>" +
+      '<div id="draw" aria-live="polite"></div><div class="actions">' +
+      primary("again", "Another month") +
+      btn("batch", "Run 100 more") +
+      "</div>" +
+      '<p class="question">How often is the late rate at least 10 points higher in both depots? This is one imaginary world. It can’t tell you the effect at Northline.</p>' +
+      btn("simback", "Return to terminal", "link"),
+    "sim",
+  );
+  draw(1);
+}
+function draw(count) {
+  function sample(n) {
+    let x = 0;
+    for (let i = 0; i < n; i++) if (Math.random() < 0.25) x++;
+    return x;
+  }
+  let groups, match;
+  for (let i = 0; i < count; i++) {
+    groups = [
+      ["Harbor", sample(10), 10, sample(30), 30],
+      ["Hill", sample(30), 30, sample(10), 10],
+    ];
+    match = groups.every(([, a, n, b, m]) => 10 * (b * n - a * m) >= n * m);
+    memo.months++;
+    if (match) memo.matches++;
+  }
+  $("#draw").innerHTML =
+    '<div class="monitor"><div class="label">Simulated month ' +
+    memo.months +
+    "</div>" +
+    groups
+      .map(([name, a, n, b, m]) => {
+        const diff = 100 * (b / m - a / n);
+        const bar = (label, x, size) =>
+          '<div class="sample"><span>' +
+          label +
+          '</span><span class="ticks" style="--n:' +
+          size +
+          '">' +
+          Array.from(
+            { length: size },
+            (_, i) => '<i class="' + (i < x ? "empty" : "") + '"></i>',
+          ).join("") +
+          "</span><b>" +
+          x +
+          "/" +
+          size +
+          "</b></div>";
+        return (
+          '<div class="gap"><b>' +
+          name +
+          "</b><span>" +
+          (diff > 0 ? "+" : "") +
+          diff.toFixed(1) +
+          " pts</span></div>" +
+          bar("Early", a, n) +
+          bar("Late", b, m)
+        );
+      })
+      .join("") +
+    "<small>Amber marks an unfilled slot. Gap = late − early.</small></div><p><b>" +
+    memo.matches +
+    " of " +
+    memo.months +
+    "</b> simulated months matched or exceeded the observed gap in both depots.</p>";
 }
 function door() {
   active = "door";
   pin = "";
   if (state.unlocked) return decide();
-  const ready = state.found.length === 4;
+  const count = state.found.length,
+    ready = count === 4 && !pending(),
+    next = pending();
+  if (count < 2)
+    return show(
+      "Platform gate",
+      "Waiting for dispatch",
+      "<p>The gate opens when the handover goes through. Check at least two records to bring the line online.</p>" +
+        primary("close", "Search the office"),
+    );
   show(
-    "Platform exit  /  Keypad",
-    ready ? "Enter the four digits" : "The door is locked",
-    "<p>" +
+    "Platform gate  /  Handover",
+    "Key in your report",
+    '<div class="paper draft"><b>23:40 draft · 8800</b><div>8 night gaps · 8 quit · 00 excluded</div><small>“File this and you’ll make the train.”</small></div>' +
       (ready
-        ? "Match your notebook digits to the symbols on the lock."
-        : "Each object holds a digit. Find all four before you try the lock.") +
-      '</p><div class="slots keypad">' +
-      order
+        ? "<p>Use your records or file the draft. The last two digits count the workers the kiosk shut out.</p>"
+        : "<p>Jo’s original draft is ready. To amend it, " +
+          (next ? next.task.toLowerCase() : "check the remaining records") +
+          ".</p>") +
+      '<div class="fields" aria-live="polite" aria-atomic="true">' +
+      ["Night gaps", "Quit", "Excluded"]
         .map(
-          (k, i) =>
-            '<span aria-label="' +
-            clues[k].name +
-            '">' +
-            icon(k) +
-            '<b id="pin' +
+          (label, i) =>
+            "<div>" +
+            label +
+            '<strong id="pin' +
             i +
             '">' +
-            (ready ? "_" : solved(k) ? clues[k].digit : "?") +
-            "</b></span>",
+            (i === 2 ? "_ _" : "_") +
+            "</strong></div>",
         )
         .join("") +
       "</div>" +
-      (ready
-        ? '<div class="pad">' +
-          [1, 2, 3, 4, 5, 6, 7, 8, 9, "Clear", 0, "Del"]
-            .map((x) => btn("key-" + x, x, "square"))
-            .join("") +
-          '</div><p id="warning" role="alert"></p>'
-        : primary("close", "Keep looking")) +
-      btn("recall", icon("note") + "Notebook", "link") +
+      '<div class="pad">' +
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, "Clear", 0, "Del"]
+        .map((x) => btn("key-" + x, x, "square"))
+        .join("") +
+      '</div><p id="warning" role="alert"></p>' +
+      '<div class="actions">' +
+      primary("file", "File report") +
+      btn("recall", icon("note") + " Notes", "link") +
+      "</div>" +
       '<div id="recall" hidden>' +
-      Object.keys(clues)
+      Object.entries(clues)
         .map(
-          (k) =>
+          ([k, c]) =>
             "<div>" +
             icon(k) +
-            clues[k].name +
-            " <b>" +
-            (solved(k) ? clues[k].digit : "?") +
-            "</b></div>",
+            (solved(k) ? c.short : "Still to check · " + c.name) +
+            "</div>",
         )
         .join("") +
+      (ready
+        ? btn("solution", "Show gate code", "link")
+        : next
+          ? btn(next.key, next.task)
+          : btn("close", "Back to the office")) +
       "</div>",
     "lock",
   );
 }
 function key(v) {
-  if (state.found.length < 4 || !$("#pin0")) return;
+  if (!$("#pin0")) return;
   if (v === "Del") pin = pin.slice(0, -1);
   else if (v === "Clear") pin = "";
   else pin = (pin.length === 4 ? "" : pin) + v;
   $("#warning").textContent = "";
-  order.forEach((k, i) => ($("#pin" + i).textContent = pin[i] || "_"));
+  const digits = pin.padEnd(4, "_");
+  $("#pin0").textContent = digits[0];
+  $("#pin1").textContent = digits[1];
+  $("#pin2").textContent = digits[2] + " " + digits[3];
   tone(300 + Number(v || 0) * 42 || 240, 0.16);
-  if (pin.length === 4) {
-    if (pin !== order.map((k) => clues[k].digit).join(""))
-      return warn(
-        "Still locked. Check the symbol order against your notebook.",
-      );
-    state.unlocked = true;
-    save();
-    tone(650, 0.35, 0.2);
-    room();
-    decide();
+}
+function file() {
+  if (pin.length !== 4) return warn("The handover needs all four digits.");
+  if (pin === "8800" || pin === "8860") {
+    show(
+      "Gate released  /  Draft",
+      "Jo has the bonus form open.",
+      letter(
+        "Jo",
+        "Eight resignations, then. Give me the word and I’ll use the fund for a night bonus.",
+      ) +
+        '<p>The train is at the platform. You can still pull the report back.</p><div class="actions">' +
+        primary("shortcut", "Sign and board") +
+        btn("close", "Keep investigating", "link") +
+        "</div>",
+    );
+    return;
   }
+  if (pending()) return warn(pending().task + " before signing a correction.");
+  if (state.found.length < 4)
+    return warn(
+      "A correction needs all four checks. Open your notes to see what’s missing.",
+    );
+  if (pin !== "8360")
+    return warn(
+      pin[0] !== "8"
+        ? "A transfer still leaves a gap. How many posts need cover?"
+        : pin[1] !== "3"
+          ? "How many actually left Northline?"
+          : "Count those unable to use the kiosk, even if they wanted to reply.",
+    );
+  state.unlocked = true;
+  save();
+  tone(650, 0.35, 0.2);
+  room();
+  decide();
 }
 const decisions = {
-  bonus: [
-    "Fund the night bonus",
-    "Offer a retention payment to everyone still working nights.",
-    "Jo signs the bonus order. Finance asks how many resignations it might prevent. Five of the eight still work here, and nobody checked whether pay drove the other three away.",
-    "Check motives before spending",
-    "A bonus might help, but this evidence cannot tell us whether it would. Ask about pay and other reasons for leaving, then agree on a fair way to test an offer.",
-  ],
-  test: [
-    "Pilot earlier rosters",
-    "Test a week’s notice with crews at both depots. Keep individual responses private.",
-    "Jo asks both depots to try it. Mara agrees to help design the trial, on one condition. “Track last-minute changes too. An early roster that keeps changing is no use to us.”",
-    "Test the idea with crews",
-    "Randomly assign comparable teams within each depot to earlier or usual notice. Track unfilled shifts, last-minute changes and overtime. Offer everyone a confidential way to comment during paid hours.",
-  ],
-  names: [
-    "Send a list of unhappy staff",
-    "Ask supervisors to follow up privately with the one dissatisfied respondent.",
-    "IT refuses the request. The survey was confidential. Even if you could identify one respondent, that call would tell you little about the 60 people the survey missed.",
-    "Protect the people behind the data",
-    "Use group results and offer a confidential channel on both shifts. Ask the crew how they would like to take part. Never promise anonymity you cannot deliver.",
-  ],
-  all: [
-    "Change every roster tomorrow",
-    "Require a week’s notice across Northline. Forecast ten points fewer unfilled shifts.",
-    "The timetable goes out early. Jo promises a ten-point improvement. Then Harbor calls. “We post early when we already know we have enough people. Did you account for that?”",
-    "Separate a pattern from a promise",
-    "Staffing certainty could affect both notice and coverage. Trial earlier rosters within each depot before budgeting for an effect.",
-  ],
+  bonus: {
+    title: "Fund a night bonus",
+    plan: "Pay everyone who stays on nights for three months. Ask Operations to absorb Monday’s gaps.",
+    headline: "The money is committed.",
+    moment:
+      "Finance approves the payment. Jo turns over the form. “Where’s the part about Monday?”",
+    later: "The payment landed.",
+    story:
+      "Two crew members tell Mara the money helped. Monday still needed emergency cover. Finance asks how many resignations the bonus prevented. There’s no comparison group.",
+    lesson:
+      "A bonus might help retention. It cannot fill an empty post on its own. Ask leavers about pay and other reasons in confidence.",
+  },
+  relief: {
+    title: "Book the relief crew",
+    plan: "Buy eight qualified relief slots for Monday. Test earlier schedules with both depots and invite leavers to talk.",
+    headline: "Eight names in ink.",
+    moment:
+      "Jo books the relief crew. Mara texts from the bus. “I’m in for the trial. Count changes after posting too, will you?”",
+    later: "The pencil marks matter.",
+    story:
+      "Monday ran with a full crew. On paper every trial roster went up early. Mara brings one covered in pencil marks. Three shifts moved after posting. The team adds a measure of how much notice people actually got.",
+    lesson:
+      "Compare teams assigned to early or usual notice within depots. Track changes and overtime, check for swaps between teams and plan enough observations before promising a result.",
+  },
+  test: {
+    title: "Start a scheduling pilot",
+    plan: "Keep the fund in reserve while two depots test a week’s notice. Leave Monday to the usual call list.",
+    headline: "Jo calls you back.",
+    moment:
+      "“The trial can wait until breakfast. I’ve got eight empty lines on Monday’s sheet. Who do I call first?” The doors close while you’re still on the platform.",
+    later: "The trial has a blind spot.",
+    story:
+      "Dispatch filled six gaps and postponed two jobs. Harbor posted early whenever cover was already lined up. The supervisor asks whether certainty made early posting possible in the first place.",
+    lesson:
+      "Arrange short-term cover first. Assign posting schedules in advance and check how teams follow them. A small trial can expose practical hurdles before it can establish an effect.",
+  },
+  volunteer: {
+    title: "Pay for Monday only",
+    plan: "Offer a one-night premium to qualified volunteers within rest limits. Use relief staff for any gaps. Ask why people left before a longer commitment.",
+    headline: "The call list opens.",
+    moment:
+      "Mara gets four volunteers. Dispatch books relief for the rest. Jo puts the recurring bonus on hold. “I want to hear from the people who moved, too.”",
+    later: "One shift at a time.",
+    story:
+      "Monday was covered. A worker who transferred says the new depot is closer to home. One leaver mentions pay. Another declines to talk. Jo asks how to learn more without putting anyone on the spot.",
+    lesson:
+      "One-off cover buys time. Check who repeatedly takes extra shifts and protect rest. Invite confidential exit feedback and report themes only when people cannot be identified.",
+  },
+  shortcut: {
+    title: "Sign Jo’s draft",
+    plan: "Release the bonus on the strength of the draft.",
+    headline: "You caught the train.",
+    moment:
+      "The gate clicks. You slip into a window seat just as the doors close. Jo’s message arrives before the first tunnel. “Signed. Thanks for being quick.”",
+    later: "Five familiar faces.",
+    story:
+      "You spot five of the missing crew at another Northline depot. They transferred. Only three resigned. The bonus used the fund, and Monday’s cover came out of emergency overtime. Nobody knows whether the bonus helped anyone stay.",
+    lesson:
+      "Go back to the records. The same eight names mean different things to payroll and to the supervisor filling Monday’s shifts.",
+  },
 };
 function decide() {
   active = "decision";
   show(
-    "Exit unlocked  /  23:59",
-    "One last call from Jo",
-    '<div class="letter">“I’ve got one budget and eight holes in the roster. What do you want me to do on Monday?”</div><p>Choose your recommendation. You can try another ending afterwards.</p>' +
+    "Handover accepted  /  23:59",
+    "One fund. Eight open posts.",
+    letter(
+      "Jo",
+      "I can pay for a blanket bonus or buy cover for Monday. Dispatch can mix volunteers and relief. A scheduling trial uses staff time. What do I sign?",
+    ) +
       Object.entries(decisions)
-        .map(([k, d]) =>
-          btn(
-            "send-" + k,
-            "<span><b>" + d[0] + "</b><br>" + d[1] + "</span>",
-            "note",
-          ),
-        )
+        .filter(([k]) => k !== "shortcut")
+        .map(([k, d]) => note("plan-" + k, d.title, d.plan))
         .join("") +
-      btn("notes", icon("note") + "Review the evidence", "link"),
+      btn("notes", icon("note") + " Review the evidence", "link"),
   );
 }
+function makeCase(k) {
+  state.plan = k;
+  save();
+  show(
+    "Call to Jo  /  Evidence",
+    decisions[k].title,
+    "<p>Pin two notebook entries to your advice. Jo will take them into her call with Finance.</p>" +
+      Object.entries(clues)
+        .map(
+          ([key, c]) =>
+            '<button class="note pin" data-do="pin-' +
+            key +
+            '" aria-pressed="' +
+            state.pins.includes(key) +
+            '">' +
+            icon(key) +
+            "<span><b>" +
+            c.name +
+            "</b>" +
+            c.short +
+            '</span><span class="marked">' +
+            icon("tick") +
+            "</span></button>",
+        )
+        .join("") +
+      '<p id="warning" role="alert"></p><div class="actions">' +
+      primary("defend", "Call Jo") +
+      btn("decide", "Change plan", "link") +
+      "</div>",
+  );
+}
+function togglePin(k) {
+  const selected = state.pins.includes(k);
+  if (!selected && state.pins.length === 2)
+    return warn("Unpin one entry before you swap it.");
+  state.pins = selected
+    ? state.pins.filter((x) => x !== k)
+    : [...state.pins, k];
+  save();
+  el("pin-" + k).setAttribute("aria-pressed", String(!selected));
+  $("#warning").textContent = "";
+}
+const objections = {
+  count: [
+    "Jo",
+    "Eight names cost me eight places. Why are you telling me about transfers?",
+    "We still need eight people on Monday. We need to know why people switched jobs before we price a bonus.",
+  ],
+  reason: [
+    "Finance",
+    "What makes you think those three left over pay?",
+    "We don’t know. Invite the three leavers to a confidential conversation.",
+  ],
+  sample: [
+    "Mara",
+    "I’m on the 05:38 bus. Who spoke for the sixty of us who’d gone home?",
+    "Give both shifts paid time and a confidential way to answer. Report groups only.",
+  ],
+  cause: [
+    "The Harbor supervisor",
+    "We post early when we already have cover. Have you got cause and effect the right way round?",
+    "That could explain the gap. Test assigned notice periods and track late changes.",
+  ],
+  slots: [
+    "Jo",
+    "I need an actual number for Dispatch. What have you allowed for Monday?",
+    "All eight openings. Check the relief list against rest and qualification requirements.",
+  ],
+  noise: [
+    "Finance",
+    "Can I put ten points fewer empty shifts in my forecast?",
+    "No. One slot in ten can erase that gap. We need a fair comparison over more shifts.",
+  ],
+};
+function objection(plan, pins) {
+  if (plan === "bonus") return pins.includes("files") ? "reason" : "count";
+  if (plan === "test") return pins.includes("board") ? "cause" : "slots";
+  if (plan === "volunteer")
+    return pins.includes("phone")
+      ? "sample"
+      : pins.includes("files")
+        ? "reason"
+        : "slots";
+  return !pins.includes("crt")
+    ? "cause"
+    : pins.includes("phone")
+      ? "sample"
+      : pins.includes("board")
+        ? "noise"
+        : "count";
+}
+function defend() {
+  if (state.pins.length !== 2) return warn("Pick two entries first.");
+  const [who, line, answer] = objections[objection(state.plan, state.pins)];
+  show(
+    "Conference line  /  23:59",
+    "One objection",
+    '<p class="label">' +
+      decisions[state.plan].title +
+      "</p>" +
+      letter(who, line) +
+      note("send", "Reply and commit", answer) +
+      note(
+        "insist",
+        "Stand by the original brief",
+        "Send the plan and the two entries as they are.",
+      ) +
+      '<div class="actions">' +
+      btn("edit", "Swap evidence", "link") +
+      btn("decide", "Change plan", "link") +
+      "</div>",
+  );
+}
+function commit(plan, answered) {
+  state.ending = plan;
+  state.answered = answered;
+  state.epilogue = false;
+  state.sent = state.pins.slice();
+  save();
+  change("end");
+  [330, 440, 554, 660].forEach((v, i) => tone(v, 1, i * 0.18));
+}
+function comparison() {
+  const initial = instincts[state.gut] || "No prediction";
+  return (
+    '<div class="compare"><span>23:40</span><b>' +
+    initial +
+    "</b><span>Final call</span><b>" +
+    decisions[state.ending].title +
+    "</b></div>"
+  );
+}
+function response() {
+  if (state.ending === "shortcut")
+    return "Jo filed the draft before all the questions were settled.";
+  const [who, , answer] = objections[objection(state.ending, state.sent)];
+  return state.answered
+    ? "Your reply to " + who + " was “" + answer + "”"
+    : who +
+        " flags the unanswered question in the minutes. Finance puts renewal on hold.";
+}
 function ending() {
-  const d = decisions[state.ending];
+  const d = decisions[state.ending],
+    later = state.epilogue;
+  const missed = state.ending === "test";
+  $("#stage").className =
+    "end " + (later ? "dawn" : missed ? "missed" : "aboard");
+  const tag = later
+    ? "30 days later  /  05:30"
+    : missed
+      ? "00:01  /  Platform 4"
+      : "00:00  /  On board";
   $("#end").innerHTML =
-    '<div class="ending"><div class="eyebrow">00:00  /  On board</div><h2>You caught the train.</h2><p class="label">' +
-    d[0] +
-    "</p><p>" +
-    d[2] +
-    '</p><div class="actions">' +
-    primary("debrief", "Team debrief") +
-    btn("decide", "Try another ending", "link") +
-    '</div><div class="actions">' +
-    btn("share", icon("share") + "Share game", "link") +
-    btn("home", "Title screen", "link") +
-    "</div></div>";
+    '<div class="ending"><div class="eyebrow">' +
+    tag +
+    '</div><h1 tabindex="-1">' +
+    (later ? d.later : d.headline) +
+    "</h1>" +
+    (later ? comparison() : '<p class="label">' + d.title + "</p>") +
+    "<p>" +
+    (later ? d.story : d.moment) +
+    "</p>" +
+    (later && state.ending !== "shortcut" && !state.answered
+      ? '<p class="unanswered">' +
+        objections[objection(state.ending, state.sent)][0] +
+        " still wants an answer. Finance has put renewal on hold.</p>"
+      : "") +
+    (later
+      ? '<div class="actions">' +
+        primary("debrief", "Team debrief") +
+        (state.unlocked
+          ? btn("decide", "Try another ending", "link")
+          : btn("resume", "Reopen the case", "link")) +
+        '</div><div class="actions">' +
+        btn("reset", "Rewind to 23:40", "link") +
+        btn("share", icon("share") + " Share game", "link") +
+        "</div>"
+      : '<div class="actions">' +
+        primary("later", "30 days later") +
+        btn("home", "Title screen", "link") +
+        "</div>") +
+    "</div>";
+  if (!later) {
+    const preload = new Image();
+    preload.src = "assets/dawn.webp";
+  }
+  $("#end h1").focus({ preventScroll: true });
 }
 const guide =
-  "<h3>Play with your team</h3><p>Allow about 15 minutes, plus time to discuss. Share one screen. Let one person play Jo, one speak for the crew and one operate the controls. Swap after each clue. Before making the final call, ask everyone to vote and explain why.</p>";
+  "<h3>Play with your team</h3><p>Allow 15 minutes plus discussion. Share a screen. One person plays Jo, the station director, one speaks for the crew and one operates the controls. Swap after each clue. Ask everyone to vote before you file the handover.</p>";
 function debrief() {
   const d = decisions[state.ending];
+  const record =
+    state.ending === "shortcut"
+      ? ""
+      : "<p><b>Evidence sent</b> · " +
+        state.sent.map((k) => clues[k].name).join(" and ") +
+        ". " +
+        response() +
+        "</p>";
   show(
     "Northline  /  Team debrief",
-    "What did People Analytics do?",
-    '<p>Jo wanted to stop resignations. The station also needs shifts covered. Those are different decisions, with different measures of success.</p><div class="letter"><b>' +
-      d[3] +
-      "</b><p>" +
-      d[4] +
-      "</p></div>" +
-      Object.values(clues)
+    "What changed your mind?",
+    comparison() +
+      "<p>" +
+      d.lesson +
+      "</p>" +
+      record +
+      (state.reply ? "<p>" + replies[state.reply].response + "</p>" : "") +
+      Object.entries(clues)
+        .filter(([k]) => solved(k))
         .map(
-          (c) =>
-            "<h3>" +
-            c.lesson +
+          ([k, c]) =>
+            "<section><h3>" +
+            c.title +
             "</h3><p>" +
             c.summary +
             '</p><p class="question">' +
             c.ask +
-            "</p>",
+            "</p></section>",
         )
         .join("") +
-      '<h3>Take it back to work</h3><p>Pick one measure your team uses. Who is missing from it? What decision would change if you measured it differently? Agree on one check and who will do it.</p><div class="actions">' +
+      '<h3>Back at work</h3><p>Which number would your team check before spending money? Who will check it? The ending is one fictional possibility. It can’t tell us what would have happened under another plan.</p><div class="actions">' +
       primary("share", "Invite your team") +
       btn("print", "Print debrief") +
       "</div>",
+    "debrief",
   );
 }
 const invite =
-  "Eight names have vanished from a railway roster. Would you approve a night bonus? Try Night Shift, a free 10-minute People Analytics escape room. No sign-in or stats background needed. Bring your recommendation to our next team discussion.\n" +
+  "Eight names have vanished from a railway roster. Would you approve a night bonus? Try Night Shift 2.0, a free People Analytics escape room. Allow 10–15 minutes. No sign-in or stats background needed. Bring your recommendation to our next team discussion.\n" +
   url;
 function share() {
   show(
@@ -785,13 +1339,14 @@ async function copy(t) {
     if (document.execCommand("copy")) b.textContent = "Copied.";
   }
 }
+
 function how() {
   show(
     "Field manual",
     "How to play",
-    `<p>Explore the dispatch office with a mouse, touch or Tab and Enter. Open the four marked objects in any order. Each solved puzzle gives you one digit.</p>
- <p>Use your notebook to match the digits to the symbols on the door. Enter the code, then make a recommendation to the station director.</p>
- <p><b>Take your time.</b> Only discoveries advance the clock. Hints are free. Close any object with Esc or the ×. Your browser saves solved clues on this device when storage is available.</p>${guide}` +
+    `<p>You’re on duty with Jo, the station director. Record your first instinct. Search the office by touch, mouse or Tab and Enter. A gold diamond marks each object. Your notebook can open it too.</p>
+ <p>Watch for a pulsing <b>!</b> when evidence changes. Answer Jo’s call and correct the roster. The door accepts a four-digit handover. Decide whose numbers you trust.</p>
+ <p>Only discoveries advance the clock. Use Hint for more help, and Esc or × to close a panel. Progress stays on this device when browser storage is available.</p>${guide}` +
       primary(
         state.started ? "close" : "start",
         state.started ? "Got it" : "Start game",
@@ -801,10 +1356,11 @@ function how() {
 function about() {
   show(
     "Behind the game",
-    "How Night Shift was made",
+    "Making Night Shift 2.0",
     `<p>What does a People Analytics team do when a manager has already decided what the numbers mean? Luděk Stehlík proposed a playable way to explore that question with colleagues.</p>
- <h3>Human direction, AI-assisted production</h3><p>Luděk chose ChatGPT Astra 6.3 for the experiment and set the brief and audience. OpenAI’s coding assistant researched public examples, designed this fictional railway case, wrote the dialogue and code, and ran tests. OpenAI image generation produced the station, office and carriage scenes. The title and controls use vector graphics. The browser synthesizes rain and sound effects.</p>
- <h3>Under the hood</h3><p>The data, people and outcomes are fictional. Every branch is scripted. No live AI, accounts, tracking scripts or player data submissions. Solved clues and your ending stay in browser storage. GitHub Pages serves the files and may log requests.</p>
+ <h3>Human direction, AI-assisted production</h3><p>Luděk chose ChatGPT Astra 6.3 for the experiment and set the brief and audience. OpenAI’s coding assistant researched public examples, designed this fictional railway case, wrote the dialogue and code, and ran tests. OpenAI image generation produced the station, office, carriage and dawn scenes. The title and controls use vector graphics. The browser synthesizes rain and sound effects.</p>
+ <h3>Independent review</h3><p>Claude Opus 5.5 reviewed the original Night Shift. Its feedback shaped version 2.0, including the red eight, Jo’s follow-up call and the chance to see where a hasty decision leads.</p>
+ <h3>Under the hood</h3><p>The data, people and outcomes are fictional. The choices and consequences are scripted. The optional simulation draws new numbers in your browser. No live AI, accounts, tracking scripts or player data submissions. Your first instinct, evidence and decisions stay in browser storage. GitHub Pages serves the files and may log requests.</p>
  <p>The general format has precedents, including <a href="https://www.mannheim-business-school.com/en/mba-master-and-courses/open-certificate-courses/people-analytics/people-analytics-escape-room/" target="_blank" rel="noopener">Mannheim Business School</a> and <a href="https://frisseblikken.com/case/analysis-paralysis/" target="_blank" rel="noopener">Frisse Blikken</a>. The railway story, puzzles and artwork were created for Night Shift.</p>
  <p><a href="${repo}" target="_blank" rel="noopener">Source code and design notes</a> · Barlow and IBM Plex Mono under the SIL Open Font License.</p>` +
       btn("close", "Close"),
@@ -818,15 +1374,29 @@ function menu() {
   );
 }
 const actions = {
-  start: () => {
-    if (state.ending) return change("end");
-    change("office");
-    if (!state.started) brief();
-  },
-  investigate: () => {
-    state.started = true;
+  start: () => change(state.ending ? "end" : "office"),
+  file,
+  simulate,
+  again: () => draw(1),
+  batch: () => draw(100),
+  simback: () => win("crt"),
+  solution: () =>
+    warn("Eight gaps, three resignations, sixty excluded. Enter 8360."),
+  defend,
+  edit: () => makeCase(state.plan),
+  send: () => commit(state.plan, true),
+  insist: () => commit(state.plan, false),
+  shortcut: () => commit("shortcut", false),
+  later: () => {
+    state.epilogue = true;
     save();
-    close();
+    change("end");
+  },
+  resume: () => {
+    state.ending = "";
+    state.epilogue = false;
+    save();
+    change("office");
   },
   home: () => change("home"),
   close,
@@ -880,7 +1450,7 @@ const actions = {
   pool: () => split(false),
   recall: () => {
     $("#recall").hidden = !$("#recall").hidden;
-    $("#recall").scrollIntoView({ block: "nearest" });
+    if (!$("#recall").hidden) $("#recall").scrollIntoView({ block: "nearest" });
   },
 };
 document.addEventListener("click", (e) => {
@@ -888,17 +1458,21 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   const a = b.dataset.do,
     [verb, keyName] = a.split("-");
-  if (a !== "sound") tone(290);
+  if (a !== "sound" && verb !== "key") tone(290);
   if (actions[a]) return actions[a]();
   if (clues[a]) return puzzle(a);
   if (verb === "review") return puzzle(keyName, true);
   if (verb === "call") return call(keyName);
   if (verb === "key") return key(keyName);
-  if (verb === "send") {
-    state.ending = keyName;
-    save();
-    change("end");
-    [330, 440, 554, 660].forEach((v, i) => tone(v, 1, i * 0.18));
+  if (verb === "gut") return startCase(keyName);
+  if (verb === "correct") return correct(keyName);
+  if (verb === "reply") return reply(keyName);
+  if (verb === "plan") return makeCase(keyName);
+  if (verb === "pin") return togglePin(keyName);
+  if (verb === "help") {
+    puzzle(keyName);
+    if (!state.hints[keyName]) reveal();
+    else $("#tip").scrollIntoView({ block: "nearest" });
     return;
   }
   if (verb === "badge") {
@@ -910,9 +1484,12 @@ document.addEventListener("click", (e) => {
     const pts = ["hill", "harbor"].includes(keyName);
     memo[keyName] = Math.min(
       100,
-      Math.max(0, (memo[keyName] || 0) + (verb === "plus" ? 5 : -5)),
+      Math.max(
+        pts ? -100 : 0,
+        (memo[keyName] || 0) + (verb === "plus" ? 5 : -5),
+      ),
     );
-    $("#" + keyName).textContent = memo[keyName] + (pts ? " pts" : "%");
+    $("#" + keyName).textContent = valueLabel(keyName, pts ? " pts" : "");
   }
 });
 panel.addEventListener("input", (e) => {
@@ -926,9 +1503,17 @@ panel.addEventListener("keydown", (e) => {
   if (e.target.id === "miss" && e.key === "Enter") check();
 });
 panel.addEventListener("close", () => {
+  if (panel.open) return;
   if (scene === "office" && !state.started) {
+    state.gut = "";
     state.started = true;
     save();
+  }
+  if (scene === "office") {
+    const target = el(memo.returnFocus) || el("board");
+    if (target?.closest("#office")) target.focus({ preventScroll: true });
+    else if (document.activeElement === document.body)
+      el("board")?.focus({ preventScroll: true });
   }
 });
 document.addEventListener("fullscreenchange", () => {

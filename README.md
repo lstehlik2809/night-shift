@@ -1,26 +1,34 @@
-# Night Shift
+# Night Shift 2.0
 
 [Play Night Shift](https://lstehlik2809.github.io/night-shift/) · [Invite your colleagues](INVITATION.md) · [Research and production notes](MAKING-OF.md)
 
-Eight names have disappeared from a railway roster. The station director wants to approve a night bonus. The office door has just locked and the last train leaves at midnight. You have one shift as Northline’s People Analytics partner to work out what to tell her.
+Eight names have disappeared from a railway roster. The station director wants to approve a night bonus. The gate to the platform has just locked and the last train leaves at midnight. You have one shift as Northline’s People Analytics partner to work out what to tell her.
 
 ![A yellow train waits at a rainy platform at night](assets/platform.webp)
 
 A free English-language point-and-click escape room. Allow 10–15 minutes for a first playthrough. No account, technical background or installation required. All organizations, workers, records and outcomes in the story are fictional.
 
+## What changed in 2.0
+
+Claude Opus 5.5 reviewed the original game. Its critique helped shape this edition. Players record an initial judgment, reconcile conflicting records, respond to the station director and put their name to a handover. The train journey is only part of the story. Select **30 days later** to see a possible outcome immediately.
+
 ## Facilitator guide
 
-**Before the meeting**  
+**Before the meeting**
+
 Send the [game link](https://lstehlik2809.github.io/night-shift/) to the group. For a company-wide event, invite people to play on their own or in small groups. Each browser has an independent game. To play together, nominate one person to share their screen and operate the controls.
 
-**In the room**  
-Have one person speak for the station director and another for the night crew. Ask each for a prediction after the opening message. Give different players control of each object. When someone spots a number that looks persuasive, ask what it measures and who could be missing. The clock moves with discoveries. You can stop to talk.
+**In the room**
 
-**At the door**  
-Have everyone pick an action privately, then compare votes. Ask a volunteer to deliver a 30-second recommendation to Jo in plain language. Ask the crew representative what they would need to trust it. Choose an ending together and use **Try another ending** to compare consequences.
+Have one person speak for the station director and another for the night crew. Ask everyone to vote privately on the bonus before you open the records. Save one group prediction in the game. Give different players control of each object. When someone spots a number that looks persuasive, ask what it measures and who could be missing. The clock moves with discoveries. You can stop to talk.
 
-**After the train leaves**  
-Open **Team debrief** to discuss the evidence. Use **Print debrief** for paper or a PDF. Allow another five to ten minutes.
+**At the gate**
+
+Compare the handover draft with the evidence. Ask each person which number they would sign off on. Can you justify your recommendation with just two notebook entries? Let a volunteer make the case in 30 seconds. Give the crew representative a chance to challenge it.
+
+**After the train leaves**
+
+Select **30 days later**. Compare your first instinct with your final call. Choose **Reopen the case** or **Try another ending** to explore alternatives. Open **Team debrief** to discuss the evidence. Use **Print debrief** for paper or a PDF. Allow another five to ten minutes.
 
 - Which assumption did you change your mind about? What changed it?
 - When did the director and the crew need different information?
@@ -31,9 +39,13 @@ For large groups, collect one proposed check from each group. The game has no sc
 
 ## Controls
 
-Use a pointer or touch, or move with Tab and activate with Enter. Escape closes a panel. Look for the four object markers and the lock. The notebook keeps your findings and can open each object directly. Use **Hint** for progressively more help. Sound is optional. The animation respects reduced-motion preferences.
+Use a pointer or touch, or move with Tab and activate with Enter. Escape closes a panel. Gold diamonds mark objects. A flashing exclamation mark signals a follow-up. The keypad accepts number keys and Backspace. Choose **File report** to submit. The notebook keeps your findings and can open each object directly. Use **Hint** for progressively more help. Sound is optional. The animation respects reduced-motion preferences.
 
-The menu lets you restart and clear your saved game. A shared link has no state in it. On a shared computer, reset before the next player. If browser storage is disabled the current session still works.
+The menu lets you restart and clear your 2.0 game. The new decisions have a separate save, so returning players start 2.0 at the beginning. Earlier saves are left untouched. A shared link has no state in it. On a shared computer, reset before the next player. If browser storage is disabled the current session still works.
+
+**Optional exercise**
+
+After the dispatch terminal, choose **Run the month again**. In the simulated world, posting early has zero effect. Have the group predict how often both depots will show a gap of at least ten percentage points in the same specified direction. Simulate 100 more months, compare predictions and discuss which assumptions would be shaky in a real depot.
 
 ## Running and maintaining the game
 
@@ -42,6 +54,6 @@ The GitHub Pages site serves the root of `main` directly. No build step, depende
 - `index.html` sets up the screen, social preview and local assets.
 - `game.js` contains the case, scripts, hint ladders, keyboard controls, local saves, canvas rain and Web Audio.
 - `style.css` handles layout, interaction states and the printable debrief.
-- `assets/` contains the scenes, custom SVG title and icon, Barlow and IBM Plex Mono with their licenses.
+- `assets/` contains the scenes, a lightweight social image, custom SVG title and icon, Barlow and IBM Plex Mono with their licenses.
 
 When moving to another host, update the share URL and repository link in `game.js` and the social image URL in `index.html`. Check the [test instructions](tests/README.md) after changing a puzzle.
