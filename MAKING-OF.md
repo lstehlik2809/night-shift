@@ -28,7 +28,9 @@ Gemini Neon reviewed the multilingual Night Shift 2.0 (commit `1fa9ccf`). It ide
 
 ## Technical choices and privacy
 
-Everything runs in a static page. The browser saves your initial choice, solved puzzles, calls, hints, report status, selected evidence and ending under `northline.night.v2` when local storage is available. Version 2.1 reuses the 2.0 save and leaves v1 saves untouched. The extra experiments do not change the evidence. Language selection travels in the URL. The notebook keeps your findings even when you reopen the case after a hasty departure. The game has no analytics scripts, form submissions, model calls or backend. GitHub Pages receives ordinary requests for static files and [logs visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Sharing uses your device’s clipboard or share sheet. No answers travel in the link.
+For 3.0, Luděk asked to keep one case playable solo on a phone. His playthrough exposed a confusing diagonal comparison in the terminal. Both depots now keep both notice periods visible. His question about Bayesian thinking led to two optional probability estimates. OpenAI’s coding assistant implemented these changes alongside the desk, budget, archive and executive wording in five languages. The two reviews above covered earlier releases. The new clock face and evidence desk use original SVG and CSS.
+
+Everything runs in a static page. The browser saves your initial choice, solved puzzles, calls, hints, report status, selected evidence and ending under `northline.night.v3` when local storage is available. This includes any estimates, extra file, spending choices and signed wording. Version 3.0 starts fresh and leaves older saves untouched. The extra experiments do not change the evidence. Language selection travels in the URL. The notebook keeps your findings even when you reopen the case after a hasty departure. The game has no analytics scripts, form submissions, model calls or backend. GitHub Pages receives ordinary requests for static files and [logs visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Sharing uses your device’s clipboard or share sheet. No answers travel in the link.
 
 ## Facilitator notes with spoilers
 
@@ -55,9 +57,23 @@ Both groups have 10 unfilled shifts in 40. With early publication, 30 of 40 shif
 
 The optional simulator draws 80 independent outcomes per month. Within each depot, the model gives early and late slots the same probability of going unfilled. Harbor uses 7/40 (17.5%) and Hill uses 13/40 (32.5%). These are estimates pooled over notice periods from a single fictional month. The earlier uniform 25% model was a simpler illustration. Using different rates makes it easier to follow the same depots across the case and the simulation. The group sizes stay at 10 early and 30 late for Harbor, 30 early and 10 late for Hill. The screen counts months where both late rates exceed their respective early rates by at least ten percentage points. The comparison uses integer counts before rounding. After a prediction, the first run covers 100 months. The display shows the last month alongside the cumulative count. The exact chance of a match under these assumptions is about 8.88% per month. Your observed frequency will vary.
 
-The separate one-slot exercise changes Harbor early from 1/10 to 2/10 or Hill late from 4/10 to 3/10. Each removes the observed difference in that depot. The original data stays intact.
+The one-slot exercise lets you leave an extra early shift open or fill a late vacancy in either depot. Changing Harbor early from 1/10 to 2/10 or Hill late from 4/10 to 3/10 removes that depot’s ten-point gap. Changing Harbor late from 6/30 to 5/30 or Hill early from 9/30 to 10/30 leaves a gap of about 6.7 points. Switching columns restores the first one. Each experiment starts with the original records.
 
 This illustrates variation under one deliberately simple assumption. It gives no probability that the observed difference is due to chance, and no forecast for a policy change. Real crews share workloads, swap shifts and differ across depots. A small pilot can tell us whether a policy can be implemented. Measuring its effect may take many more independent observations.
+
+**The optional archive and records request**
+
+The folded sheet near the lamp shows 89 departures from nights across the preceding twelve months, averaging 7.4. The combined count includes transfers. Even an ordinary month for this count could be a bad one for resignations. After two investigations you can also request one of five files. The archive is independent of that choice. The files address motives, overtime, comparable pay, schedule revisions or the history of resignations. None resolves the case alone.
+
+**A Bayesian habit**
+
+Before seeing the evidence and again before signing, estimate the probability of one claim. Was low pay the main reason at least five of the eight left nights? The five buttons record coarse, subjective estimates. There is no score. The debrief asks whether a finding would be more likely under one explanation than another. For example, observing a single mention of pay in a self-selected interview could be quite plausible even if most people moved for other reasons. A large change in belief deserves a reason.
+
+The case supplies no likelihood model for motives and the explanations can overlap. The game never calculates a posterior. The terminal simulation concerns a different question about vacancies under an assumed zero effect of notice. Its frequency is unrelated to the player’s estimate about pay.
+
+**The staffing fund**
+
+All prices are fictional. Spending the full £24,000 on 72 people for three months works out to about £111 each per month. That leaves Monday’s cover to Operations. Eight relief shifts at £450 plus £2,000 of pilot staff time cost £5,600. The trial alone costs £2,000. Four premiums at £300 and four relief shifts at £450 cost £3,000, or £5,000 if you also commission the trial. Each volunteer replaced by relief adds £150. The scripted outcome assumes four volunteers. The amounts show commitments from this fund only. Emergency overtime, lost output and retention benefits are outside the calculation.
 
 **Handover codes**
 
@@ -67,7 +83,7 @@ The corrected code is 8360. Eight positions need cover, three people resigned, a
 
 **The last call**
 
-Four plans and six possible pairs of evidence yield 24 combinations. The selected plan and attached evidence determine which concern Jo, Mara, Finance or the Harbor supervisor raises. The caller also reacts to the earlier survey conversation. A request to identify an employee raises a confidentiality concern that the player can address before committing. The player can answer, change the evidence, change the plan or proceed without addressing the concern. Unresolved questions hold up renewal. The debrief records the decision actually sent, even if a player later experiments with another pairing.
+Four plans and six possible pairs of evidence yield 24 combinations. The selected plan and attached evidence determine which concern Jo, Mara, Finance or the Harbor supervisor raises. The player also signs one of three statements about posting dates. Finance challenges causal claims in either direction and the player can revise the sentence. The caller also reacts to the earlier survey conversation. A request to identify an employee raises a confidentiality concern that the player can address before committing. The player can answer, change the evidence, change the plan or proceed without addressing the concern. Unresolved questions hold up renewal. The debrief records the decision actually sent, even if a player later experiments with another pairing.
 
 Paying a recurring bonus, booking immediate relief, piloting changes alone and arranging a one-night premium all have different consequences. Two questions matter. How do you cover Monday? How do you learn why people left? The scripted endings are possibilities written for discussion. A second possible future holds the choice fixed while changing circumstances. Ask how much of a decision the team would defend with the information available at the time. Comparing endings cannot identify a causal effect.
 

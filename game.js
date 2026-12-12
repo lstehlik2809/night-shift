@@ -159,7 +159,7 @@ function loadText() {
     },
     test: {
       title: tr("startASchedulingPilot"),
-      plan: tr("keepTheFundInReserveWhile"),
+      plan: tr("pilotPlan"),
       headline: tr("joCallsYouBack"),
       moment: tr("theTrialCanWaitUntilBreakfast"),
       later: tr("theTrialHasABlindSpot"),
@@ -225,9 +225,16 @@ function loadText() {
   invite = tr("eightNamesHaveVanishedFromA") + "\n" + url;
 }
 
-const storage = "northline.night.v2";
+const storage = "northline.night.v3";
 const fresh = () => ({
   started: false,
+  archive: false,
+  extra: "",
+  initialConfidence: null,
+  finalConfidence: null,
+  wording: "",
+  addPilot: false,
+  dispatch: null,
   found: [],
   unlocked: false,
   gut: "",
@@ -466,6 +473,7 @@ function room() {
         (count === 4 ? "clear" : "") +
         '"></span>'
       : "") +
+    `<button data-do="ledger" class="ledger" title="${tr("history")}" aria-label="${tr("history")}"></button>` +
     Object.entries(items)
       .map(
         ([k, v]) =>
@@ -519,7 +527,10 @@ function room() {
       )
       .join("") +
     '</div><div class="row">' +
-    btn("notes", icon("note") + tr("notebook")) +
+    btn(
+      "notes",
+      icon("note") + tr(state.found.length >= 2 ? "desk" : "notebook"),
+    ) +
     btn("hint", icon("hint") + tr("hint")) +
     "</div></div>";
   const world = $(".world"),
@@ -578,9 +589,10 @@ function brief() {
       "<p>" +
       tr("youReThePeopleAnalyticsPartner") +
       "</p>" +
-      '<div class="openingGrid">' +
+      '<div class="openingGrid"><div>' +
       report() +
-      "<div><h3>" +
+      confidence("before") +
+      "</div><div><h3>" +
       tr("whatSYourFirstInstinct") +
       "</h3><p>" +
       tr("thisStaysInYourNotebookJo") +
@@ -601,8 +613,15 @@ function startCase(gut) {
 function notes() {
   show(
     tr("caseNotebook"),
-    tr("mondayNight"),
-    "<p>" +
+    tr("desk"),
+    desk() +
+      '<p id="warning" role="alert"></p><div class="actions">' +
+      records("notes") +
+      (state.archive ? btn("archive", tr("history"), "link") : "") +
+      (state.unlocked ? primary("decide", tr("sendYourRecommendation")) : "") +
+      "</div><h3>" +
+      tr("mondayNight") +
+      "</h3><p>" +
       tr("joNeedsEightPeopleForMonday") +
       "</p>" +
       report() +
@@ -712,12 +731,20 @@ function win(k) {
         : "") +
       (k === "crt"
         ? '<div class="actions">' +
+          '<details class="mix"><summary>' +
+          tr("mixQuestion") +
+          "</summary>" +
+          tr("mixNotice") +
+          "</details>" +
           btn("counterfactual", tr("whatIf")) +
           btn("simulate", icon("crt") + " " + tr("runTheMonthAgain")) +
           "</div>"
         : "") +
       '<div class="actions">' +
       nextStep() +
+      (state.found.length === 2 && !pending()
+        ? btn("notes", tr("deskTip"), "link")
+        : "") +
       btn("review-" + k, tr("reviewEvidence"), "link") +
       "</div>",
   );
@@ -834,6 +861,7 @@ function call(k, restore = false) {
   b.setAttribute("aria-expanded", "true");
   $("#voice-" + k).innerHTML =
     "<p><b>" + calls[k][1] + "</b><br>" + calls[k][2] + "</p>";
+  if (state.called.length === 2) $("#hours").innerHTML = timeline();
   if (!restore) {
     tone(480, 0.18);
     tone(615, 0.23, 0.17);
@@ -879,13 +907,7 @@ function table(by) {
     "</th><th>" +
     tr("late") +
     "</th></tr></thead><tbody>" +
-    (by
-      ? [
-          ["Harbor", 1, 10, 6, 30],
-          ["Hill", 9, 30, 4, 10],
-        ]
-      : [[tr("all"), 10, 40, 10, 40]]
-    )
+    (by ? depotRows : [[tr("all"), 10, 40, 10, 40]])
       .map(
         ([depot, a, b, c, d]) =>
           "<tr><th>" +
@@ -993,7 +1015,7 @@ function puzzle(k, review = false) {
           btn("call-" + key, icon("phone") + v[0] + " " + v[1].split(" · ")[1]),
         )
         .join("") +
-      '</div><div class="voices" aria-live="polite"><div id="voice-crew"></div><div id="voice-tech"></div></div><label for="miss">' +
+      '</div><div class="voices" aria-live="polite"><div id="voice-crew"></div><div id="voice-tech"></div></div><div id="hours"></div><label for="miss">' +
       tr("howManyOfThe72Had") +
       '</label><input id="miss" type="number" inputmode="numeric" min="0" max="72" placeholder="00" value="' +
       (memo.miss ?? "") +
@@ -1077,149 +1099,6 @@ function check() {
   win(active);
 }
 
-// This experiment changes a single hypothetical slot, never the case records.
-function counterfactual() {
-  show(
-    tr("dispatchTerminal"),
-    tr("whatIf"),
-    `<p>${tr("sandbox")}</p><div class="monitor"><div class="label">${tr("lateGap")}</div>${[
-      "Harbor",
-      "Hill",
-    ]
-      .map(
-        (name, i) =>
-          `<section class="experiment"><b>${name} · ${tr(i ? "late" : "early")}</b>
- <div id="slots-${i}" role="status"></div>
- <button class="chip" aria-pressed="false" data-do="flip-${i}"></button></section>`,
-      )
-      .join("")}<small>${tr("amberMarksAnUnfilledSlotGap")}</small></div>` +
-      btn("simback", tr(state.ending ? "teamDebrief" : "returnToTerminal")),
-  );
-  [0, 1].forEach((i) => flip(i, false));
-}
-function flip(i, changed) {
-  const open = i ? (changed ? 3 : 4) : changed ? 2 : 1;
-  const late = i ? open * 10 : 20,
-    early = i ? 30 : open * 10;
-  const b = el("flip-" + i);
-  b.setAttribute("aria-pressed", String(changed));
-  b.textContent = tr(changed ? "undo" : i ? "fillOne" : "emptyOne");
-  b.setAttribute("aria-label", b.textContent + " · " + (i ? "Hill" : "Harbor"));
-  $("#slots-" + i).innerHTML =
-    `<div class="tenSlots" aria-hidden="true">${Array.from({ length: 10 }, (_, k) => `<i class="${k < open ? "empty" : ""} ${changed && k === (i ? 3 : 1) ? "changed" : ""}"></i>`).join("")}</div><div class="slotMath"><span>${open}/10</span><b>${late}% − ${early}% = ${late > early ? "+" : ""}${late - early} ${tr("pts")}</b></div>`;
-}
-function simulate() {
-  show(
-    tr("terminalSimulation"),
-    tr("runTheMonthAgain"),
-    `<p>${tr("supposeEveryReliefSlotHasThe")}</p><p>${tr("predict")}</p>
- <div class="actions">${["0–5", "6–15", "16–100"].map((v, i) => btn("predict-" + i, v)).join("")}</div>` +
-      btn(
-        "simback",
-        tr(state.ending ? "teamDebrief" : "returnToTerminal"),
-        "link",
-      ),
-    "sim",
-  );
-}
-function runSimulation(guess) {
-  memo.months = 0;
-  memo.matches = 0;
-  show(
-    tr("terminalSimulation"),
-    tr("runTheMonthAgain"),
-    "<p>" +
-      tr("supposeEveryReliefSlotHasThe") +
-      "</p>" +
-      '<p class="label">' +
-      tr("yourGuess") +
-      " · " +
-      guess +
-      "</p>" +
-      '<div id="draw" aria-live="polite"></div><div class="actions">' +
-      primary("again", tr("anotherMonth")) +
-      btn("batch", tr("run100More")) +
-      "</div>" +
-      '<p class="question">' +
-      tr("howOftenIsTheLateRate") +
-      "</p>" +
-      btn(
-        "simback",
-        tr(state.ending ? "teamDebrief" : "returnToTerminal"),
-        "link",
-      ),
-    "sim",
-  );
-  draw(100);
-}
-function draw(count) {
-  function sample(n, p) {
-    let x = 0;
-    for (let i = 0; i < n; i++) if (Math.random() < p) x++;
-    return x;
-  }
-  let groups, match;
-  for (let i = 0; i < count; i++) {
-    groups = [
-      ["Harbor", sample(10, 7 / 40), 10, sample(30, 7 / 40), 30],
-      ["Hill", sample(30, 13 / 40), 30, sample(10, 13 / 40), 10],
-    ];
-    match = groups.every(([, a, n, b, m]) => 10 * (b * n - a * m) >= n * m);
-    memo.months++;
-    if (match) memo.matches++;
-  }
-  $("#draw").innerHTML =
-    '<div class="monitor"><div class="label">' +
-    tr("simulatedMonth") +
-    " " +
-    memo.months +
-    "</div>" +
-    groups
-      .map(([name, a, n, b, m]) => {
-        const diff = 100 * (b / m - a / n);
-        const bar = (label, x, size) =>
-          '<div class="sample"><span>' +
-          label +
-          '</span><span class="ticks" style="--n:' +
-          size +
-          '">' +
-          Array.from(
-            { length: size },
-            (_, i) => '<i class="' + (i < x ? "empty" : "") + '"></i>',
-          ).join("") +
-          "</span><b>" +
-          x +
-          "/" +
-          size +
-          "</b></div>";
-        return (
-          '<div class="gap"><b>' +
-          name +
-          "</b><span>" +
-          (diff > 0 ? "+" : "") +
-          diff.toLocaleString(lang, {
-            minimumFractionDigits: 1,
-            maximumFractionDigits: 1,
-            useGrouping: false,
-          }) +
-          " " +
-          tr("pts") +
-          "</span></div>" +
-          bar(tr("early"), a, n) +
-          bar(tr("late"), b, m)
-        );
-      })
-      .join("") +
-    "<small>" +
-    tr("amberMarksAnUnfilledSlotGap") +
-    "</small></div><p><b>" +
-    memo.matches +
-    " / " +
-    memo.months +
-    "</b> · " +
-    tr("matches") +
-    "</p>";
-}
 function amendTask(next) {
   return tr(next.key === "board" ? "amendBoard" : "amendPhone");
 }
@@ -1334,7 +1213,10 @@ function file() {
       ) +
         "<p>" +
         tr("theTrainIsAtThePlatform") +
-        '</p><div class="actions">' +
+        "</p>" +
+        balance("shortcut") +
+        confidence("after") +
+        '<div class="actions">' +
         (known
           ? primary(
               state.found.length === 4 && !pending() ? "door" : "close",
@@ -1369,48 +1251,44 @@ function decide() {
     tr("handoverAccepted2359"),
     tr("oneFundEightOpenPosts"),
     letter("Jo", tr("iCanPayForABlanket")) +
-      '<div class="plans">' +
+      '<div class="label">' +
+      tr("fund") +
+      " · " +
+      money(fund) +
+      '</div><div class="plans">' +
       Object.entries(decisions)
         .filter(([k]) => k !== "shortcut")
-        .map(([k, d]) => note("plan-" + k, d.title, d.plan))
+        .map(([k, d]) =>
+          note("plan-" + k, d.title, d.plan + balance(k) + budgetBar(k)),
+        )
         .join("") +
       "</div>" +
-      btn("notes", icon("note") + " " + tr("reviewTheEvidence"), "link"),
+      '<div class="actions">' +
+      records("decide") +
+      btn("notes", icon("note") + " " + tr("reviewTheEvidence"), "link") +
+      "</div>",
     "decision",
   );
 }
 function makeCase(k) {
-  if (state.plan !== k) state.pins = [];
+  if (state.plan && state.plan !== k) {
+    state.pins = [];
+    state.addPilot = false;
+  }
   state.plan = k;
   save();
   show(
     tr("callToJoEvidence"),
     decisions[k].title,
-    "<p>" +
-      tr("pinTwoNotebookEntriesToYour") +
-      "</p>" +
-      Object.entries(clues)
-        .map(
-          ([key, c]) =>
-            '<button class="note pin" data-do="pin-' +
-            key +
-            '" aria-pressed="' +
-            state.pins.includes(key) +
-            '">' +
-            icon(key) +
-            "<span><b>" +
-            c.name +
-            "</b>" +
-            c.short +
-            '</span><span class="marked">' +
-            icon("tick") +
-            "</span></button>",
-        )
-        .join("") +
-      '<p id="warning" role="alert"></p><div class="actions">' +
+    receipt(k) +
+      desk(true) +
+      '<p id="warning" role="alert"></p>' +
+      editor() +
+      '<div class="actions">' +
       primary("defend", tr("callJo")) +
       btn("decide", tr("changePlan"), "link") +
       "</div>",
+    "caseDesk",
   );
 }
 function togglePin(k) {
@@ -1423,6 +1301,10 @@ function togglePin(k) {
   save();
   el("pin-" + k).setAttribute("aria-pressed", String(!selected));
   $("#warning").textContent = "";
+  $("#pair").innerHTML = laidOut();
+  if ($("#editor")) $("#editor").hidden = state.pins.length !== 2;
+  $("#pair").scrollIntoView({ block: "nearest" });
+  updateScrollCue();
 }
 
 // Each row follows board+files, board+phone, board+crt, files+phone, files+crt, phone+crt.
@@ -1462,11 +1344,7 @@ const challenges = {
   },
 };
 function objection(plan, pins) {
-  return challenges[plan][
-    Object.keys(clues)
-      .filter((k) => pins.includes(k))
-      .join("_")
-  ];
+  return challenges[plan][pairId(pins)];
 }
 function answerText(answer, privacy = state.reply === "private") {
   return answer + (privacy ? " " + tr("promise") : "");
@@ -1481,6 +1359,7 @@ function callback() {
 }
 function defend() {
   if (state.pins.length !== 2) return warn(tr("pickTwoEntriesFirst"));
+  if (!state.wording) return warn(tr("editLine"));
   const [who, line, answer] = objections[objection(state.plan, state.pins)];
   show(
     tr("conferenceLine2359"),
@@ -1488,7 +1367,11 @@ function defend() {
     '<p class="label">' +
       decisions[state.plan].title +
       "</p>" +
+      signedLine(state.wording) +
+      btn("edit", tr("revise"), "link") +
+      extraNote(state.extra) +
       callback() +
+      confidence("after") +
       letter(who, line) +
       note("send", tr("replyAndCommit"), answerText(answer)) +
       note(
@@ -1497,7 +1380,6 @@ function defend() {
         tr("sendThePlanAndTheTwo"),
       ) +
       '<div class="actions">' +
-      btn("edit", tr("swapEvidence"), "link") +
       btn("decide", tr("changePlan"), "link") +
       "</div>",
   );
@@ -1508,7 +1390,14 @@ function commit(plan, answered) {
   state.privacyFollowUp = plan !== "shortcut" && state.reply === "private";
   state.answered = answered;
   state.epilogue = false;
-  state.sent = state.pins.slice();
+  state.sent = plan === "shortcut" ? [] : state.pins.slice();
+  state.dispatch = {
+    confidence: state.finalConfidence,
+    wording: plan === "shortcut" ? "" : state.wording,
+    addPilot: plan === "volunteer" && state.addPilot,
+    archive: state.archive,
+    extra: state.extra,
+  };
   save();
   change("end");
   [330, 440, 554, 660].forEach((v, i) => tone(v, 1, i * 0.18));
@@ -1525,29 +1414,9 @@ function comparison() {
     "</b></div>"
   );
 }
-// Endings saved in 2.0 used a different routing table. Keep the reply on record.
-function previousChallenge() {
-  const has = (k) => state.sent.includes(k);
-  switch (state.ending) {
-    case "bonus":
-      return has("files") ? "reason" : "count";
-    case "test":
-      return has("board") ? "cause" : "slots";
-    case "volunteer":
-      return has("phone") ? "sample" : has("files") ? "reason" : "slots";
-    default:
-      return !has("crt")
-        ? "cause"
-        : has("phone")
-          ? "sample"
-          : has("board")
-            ? "noise"
-            : "count";
-  }
-}
 function response() {
   if (state.ending === "shortcut") return tr("joFiledTheDraftBeforeAll");
-  const [who, , answer] = objections[state.challenge || previousChallenge()];
+  const [who, , answer] = objections[state.challenge];
   return state.answered
     ? tr("responded")
         .replace("{who}", who)
@@ -1598,14 +1467,22 @@ function ending() {
         : d.later
       : d.headline) +
     "</h1>" +
-    (later ? comparison() : '<p class="label">' + d.title + "</p>") +
+    (later
+      ? comparison() + beliefReview()
+      : '<p class="label">' + d.title + "</p>") +
     "<p>" +
     (later
-      ? story + (trust ? " " + trust : "")
+      ? story +
+        (state.dispatch.addPilot ? " " + tr("studyOutcome") : "") +
+        (trust ? " " + trust : "")
       : trialCallback
         ? tr("trialCallback")
         : d.moment) +
     "</p>" +
+    balance(state.ending, state.dispatch.addPilot) +
+    (later && state.dispatch.wording && state.dispatch.wording !== "balanced"
+      ? signedLine(state.dispatch.wording)
+      : "") +
     (later && state.ending !== "shortcut" && !state.answered
       ? '<p class="unanswered">' + response() + "</p>"
       : "") +
@@ -1665,6 +1542,8 @@ function debrief() {
       (signedAgainstEvidence() ? tr("auditLesson") : d.lesson) +
       "</p>" +
       record +
+      beliefReview(true) +
+      dispatchReport() +
       shiftRecord() +
       (state.reply ? "<p>" + replies[state.reply].response + "</p>" : "") +
       Object.entries(clues)
@@ -1699,7 +1578,7 @@ function debrief() {
 
 function facilitatorGuide() {
   show(
-    "Night Shift 2.1",
+    "Night Shift 3.0",
     tr("facilitatorGuide"),
     [
       ["beforePlay", "setup"],
@@ -1769,6 +1648,9 @@ function menu() {
   );
 }
 const actions = {
+  ledger: () => ledger(),
+  archive: () => ledger(true),
+  pilot: togglePilot,
   start: () => change(state.ending ? "end" : "office"),
   file,
   counterfactual,
@@ -1868,6 +1750,12 @@ document.addEventListener("click", (e) => {
   if (verb === "correct") return correct(keyName);
   if (verb === "reply") return reply(keyName);
   if (verb === "plan") return makeCase(keyName);
+  if (verb === "records") return requestFile(keyName);
+  if (verb === "ask") return confirmFile(keyName);
+  if (verb === "order") return deliverFile(keyName);
+  if (verb === "before" || verb === "after")
+    return setConfidence(verb, Number(keyName));
+  if (verb === "word") return chooseLine(keyName);
   if (verb === "pin") return togglePin(keyName);
   if (verb === "help") {
     puzzle(keyName);
@@ -1947,7 +1835,7 @@ function updateLabels() {
     el(k).innerHTML = icon(k) + t;
   $("#duration").innerHTML =
     icon("time") + (lang === "de" ? "10–15 Min." : "10–15 min");
-  document.title = "Night Shift 2.1 · " + tr("tagline");
+  document.title = "Night Shift 3.0 · " + tr("tagline");
   $(".brand").title = tr("homeTitle");
   $("nav").setAttribute("aria-label", tr("controls"));
   $("#language").setAttribute("aria-label", tr("langGuide"));

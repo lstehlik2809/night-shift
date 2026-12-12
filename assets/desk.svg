@@ -1,0 +1,24 @@
+<svg viewBox="0 0 360 128" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+<defs>
+ <pattern id="wood" width="138" height="32" patternUnits="userSpaceOnUse">
+ <path fill="#553126" d="M0 0h138v32H0z"/>
+ <path fill="#361f1d" d="M0 0h138v2H0zM2 12h24v1H2zM51 4h76v1H51zM75 5h53v2H75zM0 23h86v1H0zM0 24h52v1H0zM104 21h34v1h-34z"/>
+ <path fill="#754633" d="M0 2h138v1H0zM0 7h66v1H0zM7 8h20v1H7zM20 17h73v1H20zM23 18h29v1H23zM99 19h27v1H99zM42 29h89v1H42z"/>
+ </pattern>
+ <radialGradient id="lamp" cx=".35" cy=".35" r=".7"><stop stop-color="#ffb043" stop-opacity=".48"/><stop offset="1" stop-color="#090e18" stop-opacity=".72"/></radialGradient>
+</defs>
+<path fill="url(#wood)" d="M0 0h360v128H0z"/>
+<path fill="url(#lamp)" d="M0 0h360v128H0z"/>
+<g transform="rotate(-13 19 90)">
+ <path fill="#190f14" d="M-26 40h58v91h-58z"/><path fill="#a08154" d="M-26 36h56v85h-56z"/>
+ <path fill="#dec391" d="M-28 33h56v85h-56z"/><path stroke="#977965" stroke-dasharray="14 3 6 8" stroke-width="2" d="M-5 41H25M-4 49H25M-2 57H25M-9 65H25M-1 73H25M-2 81H25M-5 89H25"/>
+ <path fill="none" stroke="#923b2c" stroke-width="2" d="M-2 93h21v17H-2z"/>
+</g>
+<g transform="translate(338 12)">
+ <path fill="#110e12" d="M-22-21H22V25H15V31H-14V27H-22V18H-27V-9H-22Z"/>
+ <path fill="#c2be96" d="M-21-19H21V16H15V21H-15V16H-21V10H-30V-6H-21Z"/>
+ <path fill="#574433" d="M-28-3H-21V7H-28Z"/>
+ <path fill="#563124" stroke="#ffe0a5" stroke-width="3" d="M-18-11H18V9H14V14H9V18H-9V14H-14V9H-18Z"/>
+ <path fill="#a76437" d="M-14 3h4v6h-4zM-10 9h6v3h-6z"/>
+</g>
+<g transform="rotate(22 330 94)"><path fill="#171521" d="M327 53h9v80h-9z"/><path fill="#ffb748" d="M325 50h6v80h-6z"/><path fill="#994e26" d="M329 50h3v80h-3z"/><path fill="#ebcf94" d="M325 50l3-12 4 12z"/><path fill="#161925" d="M327 44l1-6 2 6z"/></g></svg>

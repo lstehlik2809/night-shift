@@ -51,7 +51,7 @@ with sync_playwright() as pw:
         page.wait_for_function('document.querySelector("#feedback").innerText.length > 0')
         invite = page.evaluate("navigator.clipboard.readText()")
         assert invite == page.locator("#invite").text_content() + "\n" + LIVE + suffix
-        play("close", "start", "gut-wait", "board", "reveal",
+        play("close", "start", "before-70", "gut-wait", "ledger", "close", "board", "reveal",
              *(["plus-day"] * 4), "plus-night", "plus-night", "check", "close")
         progress = page.evaluate("JSON.stringify(state)")
         picker = page.locator("#language")
@@ -62,12 +62,38 @@ with sync_playwright() as pw:
         page.reload()
         play("start", "notes", "close", "files", "slip-1", "slip-6", "badge-18", "badge-39", "badge-58",
              "check", "close", "board", "correct-open", "close", "phone", "call-crew", "call-tech")
+        assert "05:30" in page.locator("#hours").inner_text()
         page.fill("#miss", "60")
         play("check", "close", "phone", "reply-survey", "close", "crt", "split",
              "plus-harbor", "plus-harbor", "plus-hill", "plus-hill", "check",
-             "counterfactual", "flip-0", "flip-1", "simback", "simulate", "predict-1", "batch", "simback", "door", "recall", "key-6", "key-Del",
+             "counterfactual", "flip-0", "flip-1", "flip-2", "flip-3", "simback", "simulate", "predict-1", "batch", "simback", "door", "recall", "key-6", "key-Del",
              "key-2", "key-Clear", "key-8", "key-3", "key-6", "key-0", "file",
-             "plan-relief", "pin-phone", "pin-files", "defend", "send", "later", "future", "debrief")
+             "records-decide", "ask-hours", "records-decide")
+        selected = dict(zip(START, ["exits", "hours", "pay", "edits", "trend"]))[lang]
+        play("ask-"+selected, "order-"+selected, "decide", "notes", "archive", "notes",
+             "pin-phone", "pin-files", "decide", "plan-volunteer", "pilot")
+        assert page.locator(".desktop article").count() == 2
+        assert page.evaluate("cost(state.plan,state.addPilot)") == 5000
+        play("defend")
+        assert page.locator("#warning").is_visible()
+        play("word-cause", "defend")
+        assert page.evaluate("panel.innerText.includes(tr('reviewCause'))")
+        play("edit", "word-zero", "defend")
+        assert page.evaluate("panel.innerText.includes(tr('reviewZero'))")
+        play("edit", "word-balanced", "defend", "after-30", "send", "later")
+        assert page.evaluate("$('#end').innerText.includes(tr('studyOutcome'))")
+        play("decide", "plan-bonus", "close", "debrief")
+        assert page.evaluate("panel.innerText.includes(money(5000))")
+        assert page.evaluate("panel.innerText.includes(tr('bayes'))")
+        assert page.evaluate("panel.innerText.includes('70% → 30%')")
+        assert page.evaluate("panel.innerText.includes(tr('trueNotice'))")
+        assert page.evaluate("state.dispatch.extra") == selected
+        play("close", "decide")
+        assert not page.locator('[data-do="records-decide"]').count()
+        play("plan-relief", "pin-phone", "pin-files", "word-balanced",
+             "defend", "send", "later", "future", "debrief")
+        assert page.evaluate("panel.innerText.includes(tr('historyNote'))")
+        assert page.evaluate("panel.innerText.includes(tr(state.dispatch.extra+'File'))")
         assert page.locator("#heading").text_content() == page.evaluate("messages[lang].whatChangedYourMind")
         if os.getenv("CHECK_PDF"):
             pdf = page.pdf(format="A4", margin=dict.fromkeys(["top", "bottom", "left", "right"], "10mm"))

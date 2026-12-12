@@ -1,4 +1,4 @@
-"""Reproduce the 2.0 review findings and check the new 2.1 decision paths."""
+"""Reproduce the 2.0 review findings and check the new 3.0 decision paths."""
 import os
 import sys
 import subprocess
@@ -41,13 +41,22 @@ with sync_playwright() as pw:
     play("slip-6", "badge-18", "badge-39", "badge-58", "check", "close", "board",
          "correct-open", "close", "crt", "split", "plus-harbor", "plus-harbor",
          "plus-hill", "plus-hill", "check", "counterfactual")
-    for group in range(2):
+    original = page.evaluate("JSON.stringify(depotRows)")
+    assert page.locator(".slotColumn .ticks").evaluate_all(
+        "rows => rows.map(row=>[row.children.length,row.querySelectorAll('.empty').length])"
+    ) == [[10, 1], [30, 6], [30, 9], [10, 4]]
+    for group, (small, large) in enumerate([(0, 1), (3, 2)]):
         counter = page.locator(f"#slots-{group} b")
         assert counter.text_content().endswith("= +10 pts")
-        play(f"flip-{group}")
+        play(f"flip-{small}")
         assert counter.text_content().endswith("= 0 pts")
-        play(f"flip-{group}")
+        play(f"flip-{large}")
+        assert counter.text_content().endswith("= +6.7 pts")
+        assert page.locator(".ticks .changed").count() == 1
+        play(f"flip-{large}")
         assert counter.text_content().endswith("= +10 pts")
+        assert page.locator(".ticks .changed").count() == 0
+    assert page.evaluate("JSON.stringify(depotRows)") == original
 
     page.reload()
     play("start", "notes")
@@ -86,7 +95,7 @@ with sync_playwright() as pw:
         b.getBoundingClientRect().bottom <= document.querySelector('dialog').getBoundingClientRect().bottom)""")
     play("plan-bonus", "pin-files", "pin-board", "decide", "plan-test")
     assert page.locator(".pin[aria-pressed=true]").count() == 0
-    play("pin-board", "pin-phone", "defend", "send")
+    play("pin-board", "pin-phone", "word-balanced", "defend", "send")
     assert "Dispatch has the list" in page.locator(".ending").inner_text()
     play("later")
     if os.getenv("CHECK_PDF"):
@@ -108,7 +117,7 @@ with sync_playwright() as pw:
             for(const k of state.pins.slice()) click('pin-'+k);
             const keys=pair.split(' ');
             for(const k of keys) click('pin-'+k);
-            click('defend');
+            click('word-balanced');click('defend');
             const challenge=objection(plan,keys);
             const needs={reason:'files',count:'files',sample:'phone',cause:'crt',noise:'crt'};
             if(needs[challenge]) check(keys.includes(needs[challenge]),plan+pair+challenge);

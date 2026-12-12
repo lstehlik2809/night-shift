@@ -227,9 +227,6 @@ messages.en = {
   howOftenIsTheLateRate:
     "Even with no effect, a gap like this can happen by chance. This frequency cannot tell us whether earlier notice works at Northline.",
   returnToTerminal: "Return to terminal",
-  simulatedMonth: "Simulated month",
-  amberMarksAnUnfilledSlotGap:
-    "Amber marks an unfilled slot. Gap = late − early.",
   waitingForDispatch: "Waiting for dispatch",
   theGateOpensWhenTheHandover:
     "The gate opens when the handover goes through. Check at least two records to bring the line online.",
@@ -288,8 +285,6 @@ messages.en = {
   compareTeamsAssignedToEarlyOr:
     "Compare teams assigned to early or usual notice within depots. Track changes and overtime, check for swaps between teams and plan enough observations before promising a result.",
   startASchedulingPilot: "Start a scheduling pilot",
-  keepTheFundInReserveWhile:
-    "Keep the fund in reserve while two depots test a week’s notice. Leave Monday to the usual call list.",
   joCallsYouBack: "Jo calls you back.",
   theTrialCanWaitUntilBreakfast:
     "“The trial can wait until breakfast. I’ve got eight empty lines on Monday’s sheet. Who do I call first?” The doors close while you’re still on the platform.",
@@ -326,8 +321,6 @@ messages.en = {
     "I can pay for a blanket bonus or buy cover for Monday. Dispatch can mix volunteers and relief. A scheduling trial uses staff time. What do I sign?",
   reviewTheEvidence: "Review the evidence",
   callToJoEvidence: "Call to Jo  /  Evidence",
-  pinTwoNotebookEntriesToYour:
-    "Pin two notebook entries to your advice. Jo will take them into her call with Finance.",
   callJo: "Call Jo",
   changePlan: "Change plan",
   unpinOneEntryBeforeYouSwap: "Unpin one entry before you swap it.",
@@ -363,7 +356,6 @@ messages.en = {
   replyAndCommit: "Reply and commit",
   standByTheOriginalBrief: "Stand by the original brief",
   sendThePlanAndTheTwo: "Send the plan and the two entries as they are.",
-  swapEvidence: "Swap evidence",
   noPrediction: "No prediction",
   finalCall: "Final call",
   joFiledTheDraftBeforeAll:
@@ -374,7 +366,7 @@ messages.en = {
   label30DaysLater0530: "30 days later  /  05:30",
   label0001Platform4: "00:01  /  Platform 4",
   label0000OnBoard: "00:00  /  On board",
-  teamDebrief: "Team debrief",
+  teamDebrief: "Case debrief",
   tryAnotherEnding: "Try another ending",
   reopenTheCase: "Reopen the case",
   rewindTo2340: "Rewind to 23:40",
@@ -386,7 +378,7 @@ messages.en = {
     "Allow 15 minutes plus discussion. Share a screen. One person plays Jo, the station director, one speaks for the crew and one operates the controls. Swap after each clue. Ask everyone to vote before you file the handover.",
   evidenceSent: "Evidence sent",
   and: "and",
-  northlineTeamDebrief: "Northline  /  Team debrief",
+  northlineTeamDebrief: "Northline  /  Case debrief",
   whatChangedYourMind: "What changed your mind?",
   backAtWork: "Back at work",
   whichNumberWouldYourTeamCheck:
@@ -394,7 +386,7 @@ messages.en = {
   inviteYourTeam: "Invite your team",
   printDebrief: "Print debrief",
   eightNamesHaveVanishedFromA:
-    "Eight names have vanished from a railway roster. Would you approve a night bonus? Try Night Shift 2.1, a free People Analytics escape room. Allow 10–15 minutes. No sign-in or stats background needed. Bring your recommendation to our next team discussion.",
+    "Eight names have vanished from a railway roster. Would you approve a night bonus? Try Night Shift 3.0, a free People Analytics escape room. Allow 10–15 minutes. No sign-in or stats background needed. Bring your recommendation to our next team discussion.",
   shareNightShift: "Share Night Shift",
   shareText:
     "Send the game or play together on one screen. The link leaves out your progress, decisions and answers.",
@@ -415,7 +407,7 @@ messages.en = {
     "Only discoveries advance the clock. Use Hint for more help, and Esc or × to close a panel. Progress stays on this device when browser storage is available.",
   gotIt: "Got it",
   behindTheGame: "Behind the game",
-  makingNightShift20: "Making Night Shift 2.1",
+  makingNightShift20: "Making Night Shift 3.0",
   aboutFirst:
     "What does a People Analytics team do when a manager has already decided what the numbers mean? Luděk Stehlík proposed a playable way to explore that question with colleagues.",
   production: "Human direction, AI-assisted production",
@@ -460,7 +452,7 @@ messages.en = {
   atGate:
     "Compare the draft with your notes. Which figures would you sign? Give one person 30 seconds to defend a plan using two pieces of evidence. Let the crew representative challenge it.",
   afterPlay:
-    "Compare your first vote with the final decision. What changed your mind? Open the team debrief to print or save a PDF. Pick one number you use at work and agree who will check it and when. Leave personal employee information out of the discussion.",
+    "Compare your first vote with the final decision. What changed your mind? Open the case debrief to print or save a PDF. Pick one number you use at work and agree who will check it and when. Leave personal employee information out of the discussion.",
   neon: "Gemini Neon reviewed Night Shift 2.0. Its feedback shaped the morning brief, the paperwork puzzle and the alternative futures in 2.1.",
   morning: "Jo’s morning brief",
   draft: "Draft",
@@ -484,8 +476,6 @@ messages.en = {
     "Check the badges with no slip at all. People who resigned had no completed transfer.",
   backFindings: "Back to findings",
   whatIf: "What if one slot changed?",
-  sandbox:
-    "Try changing one slot in each group of ten. The records stay intact.",
   emptyOne: "Leave one more open",
   fillOne: "Fill one vacancy",
   undo: "Undo",
@@ -550,4 +540,101 @@ messages.en = {
   progress: "{n} / 4 clues",
   trialAsk:
     "The pilot starts later. Who’s on the phone finding eight people for Monday?",
+  desk: "Evidence desk",
+  onDesk:
+    "Tap two records to lay them side by side. Tap again to put one back.",
+  deskLocked: "Check two objects in the office to start comparing records.",
+  deskSend: "Jo will take these two records to Finance.",
+  pairRoster:
+    "Five still work here. All eight shifts still need cover. Which problem would a retention bonus solve?",
+  pairSurvey:
+    "80 started. 72 remained. Only 10 answered. Whose experience does the headline describe?",
+  pairCover:
+    "Eight people left a roster. The terminal counts unfilled shifts. Can you match a shift to a person?",
+  pairLeavers:
+    "None of the eight who left nights took the survey. Can it explain their reasons?",
+  pairMoves:
+    "Did late schedules drive transfers? The slips have no reasons and the terminal has no names.",
+  pairTimetable:
+    "Mara had two late changes. The terminal records the first posting. What should the trial measure?",
+  clockOut: "Clock-out",
+  kiosk: "Kiosk",
+  history: "The folded ledger",
+  historyLabel: "Night roster departures · previous 12 months",
+  historyText:
+    "Average 7.4 per month. This month, 8. The ledger mixes transfers and resignations. Is this a surge, or a recurring staffing gap?",
+  historyNote:
+    "The ledger puts 8 inside last year’s range of 6–9. A rise in resignations is still unproven.",
+  request: "One last request",
+  requestPrompt:
+    "Records closes at midnight. There’s time to send one file. Which would change your advice?",
+  requestAction: "Request this file",
+  askExits: "Exit interviews",
+  askHours: "Overtime log",
+  askPay: "Pay benchmark",
+  askEdits: "Roster changes",
+  askTrend: "Resignations over time",
+  exitsFile:
+    "Only one leaver gave an interview. The note mentions pay and commuting. Sharing the quote could identify the speaker.",
+  hoursFile:
+    "Six of the last eight extra shifts went to two people. The log stops on Friday. Check weekend hours before calling volunteers.",
+  payFile:
+    "Local night vacancies advertise 6% more on average. Half include a travel allowance. Compare like with like before pricing a bonus.",
+  editsFile:
+    "Last week, 4 of 12 early rosters changed within 48 hours of duty. Posting dates alone miss those changes.",
+  trendFile:
+    "Night resignations in the preceding six months were 3, 2, 4, 2, 3 and 2. Starting crew sizes are missing. Compare rates before declaring a trend.",
+  trySlot:
+    "Jo asks, “Would one shift change the story?” Try one change per depot. Tap again to undo. The original records stay safe.",
+  keyVacant: "Open",
+  keyFilled: "Filled",
+  smallShift: "One in ten moves the rate by 10 points. The gap is gone.",
+  bigShift: "One in thirty moves the rate by just 3.3 points. A gap remains.",
+  simQuestion:
+    "“Could we see that gap just by chance?” Imagine the posting date makes no difference. We’ll replay the same 80 slots 100 times.",
+  modelDetails: "How the draw works",
+  actualGap: "Last month · late minus early",
+  lastDraw: "Last draw only",
+  bothHit: "Both gaps reached +10",
+  notBoth: "At least one gap was below +10",
+  fund: "Staffing fund",
+  leftOver: "Left",
+  pilotPlan:
+    "Test a week’s notice at both depots. Leave Monday to the usual call list.",
+  addStudy: "Also test earlier notice",
+  bonusBill:
+    "About £111 per person per month for 72 people over three months. Monday’s cover comes out of Operations’ budget.",
+  coverBill: "8 relief shifts × £450 + £2,000 for the trial.",
+  trialBill: "Staff time for the trial. No cover booked.",
+  mixBill:
+    "Estimate · 4 premiums × £300 + 4 relief shifts × £450. Each missing volunteer adds £150.",
+  studyOutcome:
+    "The trial you added found a snag. Volunteers swapped shifts between the two groups. Jo asks how to track swaps.",
+  editLine: "Which line will you sign for Finance?",
+  claimCause: "A week’s notice cuts vacancies by ten points.",
+  claimZero: "Both totals are 25%. Earlier notice has no effect.",
+  reviewCause:
+    "Finance asks how you ruled out staffing certainty. Dispatch may post earlier when cover is already lined up.",
+  reviewZero:
+    "Finance asks why you left out the ten-point gap at each depot. Equal totals can hide a difference.",
+  revise: "Edit the brief",
+  onFile: "Filed with Finance",
+  confidence:
+    "How likely is it that low pay was the main reason most of the eight left nights?",
+  confidenceShort: "Low pay as the main reason",
+  confidenceNote:
+    "Which clue would be more likely if pay were the issue than if shift times were? Give that clue more weight. A clue that fits both stories equally well needn’t change your estimate.",
+  bayes: "A Bayesian habit",
+  ratesNote: "Your estimates before the outcome, not a calculated result.",
+  payExample:
+    "Higher offers elsewhere make pay worth checking. They still tell us little about what the eight people wanted.",
+  exitExample:
+    "One interview mentions pay. Would that be surprising even if most people left for other reasons?",
+  moveExample:
+    "Five transfers tell you where people went. Both pay and shift times could explain a move.",
+  optional: "Optional",
+  mixQuestion: "Why are both totals 25%?",
+  mixNotice:
+    "Hill has more gaps and supplies 30 of the 40 early slots, but just 10 of the 40 late ones. That mix hides the difference.",
+  deskTip: "Compare two records",
 };

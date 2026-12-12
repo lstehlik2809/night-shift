@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1672 941" width="1672" height="941">
+ <defs>
+  <radialGradient id="glass"><stop stop-color="#ffe9a8"/><stop offset=".76" stop-color="#ffce71"/><stop offset="1" stop-color="#ce7c32"/></radialGradient>
+  <path id="hour" fill="#331b13" d="M-2-48H2V-38H-2Z"/>
+ </defs>
+ <g transform="translate(843 251)" shape-rendering="crispEdges">
+  <circle r="51" fill="url(#glass)" stroke="#532513" stroke-width="2"/>
+  <circle r="46" stroke="#572c18" stroke-width="3" stroke-dasharray="1 3.817" fill="none"/>
+  <g id="quarter"><use href="#hour"/><use href="#hour" transform="rotate(30)"/><use href="#hour" transform="rotate(60)"/></g>
+  <use href="#quarter" transform="rotate(90)"/><use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+  <path fill="#29170f" d="M-3 6V-26L0-32L3-26V6Z" transform="rotate(350)"/>
+  <path fill="#29170f" d="M-2 8V-37L0-43L2-37V8Z" transform="rotate(240)"/>
+  <circle r="5" fill="#331a12"/><circle r="2" fill="#e89a35"/>
+ </g>
+</svg>

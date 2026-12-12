@@ -1,4 +1,4 @@
-"""Night Shift 2.1 browser regression test. Contains spoilers."""
+"""Night Shift 3.0 browser regression test. Contains spoilers."""
 import os
 import subprocess
 import sys
@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright, expect
 
 LIVE = "https://lstehlik2809.github.io/night-shift/"
 TARGET = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:3000/"
-KEY = "northline.night.v2"
+KEY = "northline.night.v3"
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
     page = browser.new_page(viewport={"width": 1440, "height": 900},
@@ -86,7 +86,7 @@ with sync_playwright() as pw:
         click("reply-"+response, "close")
         assert state()["reply"] == response
 
-    expect(page).to_have_title("Night Shift 2.1 · A People Analytics Escape Room")
+    expect(page).to_have_title("Night Shift 3.0 · A People Analytics Escape Room")
     expect(page.locator("h1 img")).to_have_attribute("alt", "Night Shift")
     check_layout("home")
     screen(390, 844)
@@ -133,7 +133,9 @@ with sync_playwright() as pw:
     click("correct-open", "close", "crt", "split", "minus-harbor")
     expect(page.locator("#harbor")).to_have_text("-5 pts")
     click("plus-harbor", "plus-harbor", "plus-harbor", "plus-hill", "plus-hill",
-          "check", "simulate", "predict-1", "batch")
+          "check", "counterfactual", "flip-1", "flip-3")
+    check_layout("one-slot change")
+    click("simback", "simulate", "predict-1", "batch")
     expect(page.locator("#draw")).to_contain_text("200")
     assert page.locator(".ticks i").count() == 80
     check_layout("simulation")
@@ -164,7 +166,7 @@ with sync_playwright() as pw:
             for key in (a, b):
                 if key not in state()["pins"]:
                     click("pin-"+key)
-            click("defend")
+            click("word-balanced", "defend")
             objections.add(page.locator(".letter p").last.inner_text())
             if (a,b) != ("phone", "crt"):
                 click("edit")

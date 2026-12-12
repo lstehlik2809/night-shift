@@ -228,9 +228,6 @@ messages.de = {
   howOftenIsTheLateRate:
     "Selbst ohne Wirkung kann dieser Abstand zufällig auftreten. Die Häufigkeit sagt uns nicht, ob frühere Pläne bei Northline helfen.",
   returnToTerminal: "Zurück zum Rechner",
-  simulatedMonth: "Simulierter Monat",
-  amberMarksAnUnfilledSlotGap:
-    "Gelb bedeutet unbesetzt. Abstand = spät − früh.",
   waitingForDispatch: "Warten auf die Leitstelle",
   theGateOpensWhenTheHandover:
     "Das Tor öffnet sich nach der Übergabe. Prüfe mindestens zwei Quellen, um die Leitung zu aktivieren.",
@@ -290,8 +287,6 @@ messages.de = {
   compareTeamsAssignedToEarlyOr:
     "Vergleiche je Depot Teams mit zugewiesenem frühem und üblichem Vorlauf. Erfasse Änderungen, Überstunden und Schichttausch. Plane genügend Beobachtungen ein, bevor du Ergebnisse versprichst.",
   startASchedulingPilot: "Dienstplan testen",
-  keepTheFundInReserveWhile:
-    "Behalte das Geld in Reserve. Beide Depots testen eine Woche Vorlauf. Für Montag gilt die übliche Anrufliste.",
   joCallsYouBack: "Jo ruft zurück.",
   theTrialCanWaitUntilBreakfast:
     "„Der Test kann bis zum Frühstück warten. Auf dem Plan für Montag sind acht Zeilen leer. Wen rufe ich zuerst an?“ Die Türen schließen sich. Du stehst noch am Bahnsteig.",
@@ -327,8 +322,6 @@ messages.de = {
     "Ich kann eine Prämie für alle oder Ersatz für Montag bezahlen. Die Leitstelle kann Freiwillige und Vertretungen kombinieren. Ein Test bindet Personal. Was soll ich unterschreiben?",
   reviewTheEvidence: "Belege ansehen",
   callToJoEvidence: "Anruf bei Jo / Belege",
-  pinTwoNotebookEntriesToYour:
-    "Füge deiner Empfehlung zwei Einträge aus dem Notizbuch bei. Jo nimmt sie ins Gespräch mit der Finanzabteilung mit.",
   callJo: "Jo anrufen",
   changePlan: "Plan ändern",
   unpinOneEntryBeforeYouSwap: "Entferne zuerst einen Eintrag.",
@@ -364,7 +357,6 @@ messages.de = {
   replyAndCommit: "Antworten und bestätigen",
   standByTheOriginalBrief: "Beim Vorschlag bleiben",
   sendThePlanAndTheTwo: "Sende den Plan und beide Belege unverändert.",
-  swapEvidence: "Belege tauschen",
   noPrediction: "Keine Einschätzung",
   finalCall: "Entscheidung",
   joFiledTheDraftBeforeAll:
@@ -375,7 +367,7 @@ messages.de = {
   label30DaysLater0530: "30 Tage später / 05:30",
   label0001Platform4: "00:01 / Gleis 4",
   label0000OnBoard: "00:00 / Im Zug",
-  teamDebrief: "Teamauswertung",
+  teamDebrief: "Fallauswertung",
   tryAnotherEnding: "Anderes Ende testen",
   reopenTheCase: "Fall neu öffnen",
   rewindTo2340: "Zurück zu 23:40",
@@ -387,7 +379,7 @@ messages.de = {
     "Plant 15 Minuten plus Diskussion ein. Teilt einen Bildschirm. Eine Person spielt Bahnhofschefin Jo, eine vertritt die Schicht, eine bedient das Spiel. Wechselt nach jedem Fund. Stimmt vor der Übergabe ab.",
   evidenceSent: "Gesendete Belege",
   and: "und",
-  northlineTeamDebrief: "Northline / Teamauswertung",
+  northlineTeamDebrief: "Northline / Fallauswertung",
   whatChangedYourMind: "Was hat dich umgestimmt?",
   backAtWork: "Zurück im Arbeitsalltag",
   whichNumberWouldYourTeamCheck:
@@ -395,7 +387,7 @@ messages.de = {
   inviteYourTeam: "Team einladen",
   printDebrief: "Auswertung drucken",
   eightNamesHaveVanishedFromA:
-    "Acht Namen fehlen im Nachtdienstplan. Würdest du eine Nachtprämie bewilligen? Spiele Night Shift 2.1, einen kostenlosen Escape Room für People Analytics. Plane 10–15 Minuten ein. Du brauchst weder Konto noch Statistikkenntnisse. Bring deine Empfehlung zum nächsten Teamtreffen mit.",
+    "Acht Namen fehlen im Nachtdienstplan. Würdest du eine Nachtprämie bewilligen? Spiele Night Shift 3.0, einen kostenlosen Escape Room für People Analytics. Plane 10–15 Minuten ein. Du brauchst weder Konto noch Statistikkenntnisse. Bring deine Empfehlung zum nächsten Teamtreffen mit.",
   shareNightShift: "Night Shift teilen",
   shareText:
     "Verschicke das Spiel oder teilt einen Bildschirm. Der Link enthält nur die Sprache. Spielstand, Entscheidungen und Antworten bleiben bei dir.",
@@ -416,7 +408,7 @@ messages.de = {
     "Die Uhr läuft nur bei Entdeckungen weiter. Tipp hilft dir, Esc oder × schließt das Fenster. Dein Fortschritt bleibt auf diesem Gerät, wenn der Browser das Speichern erlaubt.",
   gotIt: "Verstanden",
   behindTheGame: "Hintergründe",
-  makingNightShift20: "So entstand Night Shift 2.1",
+  makingNightShift20: "So entstand Night Shift 3.0",
   aboutFirst:
     "Was macht ein People-Analytics-Team, wenn die Führungskraft die Zahlen schon für sich gedeutet hat? Luděk Stehlík wollte diese Frage gemeinsam im Spiel erkunden.",
   production: "Idee und KI-Unterstützung",
@@ -460,7 +452,7 @@ messages.de = {
   atGate:
     "Vergleicht den Entwurf mit euren Notizen. Welche Zahlen würdet ihr unterschreiben? Eine Person hat 30 Sekunden, um einen Vorschlag mit zwei Belegen zu verteidigen. Lasst die Teamvertretung einen Einwand vorbringen.",
   afterPlay:
-    "Vergleicht die erste Abstimmung mit der Entscheidung am Ende. Was hat euch umgestimmt? Die Teamauswertung könnt ihr drucken oder als PDF speichern. Wählt eine Kennzahl aus eurem Arbeitsalltag. Wer prüft sie bis wann? Lasst persönliche Daten anderer aus dem Gespräch heraus.",
+    "Vergleicht die erste Abstimmung mit der Entscheidung am Ende. Was hat euch umgestimmt? Die Fallauswertung könnt ihr drucken oder als PDF speichern. Wählt eine Kennzahl aus eurem Arbeitsalltag. Wer prüft sie bis wann? Lasst persönliche Daten anderer aus dem Gespräch heraus.",
   neon: "Gemini Neon hat Night Shift 2.0 geprüft. Die Rückmeldungen flossen in den Morgenbericht, die Belegprüfung und die alternativen Ausgänge in Version 2.1 ein.",
   morning: "Jos Morgenbericht",
   draft: "Entwurf",
@@ -486,8 +478,6 @@ messages.de = {
     "Prüfe auch die Nummern ganz ohne Beleg. Wer gekündigt hat, wurde nicht versetzt.",
   backFindings: "Zurück zum Befund",
   whatIf: "Was ändert eine Schicht?",
-  sandbox:
-    "Ändere eine Stelle pro Zehnergruppe. Die Originaldaten bleiben erhalten.",
   emptyOne: "Eine Lücke mehr",
   fillOne: "Eine Lücke füllen",
   undo: "Rückgängig",
@@ -551,4 +541,104 @@ messages.de = {
   progress: "{n} / 4 Hinweise",
   trialAsk:
     "Der Versuch startet später. Wer telefoniert jetzt acht Leute für Montag zusammen?",
+  desk: "Arbeitstisch",
+  onDesk:
+    "Tippe zwei Belege zum Vergleich an. Erneut tippen legt den Beleg zurück.",
+  deskLocked: "Prüfe zwei Objekte im Büro, um Belege zu vergleichen.",
+  deskSend: "Jo nimmt diese zwei Belege mit zur Finanzabteilung.",
+  pairRoster:
+    "Fünf sind noch bei uns. Acht Stellen sind offen. Welches Problem würde eine Bleibeprämie lösen?",
+  pairSurvey:
+    "Von 80 blieben 72. Nur 10 haben geantwortet. Über wen sagt die Schlagzeile etwas aus?",
+  pairCover:
+    "Acht Personen fehlen im Plan. Das Terminal zählt offene Schichten. Kannst du sie einzelnen Personen zuordnen?",
+  pairLeavers:
+    "Niemand von den acht hat geantwortet. Verrät die Befragung ihre Gründe?",
+  pairMoves:
+    "Führten späte Pläne zu Wechseln? Die Belege nennen keine Gründe, das Terminal keine Namen.",
+  pairTimetable:
+    "Maras Schichten wurden zweimal geändert. Das Terminal erfasst die erste Meldung. Was sollte der Versuch messen?",
+  clockOut: "Dienstende",
+  kiosk: "Terminal",
+  history: "Das gefaltete Blatt",
+  historyLabel: "Abgänge aus der Nachtschicht · 12 Vormonate",
+  historyText:
+    "Im Schnitt 7,4 pro Monat. Diesen Monat 8. Hier stehen Wechsel und Kündigungen zusammen. Ein Anstieg oder eine wiederkehrende Lücke?",
+  historyNote:
+    "Acht liegt zwischen 6 und 9 wie im Vorjahr. Ob Kündigungen zunehmen, bleibt offen.",
+  request: "Eine letzte Anfrage",
+  requestPrompt:
+    "Das Archiv schließt um Mitternacht. Zeit für eine einzige Akte. Welche könnte deinen Rat ändern?",
+  requestAction: "Akte anfordern",
+  askExits: "Austrittsgespräche",
+  askHours: "Überstunden",
+  askPay: "Lohnvergleich",
+  askEdits: "Planänderungen",
+  askTrend: "Kündigungsverlauf",
+  exitsFile:
+    "Nur eine Person hat geantwortet. Lohn und Arbeitsweg wurden genannt. Ein Zitat könnte die Person erkennbar machen.",
+  hoursFile:
+    "Zwei Personen übernahmen sechs der letzten acht Zusatzschichten. Die Liste endet Freitag. Prüfe vor dem Anruf das Wochenende.",
+  payFile:
+    "Lokale Nachtstellen bieten im Schnitt 6 % mehr. Die Hälfte enthält Fahrtgeld. Vergleiche die Bestandteile vor der Prämienkalkulation.",
+  editsFile:
+    "Letzte Woche änderten sich 4 von 12 frühen Plänen in den letzten 48 Stunden vor Dienstbeginn. Das erste Aushangdatum zeigt das nicht.",
+  trendFile:
+    "Kündigungen nachts in den sechs Vormonaten · 3, 2, 4, 2, 3 und 2. Anfangsbestände fehlen. Vergleiche erst die Quoten.",
+  trySlot:
+    "Jo fragt „Macht eine Schicht den Unterschied?“ Teste eine Änderung pro Depot. Tippe erneut zum Zurücksetzen. Die Originaldaten bleiben erhalten.",
+  keyVacant: "Offen",
+  keyFilled: "Besetzt",
+  smallShift:
+    "Eine von zehn Stellen ändert die Quote um 10 Punkte. Der Abstand verschwindet.",
+  bigShift:
+    "Eine von 30 Stellen ändert die Quote um nur 3,3 Punkte. Ein Abstand bleibt.",
+  simQuestion:
+    "„Kann der Abstand durch Zufall entstehen?“ Stell dir vor, der Zeitpunkt hätte keinen Einfluss. Wir spielen dieselben 80 Stellen 100-mal durch.",
+  modelDetails: "So funktioniert die Ziehung",
+  actualGap: "Vormonat · spät minus früh",
+  lastDraw: "Nur letzte Ziehung",
+  bothHit: "Beide Abstände erreichen +10",
+  notBoth: "Mindestens ein Abstand unter +10",
+  fund: "Personalbudget",
+  leftOver: "Übrig",
+  pilotPlan:
+    "Eine Woche Vorlauf in beiden Depots testen. Für Montag die übliche Anrufliste nutzen.",
+  addStudy: "Auch früheren Aushang testen",
+  bonusBill:
+    "Drei Monate lang rund 111 £ pro Person und Monat für 72 Personen. Den Ersatz am Montag zahlt der Betrieb.",
+  coverBill: "8 Aushilfen × 450 £ + 2.000 £ für den Test.",
+  trialBill: "Arbeitszeit für den Test. Kein Ersatz gebucht.",
+  mixBill:
+    "Schätzung · 4 Zulagen × 300 £ + 4 Aushilfen × 450 £. Pro fehlender Zusage kommen 150 £ dazu.",
+  studyOutcome:
+    "Beim zusätzlichen Test haben Freiwillige gruppenübergreifend Schichten getauscht. Jo fragt, wie sich das erfassen lässt.",
+  editLine: "Welchen Satz unterschreibst du für die Finanzabteilung?",
+  claimCause: "Eine Woche Vorlauf senkt die Leerstandsquote um zehn Punkte.",
+  claimZero:
+    "Beide Gesamtquoten liegen bei 25 %. Früherer Aushang hat keine Wirkung.",
+  reviewCause:
+    "Die Finanzabteilung fragt, ob Pläne früher aushängen, wenn die Besetzung bereits feststeht.",
+  reviewZero:
+    "Die Finanzabteilung vermisst die zehn Punkte Abstand je Depot. Gleiche Gesamtquoten können Unterschiede verdecken.",
+  revise: "Bericht ändern",
+  onFile: "Bei der Finanzabteilung eingereicht",
+  confidence:
+    "Wie wahrscheinlich ist es, dass die meisten der acht vor allem wegen zu geringer Bezahlung den Nachtdienst verließen?",
+  confidenceShort: "Lohn als Hauptgrund",
+  confidenceNote:
+    "Welcher Hinweis wäre bei einem Lohnproblem wahrscheinlicher als bei ungünstigen Schichtzeiten? Gib ihm mehr Gewicht. Passt er zu beidem gleich gut, kann deine Schätzung bleiben.",
+  bayes: "Bayessches Denken",
+  ratesNote: "Deine Einschätzungen vor dem Ausgang, ohne Modellrechnung.",
+  payExample:
+    "Höhere Angebote anderswo sind ein Hinweis. Über die Wünsche der acht sagen sie wenig aus.",
+  exitExample:
+    "In einem Gespräch ging es um Geld. Wäre das überraschend, wenn die meisten andere Gründe hatten?",
+  moveExample:
+    "Fünf Wechsel zeigen, wohin die Leute gingen. Lohn und Schichtzeiten kommen beide als Gründe infrage.",
+  optional: "Freiwillig",
+  mixQuestion: "Warum gleiche Gesamtquoten?",
+  mixNotice:
+    "In Hill bleiben mehr Stellen frei. Von dort kommen 30 der 40 frühen, aber nur 10 der 40 späten Ausschreibungen. Diese Mischung verdeckt den Abstand.",
+  deskTip: "Zwei Belege vergleichen",
 };

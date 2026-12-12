@@ -229,9 +229,6 @@ messages.fr = {
   howOftenIsTheLateRate:
     "Même sans effet, le hasard peut produire cet écart. Cette fréquence ne dit pas si publier plus tôt fonctionne chez Northline.",
   returnToTerminal: "Retour au terminal",
-  simulatedMonth: "Mois simulé",
-  amberMarksAnUnfilledSlotGap:
-    "En orange, les postes vacants. Écart = tard − tôt.",
   waitingForDispatch: "En attente de connexion",
   theGateOpensWhenTheHandover:
     "La porte s’ouvre à l’envoi du rapport. Vérifiez au moins deux sources pour activer la ligne.",
@@ -291,8 +288,6 @@ messages.fr = {
   compareTeamsAssignedToEarlyOr:
     "Dans chaque dépôt, comparez les équipes affectées au délai anticipé ou habituel. Suivez les modifications, les heures supplémentaires et les échanges entre équipes. Prévoyez assez d’observations avant de promettre un résultat.",
   startASchedulingPilot: "Tester les plannings",
-  keepTheFundInReserveWhile:
-    "Garder le budget en réserve pendant que les deux dépôts testent un préavis d’une semaine. S’en tenir à la liste habituelle pour lundi.",
   joCallsYouBack: "Jo rappelle.",
   theTrialCanWaitUntilBreakfast:
     "« Le test attendra demain matin. J’ai huit lignes vides pour lundi. Qui j’appelle en premier ? » Les portes se ferment. Vous êtes encore sur le quai.",
@@ -328,8 +323,6 @@ messages.fr = {
     "J’ai de quoi payer une prime générale ou les renforts de lundi. On peut associer volontaires et remplaçants. Un test mobilisera les équipes. Qu’est-ce que je signe ?",
   reviewTheEvidence: "Revoir les éléments",
   callToJoEvidence: "Appel à Jo / Éléments",
-  pinTwoNotebookEntriesToYour:
-    "Joignez deux éléments du carnet à votre recommandation. Jo s’en servira lors de son appel au service financier.",
   callJo: "Appeler Jo",
   changePlan: "Changer de plan",
   unpinOneEntryBeforeYouSwap: "Retirez un élément avant d’en choisir un autre.",
@@ -365,7 +358,6 @@ messages.fr = {
   replyAndCommit: "Répondre et confirmer",
   standByTheOriginalBrief: "Maintenir la proposition",
   sendThePlanAndTheTwo: "Envoyer le plan et les deux éléments tels quels.",
-  swapEvidence: "Changer les pièces jointes",
   noPrediction: "Sans pronostic",
   finalCall: "Décision",
   joFiledTheDraftBeforeAll:
@@ -376,7 +368,7 @@ messages.fr = {
   label30DaysLater0530: "30 jours plus tard / 05 h 30",
   label0001Platform4: "00 h 01 / Quai 4",
   label0000OnBoard: "Minuit / À bord",
-  teamDebrief: "Débrief en équipe",
+  teamDebrief: "Bilan de l’enquête",
   tryAnotherEnding: "Essayer une autre fin",
   reopenTheCase: "Rouvrir le dossier",
   rewindTo2340: "Revenir à 23 h 40",
@@ -388,7 +380,7 @@ messages.fr = {
     "Prévoyez 15 minutes plus la discussion. Partagez un écran. Une personne joue Jo, la directrice de gare, une autre représente l’équipe et une troisième tient les commandes. Changez de rôle après chaque indice. Votez avant d’envoyer le rapport.",
   evidenceSent: "Éléments transmis",
   and: "et",
-  northlineTeamDebrief: "Northline / Débrief en équipe",
+  northlineTeamDebrief: "Northline / Bilan de l’enquête",
   whatChangedYourMind: "Qu’est-ce qui vous a fait changer d’avis ?",
   backAtWork: "De retour au travail",
   whichNumberWouldYourTeamCheck:
@@ -396,7 +388,7 @@ messages.fr = {
   inviteYourTeam: "Inviter l’équipe",
   printDebrief: "Imprimer le bilan",
   eightNamesHaveVanishedFromA:
-    "Huit noms ont disparu du planning de nuit. Accorderiez-vous une prime ? Essayez Night Shift 2.1, un jeu d’évasion People Analytics gratuit. Comptez 10 à 15 minutes. Aucun compte ni prérequis en statistiques. Nous comparerons nos recommandations à la prochaine réunion.",
+    "Huit noms ont disparu du planning de nuit. Accorderiez-vous une prime ? Essayez Night Shift 3.0, un jeu d’évasion People Analytics gratuit. Comptez 10 à 15 minutes. Aucun compte ni prérequis en statistiques. Nous comparerons nos recommandations à la prochaine réunion.",
   shareNightShift: "Partager Night Shift",
   shareText:
     "Envoyez le jeu ou partagez un écran. Le lien reprend la langue choisie, sans vos réponses, vos décisions ni votre progression.",
@@ -417,7 +409,7 @@ messages.fr = {
     "Les découvertes font avancer l’horloge. Utilisez Aide pour les indices, Échap ou × pour fermer. La progression reste sur cet appareil si le navigateur autorise le stockage.",
   gotIt: "Compris",
   behindTheGame: "Les coulisses",
-  makingNightShift20: "La création de Night Shift 2.1",
+  makingNightShift20: "La création de Night Shift 3.0",
   aboutFirst:
     "Que fait une équipe People Analytics quand une responsable a déjà sa propre interprétation des chiffres ? Luděk Stehlík a proposé d’explorer la question entre collègues par le jeu.",
   production: "Une idée humaine, avec l’aide de l’IA",
@@ -487,8 +479,6 @@ messages.fr = {
     "Regardez les badges sans aucune fiche. Les démissionnaires n’ont pas été mutés.",
   backFindings: "Retour aux constats",
   whatIf: "Et si un poste changeait ?",
-  sandbox:
-    "Modifiez un poste dans chaque groupe de dix. Les données restent intactes.",
   emptyOne: "Un poste vacant de plus",
   fillOne: "Pourvoir un poste",
   undo: "Annuler",
@@ -553,4 +543,104 @@ messages.fr = {
   progress: "{n} / 4 indices",
   trialAsk:
     "L’essai commence plus tard. Qui appelle pour trouver huit personnes pour lundi ?",
+  desk: "Bureau d’enquête",
+  onDesk:
+    "Touchez deux pièces pour les comparer. Touchez à nouveau pour en ranger une.",
+  deskLocked: "Examinez deux objets du bureau pour comparer les pièces.",
+  deskSend: "Jo présentera ces deux pièces au service financier.",
+  pairRoster:
+    "Cinq travaillent encore ici. Huit postes restent à couvrir. Quel problème une prime de fidélité réglerait-elle ?",
+  pairSurvey:
+    "Sur 80 au départ, 72 restent. Seules 10 personnes ont répondu. De qui parle le titre ?",
+  pairCover:
+    "Huit départs du planning. Le terminal compte des postes vacants. Peut-on les relier aux personnes ?",
+  pairLeavers:
+    "Aucune des huit personnes parties n’a répondu. Peut-on connaître leurs raisons ?",
+  pairMoves:
+    "Les annonces tardives expliquent-elles les mutations ? Les fiches n’indiquent aucun motif et le terminal aucun nom.",
+  pairTimetable:
+    "Deux changements tardifs pour Mara. Le terminal garde la première annonce. Que mesurer lors de l’essai ?",
+  clockOut: "Fin de service",
+  kiosk: "Borne",
+  history: "Le registre plié",
+  historyLabel: "Départs du service de nuit · 12 mois précédents",
+  historyText:
+    "Moyenne mensuelle de 7,4. Ce mois-ci, 8. Le registre mélange mutations et démissions. Pic ou manque d’effectif récurrent ?",
+  historyNote:
+    "Le registre situe 8 dans la plage de 6 à 9 de l’an passé. La hausse des démissions reste à prouver.",
+  request: "Une dernière demande",
+  requestPrompt:
+    "Les archives ferment à minuit. Il reste du temps pour un seul dossier. Lequel changerait votre avis ?",
+  requestAction: "Demander ce dossier",
+  askExits: "Entretiens de départ",
+  askHours: "Heures supplémentaires",
+  askPay: "Comparatif salarial",
+  askEdits: "Modifications du planning",
+  askTrend: "Historique des démissions",
+  exitsFile:
+    "Une seule personne a répondu. Salaire et trajet sont évoqués. Une citation pourrait permettre de l’identifier.",
+  hoursFile:
+    "Deux personnes ont assuré six des huit derniers remplacements. Le relevé s’arrête vendredi. Vérifiez le week-end avant d’appeler.",
+  payFile:
+    "Les offres locales de nuit affichent 6 % de plus en moyenne. La moitié inclut le transport. Vérifiez les composantes avant de chiffrer une prime.",
+  editsFile:
+    "La semaine passée, 4 plannings sur 12 publiés tôt ont changé dans les 48 h avant le service. La date de publication ne le révèle pas.",
+  trendFile:
+    "Démissions de nuit sur les six mois précédents · 3, 2, 4, 2, 3 et 2. Il manque les effectifs initiaux. Comparez les taux avant de conclure.",
+  trySlot:
+    "Jo demande « Un seul poste changerait la conclusion ? » Testez un changement par dépôt. Touchez à nouveau pour annuler. Les archives restent intactes.",
+  keyVacant: "Vacant",
+  keyFilled: "Pourvu",
+  smallShift:
+    "Un poste sur dix déplace le taux de 10 points. L’écart disparaît.",
+  bigShift:
+    "Un poste sur trente ne change le taux que de 3,3 points. L’écart persiste.",
+  simQuestion:
+    "« Et si cet écart était dû au hasard ? » Imaginons que la date d’annonce ne change rien. Rejouons 100 fois les 80 mêmes postes.",
+  modelDetails: "Principe du tirage",
+  actualGap: "Mois dernier · tardif moins anticipé",
+  lastDraw: "Dernier tirage seul",
+  bothHit: "Les deux écarts atteignent +10",
+  notBoth: "Au moins un écart inférieur à +10",
+  fund: "Budget de personnel",
+  leftOver: "Solde",
+  pilotPlan:
+    "Tester un préavis d’une semaine dans les deux dépôts. Garder la liste habituelle pour lundi.",
+  addStudy: "Tester aussi le préavis prolongé",
+  bonusBill:
+    "Environ 111 £ par personne et par mois pour 72 personnes pendant trois mois. Les Opérations paieront les remplacements de lundi.",
+  coverBill: "8 remplacements × 450 £ + 2 000 £ pour le test.",
+  trialBill: "Temps de travail pour le test. Aucun remplacement réservé.",
+  mixBill:
+    "Estimation · 4 primes × 300 £ + 4 remplacements × 450 £. Chaque volontaire en moins coûte 150 £ de plus.",
+  studyOutcome:
+    "Le test ajouté révèle un problème. Des volontaires ont échangé des postes entre les groupes. Jo demande comment suivre ces échanges.",
+  editLine: "Quelle phrase signerez-vous pour les Finances ?",
+  claimCause:
+    "Un préavis d’une semaine réduit les postes vacants de dix points.",
+  claimZero: "Les deux totaux sont à 25 %. Prévenir plus tôt ne change rien.",
+  reviewCause:
+    "Les Finances demandent si les plannings sont publiés plus tôt quand l’effectif est déjà assuré.",
+  reviewZero:
+    "Les Finances demandent où est passé l’écart de dix points dans chaque dépôt. Les totaux peuvent le masquer.",
+  revise: "Modifier la note",
+  onFile: "Transmis aux Finances",
+  confidence:
+    "Quelle est la probabilité que la majorité des huit aient quitté le travail de nuit surtout à cause du salaire ?",
+  confidenceShort: "Salaire comme motif principal",
+  confidenceNote:
+    "Quel indice serait plus probable si le problème venait du salaire plutôt que des horaires ? Donnez-lui plus de poids. Un indice aussi plausible dans les deux cas ne change guère l’estimation.",
+  bayes: "Un réflexe bayésien",
+  ratesNote: "Vos estimations avant le dénouement, sans calcul automatique.",
+  payExample:
+    "Les salaires proposés ailleurs méritent attention. Ils disent peu sur les souhaits des huit personnes.",
+  exitExample:
+    "Un entretien mentionne le salaire. Serait-ce surprenant si la majorité était partie pour d’autres raisons ?",
+  moveExample:
+    "Cinq mutations indiquent où les gens sont allés. Le salaire comme les horaires peuvent les expliquer.",
+  optional: "Facultatif",
+  mixQuestion: "Pourquoi ces totaux identiques ?",
+  mixNotice:
+    "Hill a plus de postes vacants et fournit 30 des 40 postes annoncés tôt, mais seulement 10 des 40 annoncés tard. Cette répartition masque l’écart.",
+  deskTip: "Comparer deux documents",
 };

@@ -228,9 +228,6 @@ messages.es = {
   howOftenIsTheLateRate:
     "Incluso sin efecto puede aparecer esta brecha por azar. La frecuencia no indica si avisar antes funciona en Northline.",
   returnToTerminal: "Volver al terminal",
-  simulatedMonth: "Mes simulado",
-  amberMarksAnUnfilledSlotGap:
-    "Ámbar indica vacantes. Diferencia = tarde − antes.",
   waitingForDispatch: "Esperando conexión",
   theGateOpensWhenTheHandover:
     "La puerta se abre al enviar el informe. Comprueba al menos dos registros para activar la línea.",
@@ -290,8 +287,6 @@ messages.es = {
   compareTeamsAssignedToEarlyOr:
     "Compara en cada depósito los equipos asignados al aviso anticipado o al habitual. Registra cambios, horas extra e intercambios entre equipos. Planifica suficientes observaciones antes de prometer resultados.",
   startASchedulingPilot: "Probar nuevos plazos",
-  keepTheFundInReserveWhile:
-    "Reservar el presupuesto mientras ambos depósitos prueban una semana de aviso. Recurrir a la lista habitual para el lunes.",
   joCallsYouBack: "Jo vuelve a llamar.",
   theTrialCanWaitUntilBreakfast:
     "«La prueba puede esperar al desayuno. Tengo ocho líneas vacías para el lunes. ¿A quién llamo primero?» Las puertas se cierran y sigues en el andén.",
@@ -327,8 +322,6 @@ messages.es = {
     "Puedo pagar un plus general o refuerzos para el lunes. Control puede combinar voluntarios y suplentes. Una prueba requiere tiempo del personal. ¿Qué firmo?",
   reviewTheEvidence: "Revisar las pruebas",
   callToJoEvidence: "Llamada a Jo / Pruebas",
-  pinTwoNotebookEntriesToYour:
-    "Adjunta dos entradas del cuaderno a tu recomendación. Jo las usará en su llamada con Finanzas.",
   callJo: "Llamar a Jo",
   changePlan: "Cambiar plan",
   unpinOneEntryBeforeYouSwap: "Quita una entrada antes de añadir otra.",
@@ -363,7 +356,6 @@ messages.es = {
   replyAndCommit: "Responder y confirmar",
   standByTheOriginalBrief: "Mantener la propuesta",
   sendThePlanAndTheTwo: "Enviar el plan y las dos entradas sin cambios.",
-  swapEvidence: "Cambiar pruebas",
   noPrediction: "Sin predicción",
   finalCall: "Decisión final",
   joFiledTheDraftBeforeAll:
@@ -373,7 +365,7 @@ messages.es = {
   label30DaysLater0530: "30 días después / 05:30",
   label0001Platform4: "00:01 / Andén 4",
   label0000OnBoard: "00:00 / A bordo",
-  teamDebrief: "Debate en equipo",
+  teamDebrief: "Resumen del caso",
   tryAnotherEnding: "Probar otro final",
   reopenTheCase: "Reabrir el caso",
   rewindTo2340: "Volver a las 23:40",
@@ -385,7 +377,7 @@ messages.es = {
     "Reservad 15 minutos más el debate. Compartid pantalla. Una persona hace de Jo, la jefa de estación, otra representa al equipo y otra maneja el juego. Cambiad de papel tras cada pista. Votad antes de entregar el informe.",
   evidenceSent: "Pruebas enviadas",
   and: "y",
-  northlineTeamDebrief: "Northline / Debate en equipo",
+  northlineTeamDebrief: "Northline / Resumen del caso",
   whatChangedYourMind: "¿Qué te hizo cambiar de opinión?",
   backAtWork: "De vuelta al trabajo",
   whichNumberWouldYourTeamCheck:
@@ -393,7 +385,7 @@ messages.es = {
   inviteYourTeam: "Invitar al equipo",
   printDebrief: "Imprimir resumen",
   eightNamesHaveVanishedFromA:
-    "Faltan ocho nombres en el turno de noche. ¿Aprobarías un plus? Prueba Night Shift 2.1, un escape room gratuito de People Analytics. Reserva de 10 a 15 minutos. No hace falta registrarse ni saber estadística. Trae tu recomendación a la próxima reunión.",
+    "Faltan ocho nombres en el turno de noche. ¿Aprobarías un plus? Prueba Night Shift 3.0, un escape room gratuito de People Analytics. Reserva de 10 a 15 minutos. No hace falta registrarse ni saber estadística. Trae tu recomendación a la próxima reunión.",
   shareNightShift: "Compartir Night Shift",
   shareText:
     "Envía el juego o comparte pantalla. El enlace conserva el idioma, sin incluir tu progreso, tus decisiones ni tus respuestas.",
@@ -414,7 +406,7 @@ messages.es = {
     "El reloj avanza con cada hallazgo. Pulsa Ayuda para ver pistas y Esc o × para cerrar. El progreso se guarda en este dispositivo si el navegador lo permite.",
   gotIt: "Entendido",
   behindTheGame: "Sobre el juego",
-  makingNightShift20: "Cómo se creó Night Shift 2.1",
+  makingNightShift20: "Cómo se creó Night Shift 3.0",
   aboutFirst:
     "¿Qué hace un equipo de People Analytics cuando la dirección ya ha decidido qué significan los datos? Luděk Stehlík propuso explorarlo jugando entre colegas.",
   production: "Idea humana, producción con IA",
@@ -484,8 +476,6 @@ messages.es = {
     "Revisa los números sin ficha. Quien renunció no tuvo un traslado válido.",
   backFindings: "Volver a los hallazgos",
   whatIf: "¿Y si cambiara una plaza?",
-  sandbox:
-    "Cambia una plaza de cada grupo de diez. Los datos originales se conservan.",
   emptyOne: "Dejar otra vacante",
   fillOne: "Cubrir una vacante",
   undo: "Deshacer",
@@ -549,4 +539,103 @@ messages.es = {
   progress: "{n} / 4 pistas",
   trialAsk:
     "El piloto empieza después. ¿Quién se encarga de buscar a ocho personas para el lunes?",
+  desk: "Mesa de análisis",
+  onDesk:
+    "Toca dos documentos para compararlos. Toca de nuevo para quitar uno.",
+  deskLocked: "Examina dos objetos de la oficina para comparar documentos.",
+  deskSend: "Jo llevará estos dos documentos a Finanzas.",
+  pairRoster:
+    "Cinco siguen aquí. Quedan ocho plazas por cubrir. ¿Qué problema resolvería una prima de permanencia?",
+  pairSurvey:
+    "Empezaron 80, quedaron 72 y respondieron 10. ¿De quién habla el titular?",
+  pairCover:
+    "Faltan ocho personas. El terminal cuenta plazas sin cubrir. ¿Puedes vincular cada plaza a una persona?",
+  pairLeavers:
+    "Ninguna de las ocho personas que salieron respondió. ¿Puede la encuesta explicar sus motivos?",
+  pairMoves:
+    "¿Los avisos tardíos motivaron traslados? Las fichas no dan motivos y el terminal no da nombres.",
+  pairTimetable:
+    "A Mara le cambiaron dos turnos. El terminal registra el primer aviso. ¿Qué debería medir el piloto?",
+  clockOut: "Salida",
+  kiosk: "Quiosco",
+  history: "La hoja doblada",
+  historyLabel: "Salidas del turno nocturno · 12 meses anteriores",
+  historyText:
+    "Media de 7,4 al mes. Este mes, 8. La hoja mezcla traslados y renuncias. ¿Un pico o un problema habitual de cobertura?",
+  historyNote:
+    "Ocho está dentro del rango de 6 a 9 del año anterior. Sigue sin demostrarse un aumento de renuncias.",
+  request: "Una última consulta",
+  requestPrompt:
+    "El archivo cierra a medianoche. Solo da tiempo a enviar un documento. ¿Cuál cambiaría tu consejo?",
+  requestAction: "Pedir este documento",
+  askExits: "Entrevistas de salida",
+  askHours: "Horas extra",
+  askPay: "Comparativa salarial",
+  askEdits: "Cambios de horario",
+  askTrend: "Historial de renuncias",
+  exitsFile:
+    "Solo una persona aceptó hablar. Mencionó sueldo y trayecto. Una cita podría identificarla.",
+  hoursFile:
+    "Dos personas hicieron seis de los últimos ocho turnos extra. El registro acaba el viernes. Revisa el fin de semana antes de llamar.",
+  payFile:
+    "Las ofertas nocturnas locales anuncian un 6 % más de media. La mitad incluye transporte. Compara los conceptos antes de fijar la prima.",
+  editsFile:
+    "La semana pasada, 4 de 12 horarios publicados pronto cambiaron en las 48 horas previas al turno. La fecha inicial lo oculta.",
+  trendFile:
+    "Renuncias nocturnas en los seis meses anteriores · 3, 2, 4, 2, 3 y 2. Faltan los tamaños iniciales. Compara tasas antes de hablar de tendencias.",
+  trySlot:
+    "Jo pregunta «¿Un solo puesto cambiaría la conclusión?». Prueba un cambio por depósito. Vuelve a tocar para deshacerlo. Los datos originales se conservan.",
+  keyVacant: "Vacante",
+  keyFilled: "Cubierto",
+  smallShift:
+    "Un puesto de diez cambia la tasa en 10 puntos. Ya no hay diferencia.",
+  bigShift:
+    "Un puesto de treinta cambia la tasa solo 3,3 puntos. Sigue habiendo diferencia.",
+  simQuestion:
+    "«¿Podría darse esa diferencia por azar?» Imagina que la fecha del aviso no influye. Repetimos 100 veces los mismos 80 puestos.",
+  modelDetails: "Cómo se simula",
+  actualGap: "Mes pasado · tarde menos pronto",
+  lastDraw: "Solo el último sorteo",
+  bothHit: "Ambas diferencias llegan a +10",
+  notBoth: "Al menos una diferencia inferior a +10",
+  fund: "Fondo de personal",
+  leftOver: "Quedan",
+  pilotPlan:
+    "Probar una semana de aviso en ambos depósitos. Usar la lista habitual para el lunes.",
+  addStudy: "Probar también el aviso anticipado",
+  bonusBill:
+    "Unas 111 £ al mes por persona para 72 personas durante tres meses. Operaciones paga las sustituciones del lunes.",
+  coverBill: "8 sustituciones × 450 £ + 2.000 £ para la prueba.",
+  trialBill: "Horas de trabajo para la prueba. Sin sustituciones reservadas.",
+  mixBill:
+    "Estimación · 4 primas × 300 £ + 4 sustituciones × 450 £. Cada voluntario que falte suma 150 £.",
+  studyOutcome:
+    "En la prueba adicional hubo intercambios de turno entre los dos grupos. Jo pregunta cómo registrarlos.",
+  editLine: "¿Qué frase firmarías para Finanzas?",
+  claimCause: "Avisar con una semana reduce las vacantes en diez puntos.",
+  claimZero: "Ambos totales son del 25 %. Avisar antes no influye.",
+  reviewCause:
+    "Finanzas pregunta si los turnos se publican antes cuando ya hay personal confirmado.",
+  reviewZero:
+    "Finanzas pregunta por los diez puntos de diferencia en cada depósito. Los totales pueden ocultarlos.",
+  revise: "Editar el informe",
+  onFile: "Enviado a Finanzas",
+  confidence:
+    "¿Qué probabilidad hay de que la mayoría de los ocho dejara el turno de noche principalmente por el bajo sueldo?",
+  confidenceShort: "Sueldo como motivo principal",
+  confidenceNote:
+    "¿Qué pista sería más probable si el problema fuera el sueldo que si fueran los horarios? Dale más peso. Una pista igual de probable en ambos casos no tiene por qué cambiar tu estimación.",
+  bayes: "Pensar en términos bayesianos",
+  ratesNote: "Tus estimaciones antes del desenlace, sin cálculo automático.",
+  payExample:
+    "Las ofertas más altas merecen atención. Dicen poco sobre lo que querían esas ocho personas.",
+  exitExample:
+    "Una entrevista menciona el sueldo. ¿Sería raro aunque la mayoría se hubiera ido por otras razones?",
+  moveExample:
+    "Cinco traslados indican adónde fueron. Tanto el salario como los horarios podrían motivarlos.",
+  optional: "Opcional",
+  mixQuestion: "¿Por qué empatan los totales?",
+  mixNotice:
+    "Hill tiene más vacantes y aporta 30 de los 40 puestos anunciados pronto, pero solo 10 de los 40 anunciados tarde. Esa mezcla oculta la diferencia.",
+  deskTip: "Comparar dos documentos",
 };
