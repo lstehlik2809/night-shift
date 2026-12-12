@@ -72,7 +72,7 @@ function rain(){
 const clues={
  board:{name:'Roster board',digit:2,x:14,y:32,w:22,h:37,summary:'Day lost twice the share of its crew. Four of 20 day staff left their roster, against eight of 80 at night.',lesson:'Use the right comparison',ask:'Which team looks unusually bad just because it is large?',hints:['Start with the original size of each crew. The roster counts everyone who left that shift.','8 out of 80 is 10%. What is 4 out of 20?','Set Day to 20% and Night to 10%.']},
  files:{name:'Personnel files',digit:3,x:14,y:73,w:16,h:35,summary:'Five of the eight moved within Northline. Three resigned. The night supervisor still needs to fill eight places.',lesson:'Agree on what “leaving” means',ask:'When someone switches teams, which of our measures should change?',hints:['The transfer slips cover every internal move. Match their IDs against the missing badges.','Cross out 14, 21, 33, 47 and 62 on paper. Who is left?','Mark 18, 39 and 58 as resignations.']},
- phone:{name:'Desk phone',digit:6,x:69,y:60,w:13,h:15,summary:'The survey missed 60 of 72 remaining night workers. Nine happy respondents cannot speak for the crew.',lesson:'Find out whose voice is missing',ask:'Who cannot easily answer our surveys, and how could we reach them safely?',hints:['Call both extensions. Compare the kiosk hours with the two clock-out times.','The kiosk is shut at 05:30. Count the workers who finish then.','Enter 60. The other 12 could answer, even though only 10 did.']},
+ phone:{name:'Desk phone',digit:6,x:69,y:60,w:13,h:15,summary:'The kiosk excluded 60 of 72 remaining night workers. Two more could reply but did not. Nine happy respondents cannot speak for the crew.',lesson:'Find out whose voice is missing',ask:'Who cannot easily answer our surveys, and how could we reach them safely?',hints:['Call both extensions. Compare the kiosk hours with the two clock-out times.','The kiosk is shut at 05:30. Count the workers who finish then.','Enter 60. The other 12 could answer, even though only 10 did.']},
  crt:{name:'Dispatch terminal',digit:1,x:50,y:55,w:13,h:20,summary:'Overall, 25% of shifts went unfilled with either notice period. Within each depot the early rate was 10 percentage points lower. Other differences could explain it.',lesson:'Check the mix before claiming cause',ask:'What else might differ between teams that publish schedules early and late?',hints:['Split the records by depot. Their staffing conditions differ.','Read across each row. Subtract the early rate from the late rate in percentage points.','Select By depot. Set both gaps to 10 points.']}
 };
 const order=['phone','board','crt','files'];
@@ -96,11 +96,15 @@ function change(to){
 function room(){
  const count=state.found.length;
  const items={...clues,door:{name:'Exit keypad',x:84,y:50,w:9,h:22}};
- $('#office').innerHTML='<div class="location"><span class="clock">'+icon('time')+' 23:'+([40,44,48,53,58][count])+'</span>Dispatch office</div><div class="viewport"><div class="world"><img src="assets/office.png" alt="A rainy station office. There are schedules and a filing cabinet on the left, a computer and phone on the desk and a locked door on the right.">'+Object.entries(items).map(([k,v])=>'<button data-do="'+k+'" class="spot '+(solved(k)?'solved':'')+'" aria-label="'+v.name+(solved(k)?', solved':'')+'" style="left:'+v.x+'%;top:'+v.y+'%;width:'+v.w+'%;height:'+v.h+'%"><span>'+(solved(k)?icon('tick'):icon(k))+'</span><b>'+v.name+'</b></button>').join('')+'</div></div><div class="bar"><div class="mission"><small>'+count+' / 4 clues</small><strong>'+(state.unlocked?'Send your recommendation':count===4?'Decode the door keypad':'Search the office')+'</strong></div><div class="slots">'+order.map(k=>'<span class="'+(solved(k)?'got':'')+'">'+icon(k)+(solved(k)?clues[k].digit:'–')+'</span>').join('')+'</div><div class="row">'+btn('notes',icon('note')+'Notebook')+btn('hint',icon('hint')+'Hint')+'</div></div>';
+ $('#office').innerHTML='<div class="location"><span class="clock">'+icon('time')+' 23:'+([40,44,48,53,58][count])+'</span>Dispatch office</div><div class="viewport"><div class="world waiting"><picture><source media="(orientation: portrait)" srcset="assets/portrait.webp"><img src="assets/office.webp" alt="A rainy station office. There are schedules and a filing cabinet on the left, a computer and phone on the desk and a locked door on the right."></picture>'+Object.entries(items).map(([k,v])=>'<button data-do="'+k+'" class="spot '+(solved(k)?'solved':'')+'" aria-label="'+v.name+(solved(k)?', solved':'')+'" style="left:'+v.x+'%;top:'+v.y+'%;width:'+v.w+'%;height:'+v.h+'%"><span>'+(solved(k)?icon('tick'):icon(k))+'</span><b>'+v.name+'</b></button>').join('')+'</div></div><div class="bar"><div class="mission"><small>'+count+' / 4 clues</small><strong>'+(state.unlocked?'Send your recommendation':count===4?'Decode the door keypad':'Search the office')+'</strong></div><div class="slots">'+order.map(k=>'<span class="'+(solved(k)?'got':'')+'">'+icon(k)+(solved(k)?clues[k].digit:'–')+'</span>').join('')+'</div><div class="row">'+btn('notes',icon('note')+'Notebook')+btn('hint',icon('hint')+'Hint')+'</div></div>';
+ const world=$('.world'),img=$('.world img');
+ const ready=()=>world.classList.remove('waiting');
+ img.onload=ready;img.onerror=ready;if(img.complete)ready();
+ if(count===3){const preload=new Image();preload.src='assets/carriage.webp'}
 }
 function brief(){
  show('Northline  /  23:40','The last train leaves at midnight.',`<div class="letter"><b>From Jo, station director</b><p>“Eight people off the night roster in one month. That’s twice as many as days. Should I spend our staffing budget on a night bonus to stop people quitting?”</p></div>
- <p>You’re the People Analytics partner on duty. The office door just clicked shut. Jo left the four digits of the exit code in the records around you.</p>
+ <p>You’re the People Analytics partner on duty. The office door just clicked shut. The night crew hid the four digits of the exit code in a training exercise. Somewhere on the platform, a whistle blows.</p>
  <p>Find the digits, send Jo your advice and catch the train. The clock moves only when you solve a clue.</p>`+primary('investigate','Search the office'));
 }
 function notes(){
@@ -117,7 +121,7 @@ function reveal(){
  const level=Math.min(2,state.hints.filter(x=>x===k).length);
  if(level<2)state.hints.push(k);save();
  $('#tip').innerHTML=clues[k].hints[level];
- el('reveal').textContent=level===2?'Show solution':level===1?'Show solution':'Another hint';
+ if(level===2)el('reveal').hidden=true;else el('reveal').textContent=level===1?'Show solution':'Another hint';
  $('#tip').scrollIntoView({block:'nearest'});
 }
 function win(k){
@@ -216,9 +220,9 @@ function key(v){
  }
 }
 const decisions={
- bonus:['Fund the night bonus','Use this month’s budget to keep the eight from quitting.','Jo signs the bonus order. Finance asks how many resignations it might prevent. Five of the eight still work here, and nobody checked whether pay drove the other three away.','Check motives before spending','A bonus might help, but this evidence cannot tell us whether it would. Ask about pay and other reasons for leaving, then agree on a fair way to test an offer.'],
- test:['Pilot earlier rosters','Test a week’s notice with crews at both depots. Keep individual responses private.','Jo asks both depots to try it. A crew rep agrees to help design the trial, on one condition. “Track last-minute changes too. An early roster that keeps changing is no use to us.”','Test the idea with crews','Randomly assign comparable teams within each depot to earlier or usual notice. Track unfilled shifts, last-minute changes and overtime. Offer everyone a confidential way to comment during paid hours.'],
- names:['Send a list of unhappy staff','Have supervisors contact the person who rated scheduling poorly.','IT refuses the request. The survey was confidential. Even if you could identify one respondent, that call would tell you little about the 60 people the survey missed.','Protect the people behind the data','Use group results and offer a confidential channel on both shifts. Ask the crew how they would like to take part. Never promise anonymity you cannot deliver.'],
+ bonus:['Fund the night bonus','Offer a retention payment to everyone still working nights.','Jo signs the bonus order. Finance asks how many resignations it might prevent. Five of the eight still work here, and nobody checked whether pay drove the other three away.','Check motives before spending','A bonus might help, but this evidence cannot tell us whether it would. Ask about pay and other reasons for leaving, then agree on a fair way to test an offer.'],
+ test:['Pilot earlier rosters','Test a week’s notice with crews at both depots. Keep individual responses private.','Jo asks both depots to try it. Mara agrees to help design the trial, on one condition. “Track last-minute changes too. An early roster that keeps changing is no use to us.”','Test the idea with crews','Randomly assign comparable teams within each depot to earlier or usual notice. Track unfilled shifts, last-minute changes and overtime. Offer everyone a confidential way to comment during paid hours.'],
+ names:['Send a list of unhappy staff','Ask supervisors to follow up privately with the one dissatisfied respondent.','IT refuses the request. The survey was confidential. Even if you could identify one respondent, that call would tell you little about the 60 people the survey missed.','Protect the people behind the data','Use group results and offer a confidential channel on both shifts. Ask the crew how they would like to take part. Never promise anonymity you cannot deliver.'],
  all:['Change every roster tomorrow','Require a week’s notice across Northline. Forecast ten points fewer unfilled shifts.','The timetable goes out early. Jo promises a ten-point improvement. Then Harbor calls. “We post early when we already know we have enough people. Did you account for that?”','Separate a pattern from a promise','Staffing certainty could affect both notice and coverage. Trial earlier rosters within each depot before budgeting for an effect.']
 };
 function decide(){
@@ -231,7 +235,7 @@ function ending(){
  const d=decisions[state.ending];
  $('#end').innerHTML='<div class="ending"><div class="eyebrow">00:00  /  On board</div><h2>You caught the train.</h2><p class="label">'+d[0]+'</p><p>'+d[2]+'</p><div class="actions">'+primary('debrief','Team debrief')+btn('decide','Try another ending','link')+'</div><div class="actions">'+btn('share',icon('share')+'Share game','link')+btn('home','Title screen','link')+'</div></div>';
 }
-const guide='<h3>Play with your team</h3><p>Allow about 15 minutes. Share one screen. Let one person play Jo, one speak for the crew and one operate the controls. Swap after each clue. Before making the final call, ask everyone to vote and explain why.</p>';
+const guide='<h3>Play with your team</h3><p>Allow about 15 minutes, plus time to discuss. Share one screen. Let one person play Jo, one speak for the crew and one operate the controls. Swap after each clue. Before making the final call, ask everyone to vote and explain why.</p>';
 function debrief(){
  const d=decisions[state.ending];
  show('Northline  /  Team debrief','What did People Analytics do?',
@@ -255,7 +259,7 @@ function how(){
 }
 function about(){
  show('Behind the game','How Night Shift was made',`<p>What does a People Analytics team do when a manager has already decided what the numbers mean? Luděk Stehlík proposed a playable way to explore that question with colleagues.</p>
- <h3>Human direction, AI-assisted production</h3><p>Luděk set the brief and audience. OpenAI’s coding assistant researched public examples, designed this fictional railway case, wrote the dialogue and code, and ran tests. OpenAI image generation produced both scenes. The title and controls use vector graphics. The browser synthesizes rain and sound effects.</p>
+ <h3>Human direction, AI-assisted production</h3><p>Luděk set the brief and audience. OpenAI’s coding assistant researched public examples, designed this fictional railway case, wrote the dialogue and code, and ran tests. OpenAI image generation produced the station, office and carriage scenes. The title and controls use vector graphics. The browser synthesizes rain and sound effects.</p>
  <h3>Under the hood</h3><p>The data, people and outcomes are fictional. Every branch is scripted. No live AI, accounts, tracking scripts or player data submissions. Solved clues and your ending stay in browser storage. GitHub Pages serves the files and may log requests.</p>
  <p>The general format has precedents, including <a href="https://www.mannheim-business-school.com/en/mba-master-and-courses/open-certificate-courses/people-analytics/people-analytics-escape-room/" target="_blank" rel="noopener">Mannheim Business School</a> and <a href="https://frisseblikken.com/case/analysis-paralysis/" target="_blank" rel="noopener">Frisse Blikken</a>. The railway story, puzzles and artwork were created for Night Shift.</p>
  <p><a href="${repo}" target="_blank" rel="noopener">Source code and design notes</a> · Barlow and IBM Plex Mono under the SIL Open Font License.</p>`+btn('close','Close'));
