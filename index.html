@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Night Shift · A People Analytics Escape Room</title>
+<meta name="description" content="Eight names have vanished from a railway roster. Search the office, question the numbers and catch the last train home. A free point-and-click game for one or a team.">
+<meta name="theme-color" content="#061319">
+<meta property="og:title" content="Night Shift · A People Analytics Escape Room">
+<meta property="og:description" content="Eight names are missing. One train left. Can you crack the case? A free 10-minute mystery for you and your team.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lstehlik2809.github.io/night-shift/assets/platform.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/train.svg">
+<link rel="preload" href="assets/platform.png" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<main id="stage">
+<div id="sky"></div><canvas id="rain" aria-hidden="true"></canvas>
+<header>
+<button class="brand" data-do="home" aria-label="Night Shift title screen"><img src="assets/train.svg" alt="">NORTHLINE</button>
+<nav aria-label="Game controls">
+<button class="tool" data-do="sound" aria-label="Turn sound on" title="Turn sound on"></button>
+<button class="tool" data-do="full" aria-label="Full screen" title="Full screen"></button>
+<button class="tool" data-do="menu" aria-label="Menu" title="Menu"></button>
+</nav>
+</header>
+<section id="home">
+<div class="intro">
+<div class="eyebrow">A People Analytics Escape Room</div>
+<h1><img src="assets/title.svg" alt="Night Shift"></h1>
+<p>Eight names are missing from the night roster.<br>Crack the case and catch the last train home.</p>
+<div class="start"><button class="primary" data-do="start"></button><span id="duration"></span></div>
+</div>
+<footer><button data-do="how"></button><button data-do="about"></button><button data-do="share"></button></footer>
+</section>
+<section id="office" hidden aria-label="Dispatch office"></section>
+<section id="end" hidden></section>
+</main>
+<dialog id="panel" aria-labelledby="heading"></dialog>
+<div id="toast" role="status"></div>
+<noscript>Night Shift uses JavaScript to run the puzzles in your browser. Please turn it on to play.</noscript>
+</body></html>

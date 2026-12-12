@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82 44" fill="#fff1d2">
+<defs>
+<path id="h" d="M0 0h5v7h4V0h5v19H9v-8H5v8H0z"/>
+<path id="i" d="M0 0h12v4H9v11h3v4H0v-4h3V4H0z"/>
+<path id="t" d="M0 0h15v4h-5v15H5V4H0z"/>
+</defs>
+<g id="night">
+<path d="M0 0h5v3h2v3h2v3h1V0h5v19h-5v-3H8v-3H6v-3H5v9H0z"/>
+<use href="#i" x="18"/>
+<path d="M35 0h11v1h1v1h1v4h-5V4h-5v11h5v-4h-3V8h8v9h-1v1h-1v1H35v-1h-1v-1h-1V2h1V1h1z"/>
+<use href="#h" x="51"/><use href="#t" x="67"/>
+</g>
+<g id="shift" transform="translate(0 23)" fill="#ffba40">
+<path d="M2 0h11v1h1v1h1v4h-5V4H5v3h8v1h1v1h1v8h-1v1h-1v1H2v-1H1v-1H0v-4h5v2h5v-4H2v-1H1V9H0V2h1V1h1z"/>
+<use href="#h" x="18"/><use href="#i" x="35"/><path d="M50 0h14v4h-9v4h7v4h-7v7h-5z"/><use href="#t" x="67"/>
+</g>
+</svg>
