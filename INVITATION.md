@@ -10,7 +10,7 @@ Bring one thing to our next conversation. Which piece of evidence changed your m
 
 # Launch post
 
-I wanted to see how far I could get with ChatGPT on a small experiment. Could I give someone a feel for working in People Analytics in the time it takes to drink a cup of coffee?
+I wanted to try out ChatGPT Astra 6.3, so I gave it a small challenge. Could I give someone a feel for working in People Analytics in the time it takes to drink a cup of coffee?
 
 So here’s a little gift for anyone who’s ever tried to explain what we do.
 
