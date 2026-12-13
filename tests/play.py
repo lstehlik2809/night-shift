@@ -131,7 +131,7 @@ with sync_playwright() as pw:
     click("board", "correct-day")
     expect(page.locator("#warning")).to_be_visible()
     click("correct-open", "close", "crt", "split", "minus-harbor")
-    expect(page.locator("#harbor")).to_have_text("-5 pts")
+    expect(page.locator("#harbor")).to_have_text("-5 pp")
     click("plus-harbor", "plus-harbor", "plus-harbor", "plus-hill", "plus-hill",
           "check", "counterfactual", "flip-1", "flip-3")
     check_layout("one-slot change")

@@ -13,11 +13,11 @@ messages.de = {
   declineTheBonus: "Prämie ablehnen",
   iNeedEvidence: "Ich brauche erst Belege",
   rosterBoard: "Dienstplan",
-  theBiggerCrew: "Die größere Schicht",
+  theBiggerCrew: "Tagsüber ist der Anteil größer",
   thisMonth4Of20Day:
-    "Diesen Monat schieden 4 von 20 Personen (20 %) aus der Tagschicht und 8 von 80 (10 %) aus der Nachtschicht aus. Ob das üblich ist, lässt sich an einem Monat kaum ablesen.",
+    "Tagsüber fehlen 4 von 20 Personen (20 %), nachts 8 von 80 (10 %). Für die Vertretung braucht Jo die Anzahl, zum Teamvergleich den Anteil. Wer gekündigt hat, verrät der Dienstplan allein nicht.",
   eightNightPostsAreOpenFour:
-    "Nachts sind acht Stellen offen. Vier Personen verließen die Tagschicht.",
+    "Tagsüber gingen 4 von 20 Personen, nachts 8 von 80.",
   wouldTheSameNumberOfMissing:
     "Wiegt dieselbe Zahl an Abgängen bei zwanzig Leuten genauso schwer wie bei achtzig?",
   divideMissingNamesByThatCrew:
@@ -48,17 +48,17 @@ messages.de = {
   enter60TheOther12Could:
     "Gib 60 ein. Die übrigen 12 konnten antworten, auch wenn nur 10 es taten.",
   dispatchTerminal: "Dispositionsrechner",
-  twoIdenticalTotals: "Zweimal dieselbe Quote",
+  twoIdenticalTotals: "Was die Gesamtwerte verdecken",
   bothNoticeGroupsHad25Unfilled:
-    "Insgesamt blieben bei beiden Fristen 25 % unbesetzt. In jedem Depot lag die Quote bei früher Ankündigung 10 Punkte niedriger. Bei zehn Einsätzen kann einer den Abstand aufheben. Auch die Planungssicherheit könnte ihn erklären.",
+    "Insgesamt blieben in beiden Gruppen 25 % der Dienste offen. In jedem Depot lag der Anteil bei später Ankündigung aber um 10 Prozentpunkte höher. Vielleicht wurden Dienste früher angekündigt, wenn bereits Ersatz feststand.",
   theGapInsideEachDepotWas:
-    "10 Punkte Unterschied je Depot. Ursache unbekannt.",
+    "10 Prozentpunkte Abstand je Depot. Ursache unklar.",
   whatSBehindTheTwoTotals:
     "Was steckt hinter den Gesamtwerten? Wechsle die Ansicht.",
   subtractEarlyFromLateIfEarly:
     "Ziehe die frühe von der späten Quote ab. Bei 10 % früh und 20 % spät sind es +10 Prozentpunkte.",
   chooseByDepotAndSetBoth:
-    "Wähle Nach Depot und stelle beide Abstände auf +10.",
+    "Wähle Nach Depot und stelle beide Abstände auf +10 PP.",
   correctTheBoard: "Plan berichtigen",
   answerJo: "Jo antworten",
   close: "Schließen",
@@ -86,7 +86,7 @@ messages.de = {
   iCircledTheEightOnThe:
     "Ich habe die Acht eingekreist. In einem Monat sind acht Namen vom Nachtplan verschwunden, doppelt so viele wie am Tag. Montag Nacht fehlen mir acht Leute. Soll ich unser Budget für eine Bleibeprämie ausgeben?",
   youReThePeopleAnalyticsPartner:
-    "Du hast heute Dienst bei People Analytics. Das Tor zum Bahnsteig ist zu. Gib an der Tür deinen Übergabebericht ab, um hinauszukommen.",
+    "Du hast Dienst im People-Analytics-Team. Prüfe Jos Entwurf anhand der vier Hinweise im Büro. Gib den Bericht am Tor ab und berate Jo dann zur Besetzung am Montag und zur Zulage. Die Uhr rückt nur bei gelösten Hinweisen vor.",
   whatSYourFirstInstinct: "Was sagt dein Bauchgefühl?",
   thisStaysInYourNotebookJo:
     "Wähle eine Antwort, um die Suche zu starten. Sie bleibt im Notizbuch. Was du Jo rätst, entscheidest du später.",
@@ -168,14 +168,14 @@ messages.de = {
   late: "Spät",
   all: "Alle",
   whichCrewTookTheBiggerHit: "Welche Schicht traf es härter?",
-  trackCrewsLastMonth: "Gleisteams • Vormonat",
+  trackCrewsThisMonth: "Gleisteams • Dieser Monat",
   crew: "Schicht",
   atStart: "Anfang",
   missing: "Abgänge",
   day: "Tag",
   night: "Nacht",
   joCircledTheEightIfEach:
-    "Jo hat die Acht eingekreist. Wie viele Namen würden bei den Abgangsquoten des letzten Monats pro Schicht fehlen, wenn beide mit je 100 Leuten gestartet wären?",
+    "Jo sieht nachts doppelt so viele fehlende Namen. Das Nachtteam war aber größer. Wie viele würden bei der jeweiligen Abgangsquote fehlen, wenn beide Teams mit 100 Personen gestartet wären?",
   someoneFiledThisTwice: "Ein Beleg liegt doppelt vor.",
   everyMissingNightWorkerEitherMoved:
     "Alle fehlenden Nachtkräfte haben intern gewechselt oder gekündigt. Laut Lohnbuchhaltung sind alle vollzogenen Wechsel erfasst.",
@@ -184,18 +184,18 @@ messages.de = {
   void: "Storno",
   copy: "Kopie",
   theseEightBadgesLeftNightsMark:
-    "Diese acht Nummern fehlen im Nachtplan. Markiere alle, die <b>Northline verlassen</b> haben.",
+    "Vergleiche die acht Ausweisnummern mit den gültigen Versetzungen oben. Markiere alle, die <b>Northline verlassen haben</b>.",
   label90AreHappyWithScheduling: "„90 % sind mit dem Dienstplan zufrieden.“",
   tenRepliesNinePositiveTheSurvey:
-    "Zehn Antworten, neun positiv. Die Umfrage galt den 72 verbliebenen Nachtkräften. Auf dem Hörer stehen zwei Durchwahlen.",
+    "Jo beruft sich auf eine Dienstplanumfrage unter den 72 verbliebenen Nachtkräften. Zehn antworteten am Terminal, neun waren zufrieden. Hatten alle Zugang dazu?",
   howManyOfThe72Had: "Wie viele der 72 hatten keine Möglichkeit zu antworten?",
   noticeMakesNoDifference: "„Der Vorlauf spielt keine Rolle.“",
   harborSentThisVerdictWithLast:
-    "Die Betriebsleitung urteilt so über 80 Vertretungen in Harbor und Hill im Vormonat. Früh heißt mindestens eine Woche vorher ausgeschrieben, spät heißt kürzer. Unterschreibst du das?",
+    "Würde mehr Vorlauf Jo helfen, Ersatz zu finden? Die 80 stehen hier für Dienste, für die letzten Monat Ersatz gesucht wurde. Früh bedeutet mindestens eine Woche vorher angekündigt, spät weniger.",
   allSlots: "Gesamt",
   byDepot: "Nach Depot",
   howManyPercentagePointsHigherOr:
-    "Um wie viele Prozentpunkte lag die Quote unbesetzter Einsätze bei später Ankündigung höher (+) oder niedriger (−) als bei früher?",
+    "Vergleiche die Anteile offener Dienste. Ein Plus bedeutet, dass bei später Ankündigung ein größerer Anteil offen blieb.",
   reviewClue: "Rückblick",
   investigation: "Ermittlung",
   fileFinding: "Befund melden",
@@ -214,11 +214,11 @@ messages.de = {
     "Welche Quote ist in jeder Zeile höher? Positiv bedeutet mehr unbesetzte Einsätze bei später Ankündigung.",
   terminalSimulation: "Rechner / Simulation",
   shuffleModel:
-    "Angenommen, der Vorlauf hat keinen Einfluss und jeder Einsatz im Depot bleibt mit gleicher Wahrscheinlichkeit offen. Die Zahl der früh und spät ausgeschriebenen Dienste bleibt jeweils gleich. In Harbor bleiben 7 Dienste offen, in Hill 13. Rechne pro Depot spät minus früh und bilde dann den Mittelwert. +20 und −20 heben sich auf. +10 und −10 zählen beide.",
+    "Angenommen, der Vorlauf hat keinen Einfluss und jeder Einsatz im Depot bleibt mit gleicher Wahrscheinlichkeit offen. Die Zahl der früh und spät ausgeschriebenen Dienste bleibt jeweils gleich. In Harbor bleiben 7 Dienste offen, in Hill 13. Rechne pro Depot spät minus früh und bilde dann den Mittelwert. +20 PP und −20 PP heben sich auf. +10 PP und −10 PP zählen beide.",
   shuffleAgain: "1 weiterer Lauf",
   run100More: "100 weitere",
   shuffleInterpretation:
-    "So große Abstände kommen beim Mischen häufig vor. Die Prozentzahl gibt deren Häufigkeit an. Wie wahrscheinlich es ist, dass der Vorlauf nichts bewirkt, lässt sich daraus nicht ablesen.",
+    "In der Simulation hat der Vorlauf keinen Einfluss. Trotzdem entstehen so große Abstände oft durch Zufall. Die Prozentzahl zeigt, wie oft das passiert ist. Ob ein früherer Plan in der Praxis hilft, bleibt offen.",
   returnToTerminal: "Zurück zum Rechner",
   waitingForDispatch: "Warten auf die Leitstelle",
   theGateOpensWhenTheHandover:
@@ -229,7 +229,7 @@ messages.de = {
   label8NightGaps8Quit00: "8 offen · 8 Kündigungen · 00 ohne Zugang",
   fileThisAndYouLlMake: "„Schick das ab, dann kriegst du den Zug.“",
   useYourRecordsOrFileThe:
-    "Nutze deine Zahlen oder den Entwurf. Die letzten zwei Stellen geben an, wie viele Personen keinen Zugang zum Terminal hatten.",
+    "Nutze deine Notizen oder sende Jos Entwurf. Gib für die Nachtschicht zuerst offene Stellen ein, dann Kündigungen und zuletzt die Zahl der Personen ohne Zugang zum Terminal (zwei Ziffern).",
   nightGaps: "Offen",
   quit: "Gekündigt",
   excluded: "Ohne Zugang",
@@ -344,7 +344,7 @@ messages.de = {
   allEightOpeningsCheckTheRelief:
     "Alle acht. Prüfen wir Qualifikationen und Ruhezeiten der Vertretungen.",
   canIPutTenPointsFewer:
-    "Können wir den beobachteten Abstand von zehn Punkten pro Depot für nächsten Monat einplanen?",
+    "Können wir nächsten Monat in jedem Depot mit zehn Prozentpunkten Abstand rechnen?",
   noOneSlotInTenCan:
     "Nein. Ein Einsatz von zehn kann den Abstand aufheben. Wir brauchen einen fairen Vergleich mit mehr Diensten.",
   pickTwoEntriesFirst: "Wähle zuerst zwei Einträge.",
@@ -425,7 +425,7 @@ messages.de = {
   fullScreenIsUnavailableHere: "Vollbild ist hier nicht verfügbar.",
   exitFullScreen: "Vollbild verlassen",
   fullScreen: "Vollbild",
-  pts: "Pkt.",
+  pts: "PP",
   langGuide: "Spielsprache",
   quote: "„{line}“",
   facilitatorGuide: "Moderationsleitfaden",
@@ -438,7 +438,7 @@ messages.de = {
     "Vergleicht den Entwurf mit euren Notizen. Welche Zahlen würdet ihr unterschreiben? Eine Person hat 30 Sekunden, um einen Vorschlag mit zwei Belegen zu verteidigen. Lasst die Teamvertretung einen Einwand vorbringen.",
   afterPlay:
     "Vergleicht die erste Abstimmung mit der Entscheidung am Ende. Was hat euch umgestimmt? Die Fallauswertung könnt ihr drucken oder als PDF speichern. Wählt eine Kennzahl aus eurem Arbeitsalltag. Wer prüft sie bis wann? Lasst persönliche Daten anderer aus dem Gespräch heraus.",
-  morning: "Jos Morgenbericht",
+  morning: "Jos Morgenbericht · Entwurf",
   draft: "Entwurf",
   claimLoss: "8 Kündigungen nachts. Doppelt so viele wie tagsüber.",
   rosterOnly:
@@ -447,7 +447,7 @@ messages.de = {
   claimSurvey: "90 % des Teams mögen den Dienstplan.",
   trueSurvey: "9 von 10 Antworten positiv. 60 von 72 ohne Zugang.",
   trueNotice:
-    "Bei später Meldung in beiden Depots 10 Prozentpunkte mehr Lücken. Ursache unklar.",
+    "Bei später Ankündigung lag der Anteil offener Dienste in beiden Depots um 10 Prozentpunkte höher. Die Ursache ist unklar.",
   nightHint:
     "Tagsüber stimmt es. Nachts fehlen 8 von 80 Namen. Wie viele von 100?",
   sortSlips:
@@ -475,7 +475,7 @@ messages.de = {
   totalShuffles: "Insgesamt",
   yourGuess: "Dein Tipp",
   matches:
-    "Verteilungen mit mindestens 10 Punkten mittlerem Abstand in beliebiger Richtung",
+    "Verteilungen mit mindestens 10 Prozentpunkten mittlerem Abstand in beliebiger Richtung",
   amendBoard: "Prüfe zuerst Jos Plan.",
   amendPhone: "Antworte zuerst Jo.",
   amendMore: "Prüfe die übrigen Unterlagen, bevor du den Entwurf änderst.",
@@ -535,7 +535,8 @@ messages.de = {
   onDesk:
     "Tippe zwei Belege zum Vergleich an. Erneut tippen legt den Beleg zurück.",
   deskLocked: "Prüfe zwei Objekte im Büro, um Belege zu vergleichen.",
-  deskSend: "Jo nimmt diese zwei Belege mit zur Finanzabteilung.",
+  deskSend:
+    "Wähle zwei Belege für deinen Plan. Erneutes Antippen entfernt einen Beleg. Wähle dann unten einen Satz für Jos Bericht an die Finanzabteilung.",
   pairRoster:
     "Fünf sind noch bei uns. Acht Stellen sind offen. Welches Problem würde eine Bleibeprämie lösen?",
   pairSurvey:
@@ -580,9 +581,9 @@ messages.de = {
   keyVacant: "Offen",
   keyFilled: "Besetzt",
   smallShift:
-    "Eine von zehn Stellen ändert die Quote um 10 Punkte. Der Abstand verschwindet.",
+    "Eine von zehn Stellen ändert die Quote um 10 Prozentpunkte. Der Abstand verschwindet.",
   bigShift:
-    "Eine von 30 Stellen ändert die Quote um nur 3,3 Punkte. Ein Abstand bleibt.",
+    "Eine von 30 Stellen ändert die Quote um rund 3,3 Prozentpunkte. Ein Abstand bleibt.",
   simQuestion:
     "Könnte so ein Abstand durch Zufall entstehen? Wir verteilen die offenen Dienste zufällig auf die 40 Plätze je Depot, 7 in Harbor und 13 in Hill.",
   modelDetails: "So funktioniert die Ziehung",
@@ -605,13 +606,14 @@ messages.de = {
     "Beim zusätzlichen Test haben Freiwillige gruppenübergreifend Schichten getauscht. Jo fragt, wie sich das erfassen lässt.",
   editLine:
     "Jo schickt ihren Morgenbericht mit jedem Plan an die Finanzabteilung. Wähle für Zeile 3 einen Satz zum Vorlauf.",
-  claimCause: "Eine Woche Vorlauf senkt die Leerstandsquote um zehn Punkte.",
+  claimCause:
+    "Eine Woche Vorlauf senkt den Anteil offener Dienste um zehn Prozentpunkte.",
   claimZero:
     "Beide Gesamtquoten liegen bei 25 %. Früherer Aushang hat keine Wirkung.",
   reviewCause:
     "Die Finanzabteilung fragt, ob Pläne früher aushängen, wenn die Besetzung bereits feststeht.",
   reviewZero:
-    "Die Finanzabteilung vermisst die zehn Punkte Abstand je Depot. Gleiche Gesamtquoten können Unterschiede verdecken.",
+    "Die Finanzabteilung vermisst den Abstand von zehn Prozentpunkten je Depot. Gleiche Gesamtquoten können ihn verdecken.",
   revise: "Bericht ändern",
   onFile: "Bei der Finanzabteilung eingereicht",
   estimateHelp:
@@ -622,9 +624,13 @@ messages.de = {
     "Stelle mit + und − für beide Schichten die Abgänge je 100 Personen ein.",
   callBoth: "Ruf beide Nummern an und gib unten die Personenzahl ein.",
   compareDepots: "Prüfe die Aussage in der Ansicht „Nach Depot“.",
-  setGaps: "Stelle mit + und − den Abstand für jedes Depot ein.",
+  setGaps: "Stelle mit + und − beide Abstände ein. Rechne spät minus früh.",
   choosePlan: "Wähle einen Plan zur Prüfung",
   confirmRequest: "Du kannst nur eine Akte anfordern. Soll es diese sein?",
+  pointExample:
+    "Der Abstand wird in Prozentpunkten (PP) gemessen, zum Beispiel 15 % − 10 % = 5 PP.",
+  tryMore:
+    "Freiwillige Versuche · Was macht ein einzelner Dienst oder eine zufällige Verteilung mit dem Abstand?",
   confidence:
     "Wie wahrscheinlich ist es, dass mindestens fünf der acht die Nachtschicht vor allem wegen zu geringer Bezahlung verlassen haben?",
   confidenceShort: "Lohn als Hauptgrund",
@@ -646,7 +652,7 @@ messages.de = {
   recapStart: "Dein erster Impuls",
   recapBoard: "Welches Team verlor anteilig mehr Leute?",
   recapRates:
-    "Für die Einsatzplanung braucht Jo die Anzahl, zum Vergleich die Anteile. Diesen Monat war der Anteil tagsüber doppelt so hoch. Doch eine Person im Tagdienst ändert ihn um fünf Punkte. Prüfe mehrere Monate, bevor du ein Muster ableitest.",
+    "Jo braucht für die Planung die Anzahl, zum Vergleich die Anteile. Tagsüber war der Anteil doppelt so hoch. Ein Abgang mehr verändert ihn um fünf Prozentpunkte. Prüfe mehrere Monate, bevor du ein Muster ableitest.",
   recapPilot:
     "Du hast auch einen Versuch mit früheren Dienstplänen finanziert.",
   recapFiles: "Wie viele haben Northline tatsächlich verlassen?",
@@ -669,7 +675,7 @@ messages.de = {
   recapSlots:
     "Die Disposition erfasste 80 Vertretungseinsätze. Diese Zahlen zeigen, wie gut sich Ersatz finden ließ. Warum jemand ging, bleibt offen. Früh heißt mindestens eine Woche im Voraus.",
   recapCause:
-    "In beiden Depots lag der Anteil offener Stellen bei später Ankündigung zehn Prozentpunkte höher. Wer schon Ersatz hat, kann aber vielleicht früher planen. Eine von zehn Stellen kann den Abstand aufheben. Teste den Vorlauf, bevor du mit zehn Punkten rechnest.",
+    "In beiden Depots lag der Anteil offener Dienste bei später Ankündigung zehn Prozentpunkte höher. Wer schon Ersatz hat, kann früher planen. Ein Dienst von zehn kann den Abstand aufheben. Teste den Vorlauf, bevor du eine Verbesserung versprichst.",
   recapSim:
     "Ändere einen Einsatz und vergleiche die Gruppengrößen. Verteile dann die offenen Einsätze zufällig. Wie oft ist der mittlere Abstand in beliebiger Richtung mindestens so groß?",
   recapBelief: "Was sprach für den Lohn als Grund?",

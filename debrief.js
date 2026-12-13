@@ -23,7 +23,7 @@ function checkedRecords() {
  ]
    .map(
      ([key, lost, total]) =>
-       `<div><span>${tr(key)}</span><b>${lost}/${total} · ${(100 * lost) / total}%</b></div>`,
+       `<div><span>${tr(key)}</span><b>${lost}/${total} · ${percent(lost / total)}</b></div>`,
    )
    .join("")}</div>
  <p>${tr("recapRates")}</p>${ledger}`,

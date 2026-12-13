@@ -15,9 +15,9 @@ const pairId = (pins) =>
 function laidOut() {
   const figures = {
     board: "4/20 · 8/80",
-    files: "3 + 5",
+    files: "5 + 3",
     phone: "9/10",
-    crt: "25% = 25%",
+    crt: `${percent(0.25)} = ${percent(0.25)}`,
   };
   return `<div class="desktop">${[0, 1]
     .map((i) => {
@@ -32,7 +32,7 @@ function laidOut() {
 }
 function desk(final = false) {
   if (state.found.length < 2) return `<p>${tr("deskLocked")}</p>`;
-  return `<p>${tr("onDesk")} ${final ? tr("deskSend") : ""}</p>
+  return `<p>${tr(final ? "deskSend" : "onDesk")}</p>
  <div class="recordRack">${Object.keys(clues)
    .filter(solved)
    .map(
@@ -114,7 +114,7 @@ function confidenceField(stage) {
 function confidence(stage) {
   const [model, field] = confidenceField(stage);
   return `<fieldset class="confidence"><legend><small>${tr("optional")} · ${stage === "before" ? "23:40" : tr(stage === "draft" ? "beforeSignature" : "finalCall")}</small>${tr("confidence")}<span class="instruction">${tr("estimateHelp")}</span></legend>
- <div>${confidenceLevels.map((n) => `<button aria-pressed="${model[field] === n}" data-do="${stage}-${n}">${n}%</button>`).join("")}</div></fieldset>`;
+ <div>${confidenceLevels.map((n) => `<button aria-pressed="${model[field] === n}" data-do="${stage}-${n}">${percent(n / 100)}</button>`).join("")}</div></fieldset>`;
 }
 function setConfidence(stage, value) {
   const [model, field] = confidenceField(stage);
@@ -134,10 +134,10 @@ function beliefReview(label = tr("confidenceShort")) {
   if (!before && !after) return "";
   const estimates =
     before && after
-      ? `${a}% → ${b}%`
+      ? `${percent(a / 100)} → ${percent(b / 100)}`
       : before
-        ? `23:40 · ${a}%`
-        : `${tr(state.ending === "shortcut" ? "beforeSignature" : "finalCall")} · ${b}%`;
+        ? `23:40 · ${percent(a / 100)}`
+        : `${tr(state.ending === "shortcut" ? "beforeSignature" : "finalCall")} · ${percent(b / 100)}`;
   return `<div class="belief"><b>${label} · <span class="estimate">${estimates}</span></b></div>`;
 }
 

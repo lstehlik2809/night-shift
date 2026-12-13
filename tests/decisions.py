@@ -55,14 +55,14 @@ with sync_playwright() as pw:
     ) == [[10, 1], [30, 6], [30, 9], [10, 4]]
     for group, (small, large) in enumerate([(0, 1), (3, 2)]):
         counter = page.locator(f"#slots-{group} b")
-        assert counter.text_content().endswith("= +10 pts")
+        assert counter.text_content().endswith("= +10 pp")
         play(f"flip-{small}")
-        assert counter.text_content().endswith("= 0 pts")
+        assert counter.text_content().endswith("= 0 pp")
         play(f"flip-{large}")
-        assert counter.text_content().endswith("= +6.7 pts")
+        assert counter.text_content().endswith("= +6.7 pp")
         assert page.locator(".ticks .changed").count() == 1
         play(f"flip-{large}")
-        assert counter.text_content().endswith("= +10 pts")
+        assert counter.text_content().endswith("= +10 pp")
         assert page.locator(".ticks .changed").count() == 0
     assert page.evaluate("JSON.stringify(depotRows)") == original
 
@@ -115,7 +115,7 @@ with sync_playwright() as pw:
             assert page.locator("#miss").input_value() == "60"
         else:
             assert page.locator("#gaps").is_visible()
-            assert page.locator("output").all_text_contents() == ["+10 pts", "+10 pts"]
+            assert page.locator("output").all_text_contents() == ["+10 pp", "+10 pp"]
         play("findings", "close")
     for code in ["8800", "8860"]:
         play("door")

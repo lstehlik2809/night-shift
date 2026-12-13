@@ -14,11 +14,11 @@ messages.es = {
   declineTheBonus: "Rechazar el plus",
   iNeedEvidence: "Necesito más datos",
   rosterBoard: "Tablón de turnos",
-  theBiggerCrew: "El equipo más numeroso",
+  theBiggerCrew: "La proporción es mayor de día",
   thisMonth4Of20Day:
-    "Este mes salieron del turno de día 4 de 20 personas (20 %) y del de noche 8 de 80 (10 %). Un mes no basta para saber si es habitual.",
+    "De día salieron 4 de 20 personas (20 %), de noche 8 de 80 (10 %). Jo necesita el número para buscar refuerzos y el porcentaje para comparar equipos. El cuadrante por sí solo no dice quién dimitió.",
   eightNightPostsAreOpenFour:
-    "Hay ocho vacantes de noche. Cuatro personas salieron del turno de día.",
+    "Salieron 4 de 20 personas del turno de día y 8 de 80 del de noche.",
   wouldTheSameNumberOfMissing:
     "¿Significa lo mismo perder a varias personas en un equipo de veinte que en uno de ochenta?",
   divideMissingNamesByThatCrew:
@@ -49,15 +49,16 @@ messages.es = {
   enter60TheOther12Could:
     "Escribe 60. Las otras 12 podían responder, aunque solo 10 lo hicieron.",
   dispatchTerminal: "Terminal de control",
-  twoIdenticalTotals: "Dos totales idénticos",
+  twoIdenticalTotals: "Lo que ocultan los totales",
   bothNoticeGroupsHad25Unfilled:
-    "Con ambos plazos quedó vacante el 25 %. En cada depósito la tasa fue 10 puntos menor con aviso temprano. Una plaza de diez puede borrar la diferencia. Saber de antemano con quién contar también podría explicarla.",
+    "En total quedó libre el 25 % de los puestos de cada grupo. En cada depósito la tasa de vacantes fue 10 puntos porcentuales mayor con aviso tardío. Quizá los responsables avisaban antes cuando ya tenían refuerzo.",
   theGapInsideEachDepotWas:
-    "Diferencia de 10 puntos en cada depósito. Se desconoce la causa.",
+    "Diferencia de 10 puntos porcentuales por depósito. Causa desconocida.",
   whatSBehindTheTwoTotals: "¿Qué ocultan los totales? Prueba otra vista.",
   subtractEarlyFromLateIfEarly:
     "Resta la tasa temprana de la tardía. Si son 10 % y 20 %, la diferencia es de +10 puntos porcentuales.",
-  chooseByDepotAndSetBoth: "Elige Por depósito y pon ambas diferencias en +10.",
+  chooseByDepotAndSetBoth:
+    "Elige Por depósito y pon ambas diferencias en +10 pp.",
   correctTheBoard: "Corregir el tablón",
   answerJo: "Contestar a Jo",
   close: "Cerrar",
@@ -85,7 +86,7 @@ messages.es = {
   iCircledTheEightOnThe:
     "He rodeado el ocho. Ocho nombres menos de noche en un mes, el doble que de día. Necesito ocho personas para el lunes por la noche. ¿Uso el presupuesto para pagar un plus y evitar más renuncias?",
   youReThePeopleAnalyticsPartner:
-    "Estás de guardia en People Analytics. La puerta del andén está cerrada. Entrega el informe de turno en la puerta para salir.",
+    "Estás de guardia en People Analytics. Usa las cuatro pistas de la oficina para verificar el borrador de Jo. Entrega el informe en la puerta y luego aconseja a Jo sobre los refuerzos del lunes y la prima. El reloj avanza al resolver cada pista.",
   whatSYourFirstInstinct: "¿Qué te dice la intuición?",
   thisStaysInYourNotebookJo:
     "Elige una respuesta para empezar a investigar. Quedará en tu cuaderno. Más tarde decidirás qué aconsejarle a Jo.",
@@ -167,14 +168,14 @@ messages.es = {
   late: "Tarde",
   all: "Total",
   whichCrewTookTheBiggerHit: "¿Qué turno perdió más personal?",
-  trackCrewsLastMonth: "Equipos de vía • Mes pasado",
+  trackCrewsThisMonth: "Equipos de vía • Este mes",
   crew: "Turno",
   atStart: "Inicio",
   missing: "Bajas",
   day: "Día",
   night: "Noche",
   joCircledTheEightIfEach:
-    "Jo ha rodeado el ocho. Si cada turno hubiera empezado con 100 personas, ¿cuántas habrían salido de cada uno con las tasas del mes pasado?",
+    "Jo ve el doble de ausencias de noche, pero el equipo nocturno era más grande. Si ambos equipos hubieran empezado con 100 personas, ¿cuántas habrían salido de cada uno al ritmo observado?",
   someoneFiledThisTwice: "Hay un documento duplicado.",
   everyMissingNightWorkerEitherMoved:
     "Cada persona que dejó el turno de noche se trasladó dentro de Northline o renunció. Nóminas confirma que aquí figuran todos los traslados efectivos.",
@@ -183,19 +184,19 @@ messages.es = {
   void: "Nulo",
   copy: "Copia",
   theseEightBadgesLeftNightsMark:
-    "Estas ocho personas salieron del turno de noche. Marca las que <b>dejaron Northline</b>.",
+    "Compara estos ocho números de identificación con los traslados válidos de arriba. Marca a quienes <b>dejaron Northline</b>.",
   label90AreHappyWithScheduling: "«El 90 % está satisfecho con los horarios».",
   tenRepliesNinePositiveTheSurvey:
-    "Diez respuestas, nueve positivas. La encuesta iba dirigida a las 72 personas que seguían de noche. Hay dos extensiones anotadas en el teléfono.",
+    "Jo se basa en una encuesta de horarios dirigida a las 72 personas que seguían de noche. Diez respondieron en el quiosco y nueve estaban satisfechas. ¿Todas podían usarlo?",
   howManyOfThe72Had:
     "¿Cuántas de las 72 personas no tuvieron ocasión de responder?",
   noticeMakesNoDifference: "«El plazo de aviso no influye».",
   harborSentThisVerdictWithLast:
-    "Operaciones sacó esta conclusión de 80 plazas de relevo en Harbor y Hill el mes pasado. Antes significa al menos una semana de antelación y tarde, menos. ¿Lo firmas?",
+    "¿Ayudaría avisar antes a encontrar refuerzos? Aquí, 80 es el número de turnos que necesitaban refuerzo el mes pasado. Un aviso temprano se publica con una semana o más de antelación y uno tardío con menos.",
   allSlots: "Todas",
   byDepot: "Por depósito",
   howManyPercentagePointsHigherOr:
-    "¿Cuántos puntos porcentuales mayor (+) o menor (−) fue la tasa de vacantes con aviso tardío respecto al temprano?",
+    "Compara las tasas de vacantes. Una diferencia positiva indica una tasa mayor con aviso tardío.",
   reviewClue: "Revisión",
   investigation: "Investigación",
   fileFinding: "Registrar",
@@ -215,11 +216,11 @@ messages.es = {
     "¿Qué tasa es mayor en cada fila? Un valor positivo indica más vacantes con aviso tardío.",
   terminalSimulation: "Terminal / Simulación",
   shuffleModel:
-    "Supón que el aviso no influye y que cada puesto del depósito tiene la misma probabilidad de quedar libre. Se mantiene el número de puestos anunciados con tiempo y el de los anunciados tarde. También se mantienen las vacantes de cada depósito (7 en Harbor y 13 en Hill). En cada depósito resta la tasa temprana de la tardía y luego calcula la media. +20 y −20 se anulan. Cuentan tanto +10 como −10.",
+    "Supón que el aviso no influye y que cada puesto del depósito tiene la misma probabilidad de quedar libre. Se mantiene el número de puestos anunciados con tiempo y el de los anunciados tarde. También se mantienen las vacantes de cada depósito (7 en Harbor y 13 en Hill). En cada depósito resta la tasa temprana de la tardía y luego calcula la media. +20 pp y −20 pp se anulan. Cuentan tanto +10 pp como −10 pp.",
   shuffleAgain: "Simular 1 más",
   run100More: "Simular 100 más",
   shuffleInterpretation:
-    "Una diferencia así es habitual al repartir al azar. El porcentaje indica con qué frecuencia ocurre en el reparto. No indica la probabilidad de que el aviso no influya.",
+    "En la simulación, la antelación no influye. Aun así, el azar produce a menudo una diferencia así. El porcentaje indica con qué frecuencia ha ocurrido. Aún no sabemos si avisar antes ayuda en la práctica.",
   returnToTerminal: "Volver al terminal",
   waitingForDispatch: "Esperando conexión",
   theGateOpensWhenTheHandover:
@@ -230,7 +231,7 @@ messages.es = {
   label8NightGaps8Quit00: "8 vacantes · 8 renuncias · 00 sin acceso",
   fileThisAndYouLlMake: "«Envía esto y llegarás a tiempo al tren».",
   useYourRecordsOrFileThe:
-    "Usa tus datos o el borrador. Las dos últimas cifras indican cuántas personas no pudieron usar el quiosco.",
+    "Usa tus notas o envía el borrador de Jo. Introduce las cifras de noche en orden. Primero los puestos por cubrir, luego las dimisiones y al final las personas sin acceso al quiosco (dos cifras).",
   nightGaps: "Vacantes",
   quit: "Renuncias",
   excluded: "Sin acceso",
@@ -345,7 +346,7 @@ messages.es = {
   allEightOpeningsCheckTheRelief:
     "Las ocho plazas. Comprobemos los descansos y la cualificación de los suplentes.",
   canIPutTenPointsFewer:
-    "Al margen del borrador, ¿podemos usar la diferencia de diez puntos de cada depósito para la previsión del mes que viene?",
+    "¿Podemos contar con una diferencia de diez puntos porcentuales en cada depósito el mes que viene?",
   noOneSlotInTenCan:
     "No. Una plaza de diez puede borrar la diferencia. Necesitamos una comparación justa con más turnos.",
   pickTwoEntriesFirst: "Elige primero dos entradas.",
@@ -440,7 +441,7 @@ messages.es = {
     "Comparad el borrador con las notas. ¿Qué cifras firmaríais? Dad a una persona 30 segundos para defender un plan con dos pruebas. Quien representa al equipo puede plantear una objeción.",
   afterPlay:
     "Comparad la votación inicial con la decisión final. ¿Qué os hizo cambiar de opinión? Abrid el resumen del caso para imprimirlo o guardarlo en PDF. Elegid una cifra del trabajo y acordad quién la comprobará y cuándo. Evitad compartir datos personales.",
-  morning: "Informe matinal de Jo",
+  morning: "Borrador del informe de Jo",
   draft: "Borrador",
   claimLoss: "8 renuncias de noche. El doble que de día.",
   rosterOnly:
@@ -449,7 +450,7 @@ messages.es = {
   claimSurvey: "Al 90 % del equipo le gusta su horario.",
   trueSurvey: "9 de 10 respuestas positivas. 60 de 72 sin acceso.",
   trueNotice:
-    "Con menos antelación hubo 10 puntos más de vacantes en cada depósito. Se desconoce la causa.",
+    "En cada depósito, la tasa de vacantes fue 10 puntos porcentuales mayor con aviso tardío. Desconocemos la causa.",
   nightHint: "El día está bien. De noche faltan 8 de 80. ¿Cuántos de cada 100?",
   sortSlips:
     "Tacha las fichas que no deben contar. Vuelve a pulsar para deshacer.",
@@ -476,7 +477,7 @@ messages.es = {
   totalShuffles: "Total",
   yourGuess: "Tu estimación",
   matches:
-    "Repartos con una diferencia media de al menos 10 puntos en cualquier dirección",
+    "Repartos con una diferencia media de al menos 10 puntos porcentuales en cualquier dirección",
   amendBoard: "Revisa el tablón de Jo antes de cambiar el informe.",
   amendPhone: "Contesta a Jo antes de cambiar el informe.",
   amendMore: "Revisa los demás documentos antes de modificar el borrador.",
@@ -536,7 +537,8 @@ messages.es = {
   onDesk:
     "Toca dos documentos para compararlos. Toca de nuevo para quitar uno.",
   deskLocked: "Examina dos objetos de la oficina para comparar documentos.",
-  deskSend: "Jo llevará estos dos documentos a Finanzas.",
+  deskSend:
+    "Elige dos documentos para justificar tu plan. Vuelve a tocar uno para retirarlo. Luego elige una frase para el informe de Finanzas.",
   pairRoster:
     "Cinco siguen aquí. Quedan ocho plazas por cubrir. ¿Qué problema resolvería una prima de permanencia?",
   pairSurvey:
@@ -581,9 +583,9 @@ messages.es = {
   keyVacant: "Vacante",
   keyFilled: "Cubierto",
   smallShift:
-    "Un puesto de diez cambia la tasa en 10 puntos. Ya no hay diferencia.",
+    "Un puesto de diez cambia la tasa en 10 puntos porcentuales. Ya no hay diferencia.",
   bigShift:
-    "Un puesto de treinta cambia la tasa solo 3,3 puntos. Sigue habiendo diferencia.",
+    "Un puesto de treinta cambia la tasa en unos 3,3 puntos porcentuales. Sigue habiendo diferencia.",
   simQuestion:
     "¿Podría surgir una diferencia así por azar? Vamos a repartir al azar las 7 vacantes de Harbor y las 13 de Hill entre los 40 puestos de cada depósito.",
   modelDetails: "Cómo se simula",
@@ -606,12 +608,13 @@ messages.es = {
     "En la prueba adicional hubo intercambios de turno entre los dos grupos. Jo pregunta cómo registrarlos.",
   editLine:
     "Jo adjunta su informe de la mañana a cada plan para Finanzas. Elige una frase sobre el preaviso para la línea 3.",
-  claimCause: "Avisar con una semana reduce las vacantes en diez puntos.",
+  claimCause:
+    "Avisar con una semana de antelación reduce la tasa de vacantes en diez puntos porcentuales.",
   claimZero: "Ambos totales son del 25 %. Avisar antes no influye.",
   reviewCause:
     "Finanzas pregunta si los turnos se publican antes cuando ya hay personal confirmado.",
   reviewZero:
-    "Finanzas pregunta por los diez puntos de diferencia en cada depósito. Los totales pueden ocultarlos.",
+    "Finanzas pregunta por la diferencia de diez puntos porcentuales en cada depósito. Los totales pueden ocultarla.",
   revise: "Editar el informe",
   onFile: "Enviado a Finanzas",
   estimateHelp:
@@ -623,9 +626,14 @@ messages.es = {
   callBoth:
     "Llama a las dos extensiones e introduce abajo el número de personas.",
   compareDepots: "Cambia a «Por depósito» para comprobar la afirmación.",
-  setGaps: "Ajusta la diferencia de cada depósito con + y −.",
+  setGaps:
+    "Ajusta las dos diferencias con + y −. Calcula «tardío menos temprano».",
   choosePlan: "Elige un plan para revisarlo",
   confirmRequest: "Solo puedes pedir un documento. ¿Quieres pedir este?",
+  pointExample:
+    "La diferencia se mide en puntos porcentuales (pp). Por ejemplo, 15 % − 10 % = 5 pp.",
+  tryMore:
+    "Pruebas opcionales · ¿Qué pasa con la diferencia si cambia un turno o repartimos las vacantes al azar?",
   confidence:
     "¿Qué probabilidad hay de que al menos cinco de las ocho personas dejaran el turno de noche principalmente por el sueldo bajo?",
   confidenceShort: "Sueldo como motivo principal",
@@ -647,7 +655,7 @@ messages.es = {
   recapStart: "Tu primera impresión",
   recapBoard: "¿Qué equipo perdió una mayor proporción de su gente?",
   recapRates:
-    "Jo necesita cifras absolutas para cubrir puestos y tasas para comparar. Este mes la tasa de día fue el doble, pero una sola persona la cambia en cinco puntos. Revisa varios meses antes de concluir que es una tendencia.",
+    "Jo necesita cifras absolutas para cubrir puestos y tasas para comparar. La tasa diurna fue el doble. Una sola salida más la elevaría cinco puntos porcentuales. Revisa varios meses antes de concluir que es una tendencia.",
   recapPilot: "También financiaste una prueba de aviso anticipado.",
   recapFiles: "¿Cuántas personas dejaron realmente Northline?",
   recapClean:
@@ -669,7 +677,7 @@ messages.es = {
   recapSlots:
     "Operaciones registró 80 puestos de sustitución. Estos datos muestran la dificultad para cubrirlos. No explican por qué se fue una persona. Avisar pronto significa hacerlo con al menos una semana de antelación.",
   recapCause:
-    "En cada depósito, con aviso tardío hubo diez puntos porcentuales más de vacantes. Pero quien ya tiene personal puede publicar antes. Y basta un puesto de diez para borrar la brecha. Conviene probar el cambio antes de prometer esos diez puntos.",
+    "En ambos depósitos la tasa de vacantes fue diez puntos porcentuales mayor con aviso tardío. Quien ya tiene personal puede avisar antes. Un puesto de diez puede borrar la diferencia. Prueba el cambio antes de prometer mejoras.",
   recapSim:
     "Cambia un puesto para ver cuánto importa el tamaño del grupo. Luego reparte las vacantes al azar. ¿Con qué frecuencia es igual o mayor la diferencia media en cualquier dirección?",
   recapBelief: "¿Qué indicios apuntaban al sueldo?",

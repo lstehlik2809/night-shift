@@ -58,7 +58,7 @@ with sync_playwright() as pw:
             assert page.evaluate("panel.querySelector('.confidence legend').textContent.includes(tr('optional'))")
             assert page.locator(".confidence .instruction").inner_text() == page.evaluate("tr('estimateHelp')")
             play(stage+"-10", stage+"-90")
-            assert page.locator(".confidence [aria-pressed=true]").all_text_contents() == ["90%"]
+            assert page.locator(".confidence [aria-pressed=true]").all_text_contents() == [page.evaluate("percent(.9)")]
             play(stage+"-90")
             assert not page.locator(".confidence [aria-pressed=true]").count()
 
@@ -76,9 +76,14 @@ with sync_playwright() as pw:
              "check", "close", "board", "correct-open", "close", "phone", "call-crew", "call-tech")
         assert "05:30" in page.locator("#hours").inner_text()
         page.fill("#miss", "60")
-        play("check", "close", "phone", "reply-survey", "close", "crt", "split",
-             "plus-harbor", "plus-harbor", "plus-hill", "plus-hill", "check",
-             "counterfactual", "flip-0", "flip-1", "flip-2", "flip-3", "simback", "simulate")
+        play("check", "close", "phone", "reply-survey", "close", "crt", "split")
+        unit = {"en": "pp", "cs": "p. b.", "de": "PP", "es": "pp", "fr": "pp"}[lang]
+        assert unit in page.locator(".unitExample").text_content()
+        rates = page.locator("#screen .rate").all_text_contents()
+        assert ["".join(rate.split()) for rate in rates] == ["10%", "20%", "30%", "40%"]
+        play("plus-harbor", "plus-harbor", "plus-hill", "plus-hill")
+        assert page.locator("#gaps output").all_text_contents() == ["+10 " + unit] * 2
+        play("check", "counterfactual", "flip-0", "flip-1", "flip-2", "flip-3", "simback", "simulate")
         page.locator("dialog summary").click()
         model = page.locator("dialog details p").inner_text()
         assert all(value in model for value in ["7", "Harbor", "13", "Hill"])
@@ -133,7 +138,7 @@ with sync_playwright() as pw:
         check_scope(".signedBudget", "scopeVolunteerPilot")
         assert page.evaluate("panel.innerText.includes(money(5000))")
         assert page.evaluate("panel.textContent.includes(tr('bayes'))")
-        assert page.evaluate("panel.innerText.includes('70% → 30%')")
+        assert page.evaluate("panel.textContent.includes(percent(.7)+' → '+percent(.3))")
         assert page.evaluate("panel.innerText.includes(tr('trueNotice'))")
         assert page.evaluate("state.dispatch.extra") == selected
         assert page.evaluate("panel.innerText.includes(tr('recapDown'))")

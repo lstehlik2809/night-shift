@@ -18,14 +18,14 @@ function slotColumn(label, open, total, original) {
     (_, j) =>
       `<i class="${j < open ? "empty" : ""} ${old && j === Math.min(open, original) ? "changed" : ""}"></i>`,
   ).join("");
-  return `<div class="slotColumn"><span>${tr(label)}</span><strong>${old ? `<s>${original}/${total}</s> → ` : ""}${open}/${total}</strong><span>${decimal((100 * open) / total)}%</span>
+  return `<div class="slotColumn"><span>${tr(label)}</span><strong>${old ? `<s>${original}/${total}</s> → ` : ""}${open}/${total}</strong><span>${percent(open / total)}</span>
  <div class="ticks" aria-hidden="true">${ticks}</div></div>`;
 }
 function slotRows([name, a, n, b, m], edit = "") {
   const early = a + Number(edit === "early"),
     late = b - Number(edit === "late");
   const diff = (100 * (late * n - early * m)) / (m * n);
-  return `<div class="pairHead"><strong>${name}</strong>${edit ? `<span class="was">+10 ${tr("pts")} → ${diff > 0 ? "+" : ""}${decimal(diff)} ${tr("pts")}</span>` : ""}<b>${decimal((100 * late) / m)}% − ${decimal((100 * early) / n)}% = <em>${diff > 0 ? "+" : ""}${decimal(diff)} ${tr("pts")}</em></b></div>
+  return `<div class="pairHead"><strong>${name}</strong>${edit ? `<span class="was">${gapLabel(10)} → ${gapLabel(diff)}</span>` : ""}<b>${percent(late / m)} − ${percent(early / n)} = <em>${gapLabel(diff)}</em></b></div>
  <div class="slotGrid">${slotColumn("early", early, n, a)}${slotColumn("late", late, m, b)}</div>`;
 }
 function counterfactual() {
@@ -72,7 +72,7 @@ function simulate() {
   show(
     tr("terminalSimulation"),
     tr("shuffleVacancies"),
-    `<p>${tr("simQuestion")}</p><div class="monitor"><div class="label">${tr("actualGap")}</div>${depotRows.map(([name]) => `<div class="pairHead"><strong>${name}</strong><b>+10 ${tr("pts")}</b></div>`).join("")}</div>
+    `<p>${tr("simQuestion")}</p><div class="monitor"><div class="label">${tr("actualGap")}</div>${depotRows.map(([name]) => `<div class="pairHead"><strong>${name}</strong><b>${gapLabel(10)}</b></div>`).join("")}</div>
  <h3 id="guessPrompt">${tr("guessPrompt")}</h3>
  <p id="guessQuestion">${tr("predict")}</p>
  <p id="guessAction" class="question">${tr("chooseRange")}</p>
@@ -139,10 +139,10 @@ function draw(count) {
       ? `${tr("totalShuffles")} ${memo.matches} / ${memo.shuffles} · `
       : "";
   $("#tally").innerHTML =
-    `<strong>${total}${decimal(rate)}%</strong>${tr("matches")}<div class="track"><i style="width:${rate}%"></i></div>`;
+    `<strong>${total}${percent(memo.matches / memo.shuffles)}</strong>${tr("matches")}<div class="track"><i style="width:${rate}%"></i></div>`;
   $("#draw").innerHTML =
     `<div class="monitor"><div class="label">${tr("lastDraw")} · #${memo.shuffles}</div>
-   <p>${tr("meanGap")} <b>${gap.points > 0 ? "+" : ""}${decimal(gap.points)} ${tr("pts")}</b> · ${tr(gap.match ? "gapCounted" : "gapBelow")}</p>
+   <p>${tr("meanGap")} <b>${gapLabel(gap.points)}</b> · ${tr(gap.match ? "gapCounted" : "gapBelow")}</p>
    ${slotKey()}${groups.map((row) => slotRows(row)).join("")}<small>${tr("lateGap")}</small></div>`;
   updateScrollCue();
 }

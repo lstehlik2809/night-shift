@@ -45,6 +45,15 @@ let lang,
   invite;
 const tr = (key) => messages[lang][key] ?? messages.en[key];
 
+// Pass a proportion to percent(), a signed difference on the 0–100 scale to gapLabel().
+const percent = (ratio) =>
+  ratio.toLocaleString(lang, {
+    style: "percent",
+    maximumFractionDigits: 1,
+  });
+const gapLabel = (points) =>
+  (points > 0 ? "+" : "") + decimal(points) + " " + tr("pts");
+
 function loadText() {
   instincts = {
     yes: tr("fundTheBonus"),
@@ -469,7 +478,7 @@ function room() {
       : "") +
     (solved("crt") ? '<span aria-hidden="true" class="crtLight"></span>' : "") +
     (solved("board")
-      ? '<span aria-hidden="true" class="boardTag">20% / 10%</span>'
+      ? `<span aria-hidden="true" class="boardTag">${percent(0.2)} / ${percent(0.1)}</span>`
       : "") +
     (count
       ? '<span aria-hidden="true" class="signal ' +
@@ -747,6 +756,9 @@ function win(k) {
           "</summary>" +
           tr("mixNotice") +
           "</details>" +
+          '<p class="tryMore">' +
+          tr("tryMore") +
+          "</p>" +
           btn("counterfactual", tr("whatIf")) +
           btn("simulate", icon("crt") + " " + tr("shuffleVacancies")) +
           "</div>"
@@ -907,9 +919,10 @@ function dial(key, label, points = false) {
   );
 }
 const valueLabel = (k, points) =>
-  (points && memo[k] > 0 ? "+" : "") +
-  (memo[k] || 0) +
-  (points ? " " + tr("pts") : "");
+  points ? gapLabel(memo[k] || 0) : String(memo[k] || 0);
+function slotRate(open, total) {
+  return `<td>${open}/${total} <span class="rate">${percent(open / total)}</span></td>`;
+}
 function table(by, recap = false) {
   const total = [tr("all"), 10, 40, 10, 40];
   const rows = recap ? [total, ...depotRows] : by ? depotRows : [total];
@@ -926,21 +939,7 @@ function table(by, recap = false) {
     rows
       .map(
         ([depot, a, b, c, d]) =>
-          "<tr><th>" +
-          depot +
-          "</th><td>" +
-          a +
-          "/" +
-          b +
-          " · " +
-          (100 * a) / b +
-          "%</td><td>" +
-          c +
-          "/" +
-          d +
-          " · " +
-          (100 * c) / d +
-          "%</td></tr>",
+          `<tr><th>${depot}</th>${slotRate(a, b)}${slotRate(c, d)}</tr>`,
       )
       .join("") +
     "</tbody></table>"
@@ -973,7 +972,7 @@ function puzzle(k, review = false) {
     title = tr("whichCrewTookTheBiggerHit");
     body =
       '<div class="paper"><div class="label">' +
-      tr("trackCrewsLastMonth") +
+      tr("trackCrewsThisMonth") +
       "</div><table><tr><th>" +
       tr("crew") +
       "</th><th>" +
@@ -1059,6 +1058,8 @@ function puzzle(k, review = false) {
       btn("split", tr("byDepot"), "chip") +
       '</div><div id="screen"></div><div id="gaps" hidden><p>' +
       tr("howManyPercentagePointsHigherOr") +
+      '</p><p class="unitExample">' +
+      tr("pointExample") +
       "</p>" +
       (review ? "" : instruction("setGaps")) +
       dial("harbor", "Harbor", true) +
@@ -1335,7 +1336,9 @@ function togglePin(k) {
   $("#warning").textContent = "";
   $("#pair").innerHTML = laidOut();
   if ($("#editor")) $("#editor").hidden = state.pins.length !== 2;
-  $("#pair").scrollIntoView({ block: "nearest" });
+  $("#pair").scrollIntoView({
+    block: $("#editor") && state.pins.length === 2 ? "start" : "nearest",
+  });
   updateScrollCue();
 }
 

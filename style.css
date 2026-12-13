@@ -2930,3 +2930,40 @@ summary {
   padding: 8px 4px;
   font-size: clamp(0.82rem, 3.8vw, 1rem);
 }
+
+.rate {
+  white-space: nowrap;
+}
+.rate::before {
+  content: " · ";
+}
+.unitExample {
+  padding: 8px 12px;
+  background: #102831;
+  border-left: 3px solid var(--gold);
+}
+.tryMore {
+  width: 100%;
+  margin: 0;
+}
+@media screen and (max-width: 480px) {
+  .rate {
+    display: block;
+    font-weight: 700;
+  }
+  .rate::before {
+    content: none;
+  }
+  .dial output {
+    white-space: nowrap;
+    min-width: 4.8em;
+  }
+}
+#pair {
+  scroll-margin-top: 85px;
+}
+@media screen and (max-width: 360px) {
+  .recordRack .pin svg {
+    display: none;
+  }
+}

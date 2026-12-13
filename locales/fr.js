@@ -13,11 +13,11 @@ messages.fr = {
   declineTheBonus: "Refuser la prime",
   iNeedEvidence: "Il me faut des preuves",
   rosterBoard: "Tableau de service",
-  theBiggerCrew: "Une équipe plus nombreuse",
+  theBiggerCrew: "La proportion est plus élevée le jour",
   thisMonth4Of20Day:
-    "Ce mois-ci, 4 personnes sur 20 (20 %) ont quitté l’équipe de jour et 8 sur 80 (10 %) celle de nuit. Un mois ne suffit pas pour savoir si c’est habituel.",
+    "Le jour a perdu 4 personnes sur 20 (20 %), la nuit 8 sur 80 (10 %). Le nombre indique combien de postes couvrir, le taux permet de comparer les équipes. Le planning seul ne dit pas qui a démissionné.",
   eightNightPostsAreOpenFour:
-    "Huit postes à pourvoir de nuit. Quatre départs de l’équipe de jour.",
+    "L’équipe de jour a perdu 4 personnes sur 20, celle de nuit 8 sur 80.",
   wouldTheSameNumberOfMissing:
     "Le même nombre de départs pèse-t-il autant dans une équipe de vingt que dans une équipe de quatre-vingts ?",
   divideMissingNamesByThatCrew:
@@ -48,16 +48,16 @@ messages.fr = {
   enter60TheOther12Could:
     "Entrez 60. Les 12 autres pouvaient répondre, même si seules 10 l’ont fait.",
   dispatchTerminal: "Terminal de régulation",
-  twoIdenticalTotals: "Deux totaux identiques",
+  twoIdenticalTotals: "Ce que cachent les totaux",
   bothNoticeGroupsHad25Unfilled:
-    "Avec les deux délais, 25 % des renforts manquaient. Dans chaque dépôt, le taux était inférieur de 10 points en cas d’annonce anticipée. Sur dix postes, un seul peut effacer cet écart. La disponibilité du personnel pourrait aussi l’expliquer.",
+    "Au total, 25 % des postes sont restés vacants dans chaque groupe. Dans chaque dépôt, le taux était pourtant supérieur de 10 points de pourcentage en cas d’annonce tardive. Les responsables publiaient peut-être plus tôt quand ils avaient déjà trouvé un remplaçant.",
   theGapInsideEachDepotWas:
-    "Écart de 10 points dans chaque dépôt. Cause inconnue.",
+    "Écart de 10 points de pourcentage par dépôt. Cause inconnue.",
   whatSBehindTheTwoTotals: "Que cachent les deux totaux ? Changez de vue.",
   subtractEarlyFromLateIfEarly:
-    "Soustrayez le taux anticipé du taux tardif. De 10 % à 20 %, l’écart est de +10 points.",
+    "Soustrayez le taux anticipé du taux tardif. De 10 % à 20 %, l’écart est de +10 points de pourcentage.",
   chooseByDepotAndSetBoth:
-    "Choisissez Par dépôt et réglez les deux écarts sur +10.",
+    "Choisissez Par dépôt et réglez les deux écarts sur +10 pp.",
   correctTheBoard: "Corriger le tableau",
   answerJo: "Répondre à Jo",
   close: "Fermer",
@@ -85,7 +85,7 @@ messages.fr = {
   iCircledTheEightOnThe:
     "J’ai entouré le huit. Huit départs de l’équipe de nuit en un mois, deux fois plus que de jour. Il me manque huit personnes pour lundi soir. Faut-il consacrer le budget à une prime pour éviter les démissions ?",
   youReThePeopleAnalyticsPartner:
-    "Vous êtes de garde pour l’équipe People Analytics. L’accès au quai est verrouillé. Pour sortir, déposez votre rapport de relève à la porte.",
+    "Vous êtes de garde aux People Analytics. Vérifiez le brouillon de Jo à l’aide de quatre indices dans le bureau. Déposez le rapport à la grille, puis conseillez Jo sur les renforts de lundi et la prime. L’horloge avance à chaque indice résolu.",
   whatSYourFirstInstinct: "Votre première intuition ?",
   thisStaysInYourNotebookJo:
     "Choisissez une réponse pour commencer l’enquête. Elle reste dans votre carnet. Vous conseillerez Jo plus tard.",
@@ -169,14 +169,14 @@ messages.fr = {
   late: "Tard",
   all: "Total",
   whichCrewTookTheBiggerHit: "Quelle équipe a le plus perdu ?",
-  trackCrewsLastMonth: "Équipes de voie • Mois dernier",
+  trackCrewsThisMonth: "Équipes de voie • Ce mois-ci",
   crew: "Équipe",
   atStart: "Début",
   missing: "Départs",
   day: "Jour",
   night: "Nuit",
   joCircledTheEightIfEach:
-    "Jo a entouré le huit. Si les deux équipes avaient démarré à 100 personnes chacune, combien de noms auraient disparu de chaque planning au rythme du mois dernier ?",
+    "Jo voit deux fois plus de noms manquants la nuit. Mais l’équipe de nuit était plus grande. À taux de départ égal à celui observé dans chaque équipe, combien de personnes manqueraient sur 100 ?",
   someoneFiledThisTwice: "Un document en double.",
   everyMissingNightWorkerEitherMoved:
     "Chaque personne manquante a changé de poste chez Northline ou démissionné. Le service paie confirme que toutes les mutations effectives sont ici.",
@@ -185,18 +185,18 @@ messages.fr = {
   void: "Annulé",
   copy: "Copie",
   theseEightBadgesLeftNightsMark:
-    "Ces huit badges ont quitté l’équipe de nuit. Cochez ceux des personnes qui ont <b>quitté Northline</b>.",
+    "Comparez ces huit numéros de badge aux mutations valides ci-dessus. Sélectionnez les personnes qui <b>ont quitté Northline</b>.",
   label90AreHappyWithScheduling: "« 90 % sont satisfaits des horaires. »",
   tenRepliesNinePositiveTheSurvey:
-    "Dix réponses, neuf positives. L’enquête visait les 72 personnes encore de nuit. Deux numéros sont griffonnés sur le combiné.",
+    "Jo s’appuie sur une enquête sur les horaires auprès des 72 personnes restées de nuit. Dix ont répondu à la borne, dont neuf étaient satisfaites. Tout le monde avait-il accès à la borne ?",
   howManyOfThe72Had: "Sur les 72, combien n’ont jamais pu répondre ?",
   noticeMakesNoDifference: "« Le délai ne change rien. »",
   harborSentThisVerdictWithLast:
-    "L’exploitation a tiré cette conclusion des 80 remplacements du mois dernier à Harbor et Hill. « Tôt » signifie au moins une semaine à l’avance. « Tard », moins. Vous validez ?",
+    "Publier plus tôt aiderait-il Jo à trouver des remplaçants ? Ici, 80 désigne les postes à couvrir le mois dernier. Une annonce anticipée paraît au moins une semaine avant le service, une annonce tardive moins d’une semaine avant.",
   allSlots: "Ensemble",
   byDepot: "Par dépôt",
   howManyPercentagePointsHigherOr:
-    "Avec une annonce tardive, de combien de points le taux de postes vacants était-il plus élevé (+) ou plus bas (−) qu’avec une annonce anticipée ?",
+    "Comparez les taux de postes vacants. Un écart positif indique un taux plus élevé en cas d’annonce tardive.",
   reviewClue: "Relecture",
   investigation: "Enquête",
   fileFinding: "Consigner",
@@ -216,11 +216,11 @@ messages.fr = {
     "Quel taux est le plus élevé sur chaque ligne ? Un écart positif indique plus de postes vacants en cas d’annonce tardive.",
   terminalSimulation: "Terminal / Simulation",
   shuffleModel:
-    "Supposons que le délai soit sans effet et que chaque poste d’un dépôt ait la même chance de rester vacant. Le nombre de postes annoncés tôt et celui des postes annoncés tard restent fixes, tout comme le nombre de postes vacants par dépôt (7 à Harbor, 13 à Hill). Soustrayez le taux précoce du taux tardif dans chaque dépôt, puis faites la moyenne. +20 et −20 s’annulent. +10 et −10 comptent tous deux.",
+    "Supposons que le délai soit sans effet et que chaque poste d’un dépôt ait la même chance de rester vacant. Le nombre de postes annoncés tôt et celui des postes annoncés tard restent fixes, tout comme le nombre de postes vacants par dépôt (7 à Harbor, 13 à Hill). Soustrayez le taux précoce du taux tardif dans chaque dépôt, puis faites la moyenne. +20 pp et −20 pp s’annulent. +10 pp et −10 pp comptent tous deux.",
   shuffleAgain: "1 tirage de plus",
   run100More: "100 tirages de plus",
   shuffleInterpretation:
-    "Un tel écart est fréquent dans ces tirages. Le pourcentage indique à quelle fréquence le tirage le produit. Il ne donne pas la probabilité que le délai soit sans effet.",
+    "Dans la simulation, le délai ne joue aucun rôle. Pourtant, le hasard produit souvent un tel écart. Le pourcentage indique à quelle fréquence. On ignore encore si publier plus tôt aide en pratique.",
   returnToTerminal: "Retour au terminal",
   waitingForDispatch: "En attente de connexion",
   theGateOpensWhenTheHandover:
@@ -231,7 +231,7 @@ messages.fr = {
   label8NightGaps8Quit00: "8 postes · 8 démissions · 00 sans accès",
   fileThisAndYouLlMake: "« Envoyez ça et vous aurez votre train. »",
   useYourRecordsOrFileThe:
-    "Utilisez vos chiffres ou le brouillon. Les deux derniers chiffres indiquent combien de personnes n’avaient pas accès à la borne.",
+    "Utilisez vos notes ou envoyez le brouillon de Jo. Pour la nuit, indiquez les postes à couvrir, puis les démissions et enfin le nombre de personnes sans accès à la borne (deux chiffres).",
   nightGaps: "À pourvoir",
   quit: "Démissions",
   excluded: "Sans accès",
@@ -346,7 +346,7 @@ messages.fr = {
   allEightOpeningsCheckTheRelief:
     "Huit. Vérifions les qualifications et les temps de repos des remplaçants.",
   canIPutTenPointsFewer:
-    "Indépendamment de la note, peut-on utiliser les dix points d’écart dans chaque dépôt pour les prévisions du mois prochain ?",
+    "Peut-on prévoir un écart de dix points de pourcentage dans chaque dépôt le mois prochain ?",
   noOneSlotInTenCan:
     "Non. Un seul poste sur dix peut effacer cet écart. Comparons davantage de services dans des conditions équitables.",
   pickTwoEntriesFirst: "Sélectionnez d’abord deux éléments.",
@@ -428,7 +428,7 @@ messages.fr = {
   fullScreenIsUnavailableHere: "Plein écran indisponible ici.",
   exitFullScreen: "Quitter le plein écran",
   fullScreen: "Plein écran",
-  pts: "pts",
+  pts: "pp",
   langGuide: "Langue du jeu",
   quote: "« {line} »",
   facilitatorGuide: "Guide d’animation",
@@ -441,7 +441,7 @@ messages.fr = {
     "Comparez le brouillon à vos notes. Quels chiffres valideriez-vous ? Donnez 30 secondes à une personne pour défendre un plan avec deux éléments du carnet. La personne qui représente l’équipe peut soulever une objection.",
   afterPlay:
     "Comparez le premier vote à la décision finale. Qu’est-ce qui a changé votre avis ? Ouvrez le bilan pour l’imprimer ou en faire un PDF. Choisissez un indicateur utilisé au travail. Qui le vérifiera et quand ? Évitez les données personnelles dans la discussion.",
-  morning: "Rapport du matin de Jo",
+  morning: "Brouillon du rapport de Jo",
   draft: "Brouillon",
   claimLoss: "8 démissions de nuit. Deux fois plus que de jour.",
   rosterOnly:
@@ -450,7 +450,7 @@ messages.fr = {
   claimSurvey: "90 % de l’équipe aime ses horaires.",
   trueSurvey: "9 avis positifs sur 10. 60 personnes sur 72 sans accès.",
   trueNotice:
-    "Dans chaque dépôt, 10 points de plus de postes vacants en cas d’annonce tardive. Cause inconnue.",
+    "Dans chaque dépôt, le taux de postes vacants était supérieur de 10 points de pourcentage en cas d’annonce tardive. La cause reste inconnue.",
   nightHint:
     "Le jour est juste. La nuit, 8 noms sur 80 ont disparu. Combien sur 100 ?",
   sortSlips: "Barrez les fiches à écarter. Touchez à nouveau pour annuler.",
@@ -477,7 +477,7 @@ messages.fr = {
   totalShuffles: "Total",
   yourGuess: "Votre estimation",
   matches:
-    "Tirages avec un écart moyen d’au moins 10 points dans un sens ou dans l’autre",
+    "Tirages avec un écart moyen d’au moins 10 points de pourcentage dans un sens ou dans l’autre",
   amendBoard: "Vérifiez le tableau de Jo avant de modifier le rapport.",
   amendPhone: "Répondez à Jo avant de modifier le rapport.",
   amendMore: "Pour modifier le rapport, vérifiez les autres documents.",
@@ -538,7 +538,8 @@ messages.fr = {
   onDesk:
     "Touchez deux pièces pour les comparer. Touchez à nouveau pour en ranger une.",
   deskLocked: "Examinez deux objets du bureau pour comparer les pièces.",
-  deskSend: "Jo présentera ces deux pièces au service financier.",
+  deskSend:
+    "Choisissez deux pièces pour justifier votre plan. Touchez à nouveau pour en retirer une. Choisissez ensuite une phrase pour le rapport aux Finances.",
   pairRoster:
     "Cinq travaillent encore ici. Huit postes restent à couvrir. Quel problème une prime de fidélité réglerait-elle ?",
   pairSurvey:
@@ -583,9 +584,9 @@ messages.fr = {
   keyVacant: "Vacant",
   keyFilled: "Pourvu",
   smallShift:
-    "Un poste sur dix déplace le taux de 10 points. L’écart disparaît.",
+    "Un poste sur dix déplace le taux de 10 points de pourcentage. L’écart disparaît.",
   bigShift:
-    "Un poste sur trente ne change le taux que de 3,3 points. L’écart persiste.",
+    "Un poste sur trente modifie le taux d’environ 3,3 points de pourcentage. L’écart persiste.",
   simQuestion:
     "Le hasard pourrait-il produire un tel écart ? Nous allons répartir au hasard 7 postes vacants à Harbor et 13 à Hill parmi les 40 postes de chaque dépôt.",
   modelDetails: "Principe du tirage",
@@ -609,12 +610,12 @@ messages.fr = {
   editLine:
     "Jo joint son rapport du matin à chaque plan pour les Finances. Choisissez une phrase sur le délai pour la ligne 3.",
   claimCause:
-    "Un préavis d’une semaine réduit les postes vacants de dix points.",
+    "Un préavis d’une semaine réduit le taux de postes vacants de dix points de pourcentage.",
   claimZero: "Les deux totaux sont à 25 %. Prévenir plus tôt ne change rien.",
   reviewCause:
     "Les Finances demandent si les plannings sont publiés plus tôt quand l’effectif est déjà assuré.",
   reviewZero:
-    "Les Finances demandent où est passé l’écart de dix points dans chaque dépôt. Les totaux peuvent le masquer.",
+    "Les Finances demandent où est passé l’écart de dix points de pourcentage dans chaque dépôt. Les totaux peuvent le masquer.",
   revise: "Modifier la note",
   onFile: "Transmis aux Finances",
   estimateHelp:
@@ -627,9 +628,14 @@ messages.fr = {
     "Appelez les deux postes, puis saisissez le nombre de personnes ci-dessous.",
   compareDepots:
     "Passez à la vue « Par dépôt » pour vérifier cette affirmation.",
-  setGaps: "Réglez l’écart de chaque dépôt avec + et −.",
+  setGaps:
+    "Réglez les deux écarts avec + et −. Calculez « tardif moins anticipé ».",
   choosePlan: "Choisissez un plan à examiner",
   confirmRequest: "Vous ne pouvez demander qu’une pièce. Confirmer ce choix ?",
+  pointExample:
+    "L’écart se mesure en points de pourcentage (pp). Par exemple, 15 % − 10 % = 5 pp.",
+  tryMore:
+    "Tests facultatifs · Que devient l’écart si un poste change ou si le hasard répartit les postes vacants ?",
   confidence:
     "Quelle est la probabilité qu’au moins cinq des huit personnes aient quitté le service de nuit surtout à cause du salaire trop bas ?",
   confidenceShort: "Salaire comme motif principal",
@@ -651,7 +657,7 @@ messages.fr = {
   recapStart: "Votre première intuition",
   recapBoard: "Quelle équipe a perdu la plus grande part de son effectif ?",
   recapRates:
-    "Pour organiser les remplacements, Jo a besoin des nombres. Pour comparer, elle utilise les taux. Ce mois-ci le taux de jour est le double, mais une seule personne le fait varier de cinq points. Vérifiez plusieurs mois avant de conclure.",
+    "Pour organiser les remplacements, Jo utilise les nombres. Pour comparer, elle utilise les taux. Le taux de jour était double. Un seul départ de plus le ferait grimper de cinq points de pourcentage. Vérifiez plusieurs mois avant de conclure.",
   recapPilot: "Vous avez aussi financé un test de publication anticipée.",
   recapFiles: "Combien ont vraiment quitté Northline ?",
   recapClean:
@@ -673,7 +679,7 @@ messages.fr = {
   recapSlots:
     "Le service a suivi 80 postes de remplacement. On compte ici des postes. Ces chiffres renseignent sur la difficulté à les pourvoir, sans expliquer le départ d’une personne. Une annonce précoce donne au moins une semaine de préavis.",
   recapCause:
-    "Dans chaque dépôt, les annonces tardives avaient dix points de vacance en plus. Mais un responsable qui a déjà son équipe peut publier plus tôt. Et un seul poste sur dix suffit à effacer l’écart. Testez le préavis avant de promettre ce gain.",
+    "Dans les deux dépôts, le taux de postes vacants était supérieur de dix points de pourcentage en cas d’annonce tardive. Une équipe déjà au complet peut publier plus tôt. Un poste sur dix suffit à effacer l’écart. Testez le préavis avant de promettre un gain.",
   recapSim:
     "Modifiez un poste pour voir le rôle de la taille du groupe. Puis redistribuez les postes vacants. À quelle fréquence l’écart moyen est-il au moins aussi grand, dans un sens ou dans l’autre ?",
   recapBelief: "Que savait-on du rôle du salaire ?",
