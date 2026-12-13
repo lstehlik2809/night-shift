@@ -92,8 +92,23 @@ with sync_playwright() as pw:
     assert page.evaluate("!sound && !audio")
     click("sound")
     page.wait_for_function("sound && audio.state === 'running'")
+    # Headless tabs do not consistently change visibility when focus moves.
+    def visibility(hidden):
+        page.evaluate("""hidden => {
+            Object.defineProperty(document, 'hidden', {value: hidden, configurable: true});
+            document.dispatchEvent(new Event('visibilitychange'));
+        }""", hidden)
+
+    visibility(True)
+    page.wait_for_function("sound && audio.state === 'suspended'")
+    visibility(False)
+    page.wait_for_function("sound && audio.state === 'running'")
     click("sound")
     page.wait_for_function("!sound && audio.state === 'suspended'")
+    visibility(True)
+    visibility(False)
+    assert page.evaluate("!sound && audio.state === 'suspended'")
+    page.evaluate("delete document.hidden")
     screen(390, 844)
     click("how", "close", "share", "copy")
     expect(page.locator("#feedback")).to_have_text("Game link copied.")
