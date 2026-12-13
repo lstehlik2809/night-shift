@@ -96,6 +96,7 @@ with sync_playwright() as pw:
                 play("simback", "simulate")
             play("predict-"+str(i))
             assert page.evaluate("memo.shuffles") == 100
+            assert "55" in page.locator(".sim .explore p").text_content()
             assert page.locator("#guessValue").text_content() == choice
             first = page.locator("#firstResult").text_content()
             assert first == page.evaluate("outOf100(memo.matches)")
@@ -144,6 +145,16 @@ with sync_playwright() as pw:
         assert page.evaluate("panel.innerText.includes(tr('recapDown'))")
         assert page.evaluate("panel.innerText.includes(tr('recapLeavers'))")
         assert page.locator(".chapter tbody tr").count() == 3
+        assert page.locator(".chapter .explore").count() == 10
+        assert page.evaluate("""() => {
+            const links = [...panel.querySelectorAll('.explore a')];
+            for (const note of panel.querySelectorAll('.explore')) note.open = true;
+            return links.length === 10 && new Set(links.map(a => a.href)).size === 10 &&
+                links.every(a => a.protocol === 'https:' && a.target === '_blank' &&
+                    a.relList.contains('noopener') && a.relList.contains('noreferrer') &&
+                    a.innerText.includes(tr('readSource'))) &&
+                !panel.innerText.includes('undefined') && panel.scrollWidth <= panel.clientWidth + 1;
+        }""")
         play("counterfactual", "simback")
         assert page.locator(".replay button").first.evaluate("button => button === document.activeElement")
         play("close", "decide")

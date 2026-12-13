@@ -627,6 +627,40 @@ messages.en = {
     "Measure the gap in percentage points (pp). For example, 15% − 10% = 5 pp.",
   tryMore:
     "Optional experiments · Could one shift or a random shuffle change the story?",
+  readSource: "In English · opens in a new tab",
+  rateTitle: "Percent or percentage points?",
+  rateNote:
+    "Day lost 20% of its crew and Night lost 10%. Subtract to get the gap of 10 percentage points. Divide to see that Day lost twice the share. Always say which crew you’re using as the starting point.",
+  qualityTitle: "When can you trust a missing record?",
+  qualityNote:
+    "Here every departure was either a transfer or a resignation, and every transfer was recorded. That’s why you could classify the remaining three. If one depot sent its records late, those three would still need checking.",
+  surveyTitle: "Whose voices are missing?",
+  surveyNote:
+    "Longer kiosk hours could reach the 60 who had no access. A reminder could reach the two who had access but didn’t reply. Neither change reaches people who left. Offer them a private way to talk and report themes without identifying anyone.",
+  mixTitle: "What if both depots had equal weight?",
+  mixNote:
+    "Give each depot half the weight for both schedules. Early averages 20% (10% and 30%), late 30% (20% and 40%). Now the gap is visible. This is related to Simpson’s paradox. Here the mix hides the difference. In other cases it can reverse it.",
+  shuffleTitle: "What does the p-value tell Jo?",
+  shuffleNote:
+    "Assume notice has no effect and vacancies are random within each depot. About 55 in 100 shuffles then produce an average gap of at least 10 percentage points in either direction. Your runs vary. They estimate a two-sided p-value. That 55% is not the probability that notice has no effect.",
+  beliefTitle: "What would change your mind?",
+  beliefNote:
+    "Imagine five people independently said they left mainly because of pay. That would be much easier to explain if Jo were right. You’d have a reason to raise your estimate. The percentages here express your judgment. The game has no formula for people’s motives.",
+  choiceTitle: "Which record is worth requesting?",
+  choiceNote:
+    "Before spending the fund, name one answer that would change your plan. If you’re counting on volunteers, check overtime for signs of fatigue. If you’re weighing a bonus, ask people who left about their reasons. Each file helps with a different decision.",
+  reportTitle: "How do you explain uncertainty?",
+  reportNote:
+    "Give Finance three things they can use. Say what happened, what else could explain it and how to check. A higher share of slots stayed open with late notice in each depot. Managers might post early when cover is already lined up. A trial could separate those explanations.",
+  outcomeTitle: "How could Jo test the effect?",
+  outcomeNote:
+    "A good month can follow a risky decision. To test earlier notice, randomly choose which comparable teams in each depot try it first. Compare their vacancy rates with teams on the usual schedule over the same weeks. Track overtime too. A small trial can reveal practical problems even when the effect is still uncertain.",
+  testTitle: "How does shuffling estimate a p-value?",
+  testNote:
+    "Suppose notice has no effect. Shuffle the vacancies within each depot. The fraction of runs where the average gap is at least as large as the real one in either direction estimates the two-sided p-value. If gaps like this are common, the gap alone gives Jo little reason to promise a gain.",
+  biasTitle: "Was it a good decision or a lucky break?",
+  biasNote:
+    "Suppose eight volunteers turned up at the last minute. Would that make it wise to count on them every Monday? Judging the plan only by what happened is called outcome bias. Ask what backup Jo had if nobody came.",
   confidence:
     "How likely is it that low pay was the main reason at least five of the eight left nights?",
   confidenceShort: "Low pay as the main reason",

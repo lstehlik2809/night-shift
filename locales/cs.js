@@ -623,6 +623,40 @@ messages.cs = {
     "Rozdíl měříme v procentních bodech (p. b.). Například 15 % − 10 % = 5 p. b.",
   tryMore:
     "Nepovinné pokusy · Co s rozdílem udělá změna jedné směny nebo náhodné rozdělení míst?",
+  readSource: "Anglicky · otevře se na nové kartě",
+  rateTitle: "Procenta, nebo procentní body?",
+  rateNote:
+    "Z denní směny odešlo 20 % lidí, z noční 10 %. Odečtením zjistíš rozdíl 10 procentních bodů. Vydělením zjistíš, že na denní byl podíl odchodů dvakrát vyšší. Vždy řekni, s čím srovnáváš.",
+  qualityTitle: "Kdy se dá věřit tomu, co v datech chybí?",
+  qualityNote:
+    "Ve hře existují jen dvě možnosti, přesun a výpověď. Seznam přesunů je úplný. Jen díky tomu můžeš zbývající tři lidi zařadit mezi výpovědi. Kdyby jedno depo poslalo doklady pozdě, musely by se tyto případy ještě ověřit.",
+  surveyTitle: "Čí hlas v průzkumu chybí?",
+  surveyNote:
+    "Delší provoz kiosku by pomohl 60 lidem bez přístupu. Připomínka by mohla oslovit ty dva, kteří měli přístup, ale neodpověděli. Ani jedno nepomůže lidem, kteří už odešli. Těm nabídni důvěrný rozhovor a shrň témata tak, aby nikoho nešlo poznat.",
+  mixTitle: "Co kdyby měla obě depa stejnou váhu?",
+  mixNote:
+    "Dej každému depu stejnou váhu. U včasného vypsání je průměr 20 % (z 10 % a 30 %), u pozdního 30 % (z 20 % a 40 %). Rozdíl je vidět. Je to příbuzné Simpsonovu paradoxu. Tady složení skupin rozdíl skrylo, jindy může pořadí i obrátit.",
+  shuffleTitle: "Co řekne Jo p-hodnota?",
+  shuffleNote:
+    "Předpokládejme, že předstih nemá vliv a volná místa se uvnitř depa rozdělí náhodně. Asi v 55 ze 100 pokusů pak vyjde průměrný rozdíl aspoň 10 procentních bodů jedním či druhým směrem. Tvůj výsledek může kolísat. Odhaduješ tak oboustrannou p-hodnotu. Těch 55 % neudává pravděpodobnost, že předstih nemá vliv.",
+  beliefTitle: "Co by změnilo tvůj odhad?",
+  beliefNote:
+    "Představ si, že by pět lidí nezávisle na sobě označilo mzdu za hlavní důvod odchodu. Takové odpovědi bys čekal spíš v případě, že má Jo pravdu. Byl by to důvod zvýšit odhad. Procenta tady vyjadřují tvůj úsudek. Hra motivy lidí nevypočítává.",
+  choiceTitle: "Který podklad má cenu vyžádat?",
+  choiceNote:
+    "Než utratíš peníze, zkus pojmenovat odpověď, která by změnila tvůj plán. Spoléháš na dobrovolníky? Přesčasy napoví, komu hrozí únava. Zvažuješ příplatek? Zeptej se lidí, proč odešli. Každý podklad pomáhá s jiným rozhodnutím.",
+  reportTitle: "Jak mluvit o nejistotě?",
+  reportNote:
+    "Financím pomůžou tři věci. Co víme, co dalšího by to mohlo vysvětlit a jak to ověříme. V každém depu byl při pozdním vypsání vyšší podíl volných míst. Vedoucí ale možná vypisovali směny dřív, když už měli záskok jistý. Tyto možnosti pomůže rozlišit test.",
+  outcomeTitle: "Jak by Jo mohla ověřit účinek?",
+  outcomeNote:
+    "I po riskantním rozhodnutí může přijít dobrý měsíc. Při testu dřívějšího rozpisu by Jo mohla v každém depu vylosovat, které ze srovnatelných týmů začnou jako první. Ve stejných týdnech porovná podíl volných míst s týmy v běžném režimu. Sleduje i přesčasy. Malý test může odhalit praktické potíže, i když účinek zůstane nejistý.",
+  testTitle: "Jak se z losování odhadne p-hodnota?",
+  testNote:
+    "Představ si, že předstih nemá vliv. Promíchej volná místa uvnitř každého depa. V kolika pokusech vyjde průměrný rozdíl aspoň tak velký jako ve skutečnosti, ať už jedním, nebo druhým směrem? Podíl takových pokusů je odhadem oboustranné p-hodnoty. Pokud je takový rozdíl běžný, sám o sobě je slabým důvodem slibovat zlepšení.",
+  biasTitle: "Dobré rozhodnutí, nebo štěstí?",
+  biasNote:
+    "Představ si, že se na poslední chvíli přihlásilo osm dobrovolníků. Bylo by rozumné na to spoléhat každé pondělí? Když plán hodnotíme jen podle výsledku, může nás zmást štěstí i smůla. Ptej se, jakou měla Jo zálohu, kdyby nikdo nepřišel.",
   confidence:
     "Jaká je podle tebe pravděpodobnost, že aspoň 5 z 8 lidí odešlo z nočních hlavně kvůli nízké mzdě?",
   confidenceShort: "Nízká mzda jako hlavní důvod",

@@ -22,6 +22,10 @@ The office, dialogue, fictional data, puzzles and code are original to this proj
 
 Everything runs in a static page. The browser saves your initial choice, solved puzzles, calls, hints, report status, selected evidence and ending under `northline.night.v3` when local storage is available. This includes any estimates, extra file, spending choices and signed wording. The extra experiments do not change the evidence. Language selection travels in the URL. The notebook keeps your findings even when you reopen the case after a hasty departure. The game has no analytics scripts, form submissions, model calls or backend. GitHub Pages receives ordinary requests for static files and [logs visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Sharing uses your device’s clipboard or share sheet. No answers travel in the link.
 
+The game generates rain, passing trains, soft key clicks and short tones locally with Web Audio after the player turns sound on. A separate noise sequence keeps the sound design independent of the vacancy simulation. Switching to another tab suspends audio.
+
+The debrief offers optional worked examples alongside the chapters the player reached. The game loads no content from the reading sites. Following a reference opens an external page with its own privacy policy in a separate tab or window. The link sends no referrer or case data.
+
 ## Facilitator notes with spoilers
 
 <details>

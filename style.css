@@ -2967,3 +2967,53 @@ summary {
     display: none;
   }
 }
+
+/* Optional reading stays beside its evidence. Printed reports keep the case itself. */
+.explore {
+  margin: 12px 0;
+  border-top: 1px dashed #47606a;
+  overflow-wrap: anywhere;
+}
+.explore summary {
+  font-weight: 600;
+  min-height: 44px;
+}
+.explore summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.explore[open] {
+  background: #102831;
+  padding: 0 12px 10px;
+}
+.explore p {
+  margin: 0 0 8px;
+}
+.explore a {
+  display: block;
+  color: var(--gold);
+  text-underline-offset: 3px;
+  padding: 6px 0;
+  line-height: 1.4;
+  font-size: 1rem;
+  text-decoration: none;
+}
+.explore a span[lang] {
+  text-decoration: underline;
+}
+.explore small {
+  display: block;
+  font-size: 0.9rem;
+  color: #c5d6d6;
+  margin-top: 4px;
+}
+@media print {
+  .explore {
+    display: none;
+  }
+}
+.explore a svg {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+}

@@ -1,6 +1,7 @@
 "use strict";
 const $ = (s) => document.querySelector(s);
 const glyphs = {
+  external: '<path d="M14 4h6v6m0-6-10 10M9 5H4v15h15v-5"/>',
   play: '<path fill="currentColor" stroke="none" d="M5 2h3v2h3v2h3v2h3v2h3v4h-3v2h-3v2h-3v2H8v2H5z"/>',
   sound: '<path d="M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8m3-11q7 7 0 14"/>',
   mute: '<path d="M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6"/>',
@@ -266,9 +267,6 @@ let state = fresh(),
   toastId,
   memo = {},
   pin = "",
-  audio,
-  ambient,
-  sound = false,
   syncRain = () => {};
 try {
   state = { ...state, ...JSON.parse(localStorage.getItem(storage)) };
@@ -282,45 +280,6 @@ function toast(t) {
   clearTimeout(toastId);
   $("#toast").textContent = t;
   toastId = setTimeout(() => ($("#toast").textContent = ""), 2900);
-}
-function tone(freq = 400, length = 0.07, delay = 0, volume = 0.04) {
-  if (!sound) return;
-  const o = audio.createOscillator(),
-    gain = audio.createGain(),
-    t = audio.currentTime + delay;
-  o.type = "triangle";
-  o.frequency.value = freq;
-  gain.gain.setValueAtTime(volume, t);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
-  o.connect(gain).connect(audio.destination);
-  o.start(t);
-  o.stop(t + length);
-}
-function toggleSound() {
-  if (!window.AudioContext) return toast(tr("soundUnavailableInThisBrowser"));
-  if (!audio) {
-    audio = new AudioContext();
-    const buf = audio.createBuffer(1, audio.sampleRate * 4, audio.sampleRate),
-      data = buf.getChannelData(0);
-    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-    const src = audio.createBufferSource(),
-      filter = audio.createBiquadFilter();
-    src.buffer = buf;
-    src.loop = true;
-    filter.type = "lowpass";
-    filter.frequency.value = 1300;
-    ambient = audio.createGain();
-    ambient.gain.value = 0.063;
-    src.connect(filter).connect(ambient).connect(audio.destination);
-    src.start();
-  }
-  sound = !sound;
-  if (sound) {
-    audio.resume();
-    tone(523, 0.5);
-    tone(659, 0.7, 0.15);
-  } else audio.suspend();
-  updateSound();
 }
 function updateSound() {
   const b = el("sound");
@@ -1779,7 +1738,7 @@ document.addEventListener("click", (e) => {
   if (!b) return;
   const a = b.dataset.do,
     [verb, keyName] = a.split("-");
-  if (a !== "sound" && verb !== "key") tone(290);
+  if (sound && a !== "sound" && verb !== "key") station.tap();
   if (actions[a]) return actions[a]();
   if (clues[a]) return puzzle(a);
   if (verb === "review") return puzzle(keyName, true);

@@ -1,5 +1,57 @@
 "use strict";
 
+// Only render references for the chapters this player reached.
+const reading = {
+  rate: [
+    "Maths Is Fun · Percentage Points",
+    "https://www.mathsisfun.com/percentage-points.html",
+  ],
+  quality: [
+    "GOV.UK · The Government Data Quality Framework",
+    "https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework",
+  ],
+  survey: [
+    "AAPOR · Best Practices for Survey Research",
+    "https://aapor.org/standards-and-ethics/best-practices/",
+  ],
+  mix: [
+    "Britannica · Simpson’s paradox",
+    "https://www.britannica.com/topic/Simpsons-paradox",
+  ],
+  test: [
+    "OpenIntro · Hypothesis testing with randomization",
+    "https://openintro-ims.netlify.app/foundations-randomization",
+  ],
+  belief: [
+    "3Blue1Brown · Bayes’ theorem",
+    "https://www.3blue1brown.com/lessons/bayes-theorem",
+  ],
+  choice: [
+    "Luděk Stehlík · From passive to active information acquisition",
+    "https://blog-about-people-analytics.netlify.app/posts/2026-08-28-passive-versus-active-information-acquisition/",
+  ],
+  report: [
+    "Analysis Function · Communicating quality, uncertainty and change",
+    "https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/",
+  ],
+  outcome: [
+    "J-PAL · Why Randomize?",
+    "https://www.povertyactionlab.org/why-randomize",
+  ],
+  bias: [
+    "The Decision Lab · Outcome bias",
+    "https://thedecisionlab.com/biases/outcome-bias",
+  ],
+};
+function explore(topic) {
+  const [label, url] = reading[topic];
+  return `<details class="explore">
+    <summary>${tr(topic + "Title")}</summary>
+    <p>${tr(topic + "Note")}</p>
+    <a href="${url}" target="_blank" rel="noopener noreferrer" hreflang="en"><span lang="en">${label}</span>&nbsp;${icon("external")}<small>${tr("readSource")}</small></a>
+  </details>`;
+}
+
 // Follow the business question even if the player visited the objects out of order.
 function chapter(symbol, label, title, body) {
   return `<section class="chapter"><div class="chapterLabel">${icon(symbol)}${label}</div><h3>${tr(title)}</h3>${body}</section>`;
@@ -26,7 +78,7 @@ function checkedRecords() {
        `<div><span>${tr(key)}</span><b>${lost}/${total} · ${percent(lost / total)}</b></div>`,
    )
    .join("")}</div>
- <p>${tr("recapRates")}</p>${ledger}`,
+ <p>${tr("recapRates")}</p>${ledger}${explore("rate")}`,
       )
     : "";
   const files = solved("files")
@@ -36,7 +88,7 @@ function checkedRecords() {
         "recapFiles",
         `
  <p>${tr("recapClean")}</p><p class="lesson">${tr("recapDefinition")}</p>
- ${!board ? ledger : ""}${sent.extra === "trend" ? extraNote(sent.extra) : ""}`,
+ ${!board ? ledger : ""}${sent.extra === "trend" ? extraNote(sent.extra) : ""}${explore("quality")}`,
       )
     : "";
   const reply = {
@@ -51,7 +103,7 @@ function checkedRecords() {
         "recapPhone",
         `
  <p>${tr("recapSample")}</p><p>${tr("recapMissing")}</p>
- ${reply ? `<p class="marginNote">${tr(reply)}</p>` : ""}`,
+ ${reply ? `<p class="marginNote">${tr(reply)}</p>` : ""}${explore("survey")}`,
       )
     : "";
   const terminal = solved("crt")
@@ -61,10 +113,10 @@ function checkedRecords() {
         "recapCrt",
         `
  <p>${tr("recapSlots")}</p>${table(true, true)}
- <p>${tr("recapMix")} ${tr("mixNotice")}</p><p class="lesson">${tr("recapCause")}</p>
+ <p>${tr("recapMix")} ${tr("mixNotice")}</p><p class="lesson">${tr("recapCause")}</p>${explore("mix")}
  ${sent.extra === "edits" ? extraNote(sent.extra) : ""}
  <div class="replay"><p>${tr("recapSim")}</p>
- ${btn("counterfactual", tr("whatIf"), "link")}${btn("simulate", tr("shuffleVacancies"), "link")}</div>`,
+ ${btn("counterfactual", tr("whatIf"), "link")}${btn("simulate", tr("shuffleVacancies"), "link")}</div>${explore("test")}`,
       )
     : "";
   return (archiveAtStart ? ledger : "") + board + files + phone + terminal;
@@ -93,7 +145,7 @@ function payHypothesis() {
  <p>${tr("recapReturn")}</p>${beliefReview(both ? tr("recapGiven") : undefined)}
  ${both ? `<p class="question">${tr(prompt)}</p>` : ""}
  ${["exits", "pay"].includes(extra) ? extraNote(extra) : ""}
- <p>${example ? tr(example) + " " : ""}${tr("recapBayes")}</p>`,
+ <p>${example ? tr(example) + " " : ""}${tr("recapBayes")}</p>${explore("belief")}`,
   );
 }
 
@@ -132,7 +184,7 @@ function recommendation() {
     "door",
     tr("finalCall"),
     "recapDecide",
-    budget + (remaining ? extraNote(extra) : "") + records,
+    budget + (remaining ? extraNote(extra) : "") + records + explore("choice"),
   );
 }
 function callReview() {
@@ -145,7 +197,7 @@ function callReview() {
     `
  ${state.privacyFollowUp ? `<p><b>Mara</b> · ${tr("quote").replace("{line}", tr("privacyEcho"))}</p>` : ""}
  <p><b>${who}</b> · ${tr("quote").replace("{line}", question)}</p>
- ${state.answered ? `<p><b>${tr("recapReply")}</b> · ${tr("quote").replace("{line}", answerText(answer, state.privacyFollowUp))}</p>` : `<p class="unanswered">${response()}</p>`}`,
+ ${state.answered ? `<p><b>${tr("recapReply")}</b> · ${tr("quote").replace("{line}", answerText(answer, state.privacyFollowUp))}</p>` : `<p class="unanswered">${response()}</p>`}${explore("report")}`,
   );
 }
 function outcomeReview() {
@@ -155,8 +207,8 @@ function outcomeReview() {
     tr("label30DaysLater"),
     "recapResult",
     `
- <p>${outcomeStory()}</p><p>${["volunteer", "relief"].includes(state.ending) ? tr("oneNightOnly") + " " : ""}${tr("recapOutcome")}</p>
- <p class="lesson"><b>${tr("recapNext")}</b> · ${signedAgainstEvidence() ? tr("auditLesson") : plan.lesson}</p>`,
+ <p>${outcomeStory()}</p><p>${["volunteer", "relief"].includes(state.ending) ? tr("oneNightOnly") + " " : ""}${tr("recapOutcome")}</p>${explore("bias")}
+ <p class="lesson"><b>${tr("recapNext")}</b> · ${signedAgainstEvidence() ? tr("auditLesson") : plan.lesson}</p>${explore("outcome")}`,
   );
 }
 function debrief() {

@@ -636,6 +636,40 @@ messages.fr = {
     "L’écart se mesure en points de pourcentage (pp). Par exemple, 15 % − 10 % = 5 pp.",
   tryMore:
     "Tests facultatifs · Que devient l’écart si un poste change ou si le hasard répartit les postes vacants ?",
+  readSource: "En anglais · nouvel onglet",
+  rateTitle: "Pourcentage ou points de pourcentage ?",
+  rateNote:
+    "Le jour a perdu 20 % de son équipe, la nuit 10 %. La soustraction donne un écart de 10 points de pourcentage. La division montre que la proportion est deux fois plus élevée le jour. Précisez toujours la base de comparaison.",
+  qualityTitle: "Que signifie l’absence d’un dossier ?",
+  qualityNote:
+    "Dans le jeu, chaque départ correspond à une mutation ou à une démission. La liste des mutations est complète. On peut donc conclure que les trois autres personnes ont démissionné. Si un dépôt tardait à envoyer ses dossiers, il faudrait vérifier ces trois cas.",
+  surveyTitle: "Qui n’a pas pu se faire entendre ?",
+  surveyNote:
+    "Des horaires élargis aideraient les 60 personnes sans accès. Une relance pourrait toucher les deux qui avaient accès sans répondre. Aucune mesure ne touche les personnes déjà parties. Proposez-leur un entretien confidentiel et résumez les thèmes sans identifier personne.",
+  mixTitle: "Et si les deux dépôts pesaient autant ?",
+  mixNote:
+    "Donnez le même poids aux deux dépôts. La moyenne atteint 20 % pour les annonces anticipées (10 % et 30 %) et 30 % pour les tardives (20 % et 40 %). L’écart apparaît. Ce phénomène est proche du paradoxe de Simpson. Ici la composition des groupes masque l’écart, ailleurs elle peut inverser le classement.",
+  shuffleTitle: "Que dit la valeur p à Jo ?",
+  shuffleNote:
+    "Supposons que le délai soit sans effet et que le hasard répartisse les postes vacants dans chaque dépôt. Environ 55 tirages sur 100 donnent alors un écart moyen d’au moins 10 points de pourcentage dans un sens ou dans l’autre. Vos tirages varient et donnent une estimation de la valeur p bilatérale. Ces 55 % ne mesurent pas la probabilité que le délai soit sans effet.",
+  beliefTitle: "Qu’est-ce qui changerait votre avis ?",
+  beliefNote:
+    "Imaginez que cinq personnes citent séparément le salaire comme raison principale de leur départ. Ce serait bien plus plausible si Jo avait raison. Vous auriez un motif de relever votre estimation. Les pourcentages expriment votre jugement. Le jeu ne calcule pas les motivations.",
+  choiceTitle: "Quel dossier demander ?",
+  choiceNote:
+    "Avant d’engager les fonds, imaginez une réponse qui changerait votre plan. Vous comptez sur des volontaires ? Les heures supplémentaires peuvent signaler un risque de fatigue. Vous envisagez une prime ? Demandez aux personnes parties ce qui a motivé leur départ.",
+  reportTitle: "Comment expliquer l’incertitude ?",
+  reportNote:
+    "Dites aux finances ce que vous avez observé, quelle autre explication est possible et comment la vérifier. Dans chaque dépôt, la part de postes vacants était plus élevée avec un avis tardif. Les responsables publient peut-être plus tôt quand le remplacement est assuré. Un essai aiderait à trancher.",
+  outcomeTitle: "Comment Jo pourrait-elle tester l’effet ?",
+  outcomeNote:
+    "Un choix risqué peut être suivi d’un bon mois. Dans chaque dépôt, Jo pourrait tirer au sort les équipes comparables qui recevront le planning plus tôt. Sur les mêmes semaines, elle comparerait leur part de postes vacants à celle des équipes au rythme habituel et suivrait les heures supplémentaires. Un petit essai peut révéler des difficultés même si l’effet reste incertain.",
+  testTitle: "Comment estimer la valeur p par tirage ?",
+  testNote:
+    "Supposons que le délai soit sans effet. Répartissez les postes vacants au hasard dans chaque dépôt. Quelle proportion des tirages donne un écart moyen au moins aussi grand que celui observé, dans un sens ou dans l’autre ? Elle estime la valeur p bilatérale. Si de tels écarts sont fréquents, l’écart seul justifie mal de promettre une amélioration.",
+  biasTitle: "Bonne décision ou coup de chance ?",
+  biasNote:
+    "Imaginez que huit volontaires arrivent à la dernière minute. Serait-il prudent de compter sur eux chaque lundi ? Juger le plan uniquement sur son résultat expose au biais de résultat. Quelle solution Jo avait-elle si personne ne venait ?",
   confidence:
     "Quelle est la probabilité qu’au moins cinq des huit personnes aient quitté le service de nuit surtout à cause du salaire trop bas ?",
   confidenceShort: "Salaire comme motif principal",

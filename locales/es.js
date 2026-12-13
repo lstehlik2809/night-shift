@@ -634,6 +634,40 @@ messages.es = {
     "La diferencia se mide en puntos porcentuales (pp). Por ejemplo, 15 % − 10 % = 5 pp.",
   tryMore:
     "Pruebas opcionales · ¿Qué pasa con la diferencia si cambia un turno o repartimos las vacantes al azar?",
+  readSource: "En inglés · se abre en otra pestaña",
+  rateTitle: "¿Porcentaje o puntos porcentuales?",
+  rateNote:
+    "El turno de día perdió al 20 % del equipo y el de noche al 10 %. Al restar obtienes una diferencia de 10 puntos porcentuales. Al dividir ves que la proporción fue el doble de día. Indica siempre la referencia.",
+  qualityTitle: "¿Qué significa que falte un registro?",
+  qualityNote:
+    "En el juego solo hay traslados y renuncias, y todos los traslados están registrados. Por eso puedes clasificar los otros tres casos como renuncias. Si un depósito se retrasara en enviar sus registros, habría que verificar esos tres casos.",
+  surveyTitle: "¿Qué voces faltan?",
+  surveyNote:
+    "Ampliar el horario ayudaría a las 60 personas sin acceso. Un recordatorio podría llegar a las dos que podían responder y no lo hicieron. Ninguna medida llega a quienes se fueron. Ofréceles una conversación confidencial y resume los temas sin identificar a nadie.",
+  mixTitle: "¿Y si ambos depósitos pesaran lo mismo?",
+  mixNote:
+    "Da el mismo peso a cada depósito. Con aviso temprano la media es del 20 % (10 % y 30 %) y con aviso tardío del 30 % (20 % y 40 %). Aparece la diferencia. Es un fenómeno relacionado con la paradoja de Simpson. Aquí la composición de los grupos oculta la diferencia y en otros casos puede invertirla.",
+  shuffleTitle: "¿Qué le dice a Jo el valor p?",
+  shuffleNote:
+    "Supón que la antelación no influye y que las vacantes se distribuyen al azar dentro de cada depósito. En unos 55 de cada 100 sorteos, la diferencia media alcanza al menos 10 puntos porcentuales en uno u otro sentido. Tus resultados pueden variar. Así estimas el valor p bilateral. Ese 55 % no es la probabilidad de que la antelación no influya.",
+  beliefTitle: "¿Qué te haría cambiar de opinión?",
+  beliefNote:
+    "Imagina que cinco personas mencionaran por separado el sueldo como motivo principal de su marcha. Sería mucho más probable oír eso si Jo tuviera razón. Tendrías motivos para subir tu estimación. Los porcentajes expresan tu juicio. El juego no calcula los motivos.",
+  choiceTitle: "¿Qué documento conviene pedir?",
+  choiceNote:
+    "Antes de gastar, piensa en una respuesta que cambiaría tu plan. ¿Cuentas con voluntarios? Las horas extra pueden indicar riesgo de fatiga. ¿Consideras una prima? Pregunta a quienes se fueron por sus motivos. Cada documento ayuda con una decisión distinta.",
+  reportTitle: "¿Cómo explicar la incertidumbre?",
+  reportNote:
+    "Explica a Finanzas qué observaste, qué otra explicación cabe y cómo comprobarla. En cada depósito quedó una proporción mayor de vacantes con el aviso tardío. Quizá los responsables avisaron antes cuando ya tenían el relevo asegurado. Una prueba ayudaría a distinguir las explicaciones.",
+  outcomeTitle: "¿Cómo podría Jo comprobar el efecto?",
+  outcomeNote:
+    "Un buen mes puede seguir a una decisión arriesgada. En cada depósito, Jo podría sortear qué equipos comparables reciben antes el horario. Durante las mismas semanas compararía su proporción de vacantes con la de los equipos que siguen el horario habitual. También mediría las horas extra. Una prueba pequeña puede revelar problemas prácticos aunque el efecto siga incierto.",
+  testTitle: "¿Cómo se estima el valor p con sorteos?",
+  testNote:
+    "Supón que la antelación no influye. Reparte las vacantes al azar dentro de cada depósito. ¿Qué proporción de sorteos da una diferencia media al menos tan grande como la observada en uno u otro sentido? Esa proporción estima el valor p bilateral. Si ocurre a menudo, la diferencia por sí sola apenas justifica prometer una mejora.",
+  biasTitle: "¿Buena decisión o buena suerte?",
+  biasNote:
+    "Imagina que aparecen ocho voluntarios en el último momento. ¿Sería prudente contar con ellos cada lunes? Juzgar el plan solo por lo que ocurrió se conoce como sesgo de resultado. ¿Qué alternativa tenía Jo si no venía nadie?",
   confidence:
     "¿Qué probabilidad hay de que al menos cinco de las ocho personas dejaran el turno de noche principalmente por el sueldo bajo?",
   confidenceShort: "Sueldo como motivo principal",

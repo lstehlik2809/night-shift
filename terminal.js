@@ -94,6 +94,7 @@ function runSimulation(guess) {
  <div class="pairHead"><strong>${tr("firstShuffles")}</strong><b id="firstResult"></b></div>
  </div><div id="tally" role="status"></div>
  <p class="question">${tr("shuffleInterpretation")}</p>
+ <details class="explore"><summary>${tr("shuffleTitle")}</summary><p>${tr("shuffleNote")}</p></details>
  <div class="actions">${primary("again", tr("shuffleAgain"))}${btn("batch", tr("run100More"))}</div>
  <div id="draw"></div>` + simBack(),
     "sim",

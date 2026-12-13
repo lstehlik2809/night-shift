@@ -24,6 +24,8 @@ At the terminal both depots show early and late notice side by side. Change one 
 
 Select **30 days later** to see how Monday went. The case debrief retraces Jo’s decision with the evidence you found, the wording you signed and the question you faced on the call. **Another possible future** shows how the same decision could play out differently.
 
+Expand a question in the debrief for a worked example in your language. Each example links to further reading in English in a new tab. Your place in the case stays open. After you make a prediction, the shuffle results also explain how to interpret the p-value.
+
 Luděk Stehlík set the brief and used ChatGPT Astra 6.3 as the main model to create the game. Claude Opus 5.5 and Gemini Neon provided reviews during development.
 
 ## Facilitator guide
@@ -53,7 +55,7 @@ For large groups, collect one proposed check from each group. The game has no sc
 
 ## Controls
 
-Use a pointer or touch, or move with Tab and activate with Enter. Escape closes a panel. Gold markers identify objects. Phones show an icon for each one. A flashing exclamation mark signals a follow-up. The keypad accepts number keys. Backspace removes one digit and Delete clears the code. Press Enter after typing the code or choose **File report**. The notebook becomes the **Evidence desk** after two investigations. It keeps your findings and can open each object directly. Use **Hint** for progressively more help. Sound is optional. The animation respects reduced-motion preferences.
+Use a pointer or touch, or move with Tab and activate with Enter. Escape closes a panel. Gold markers identify objects. Phones show an icon for each one. A flashing exclamation mark signals a follow-up. The keypad accepts number keys. Backspace removes one digit and Delete clears the code. Press Enter after typing the code or choose **File report**. The notebook becomes the **Evidence desk** after two investigations. It keeps your findings and can open each object directly. Use **Hint** for progressively more help. Sound starts off. Use the speaker button to hear rain at the station, passing trains and feedback as you play. Sound pauses when you switch tabs. The animation respects reduced-motion preferences.
 
 **Restart game** in the menu clears the current case. A shared link has no state in it. On a shared computer, reset before the next player. If browser storage is disabled the current session still works.
 

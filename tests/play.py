@@ -89,6 +89,11 @@ with sync_playwright() as pw:
     expect(page).to_have_title("Night Shift · A People Analytics Escape Room")
     expect(page.locator("h1 img")).to_have_attribute("alt", "Night Shift")
     check_layout("home")
+    assert page.evaluate("!sound && !audio")
+    click("sound")
+    page.wait_for_function("sound && audio.state === 'running'")
+    click("sound")
+    page.wait_for_function("!sound && audio.state === 'suspended'")
     screen(390, 844)
     click("how", "close", "share", "copy")
     expect(page.locator("#feedback")).to_have_text("Game link copied.")
@@ -178,6 +183,21 @@ with sync_playwright() as pw:
         assert bool(page.locator(".unanswered").count()) == (plan == "test")
         check_layout(plan)
         click("debrief")
+        if plan == "relief":
+            # Stay offline for this test. Only the new tab gets the stubbed article.
+            page.locator(".explore summary").first.click()
+            link = page.locator(".explore a").first
+            url = link.get_attribute("href")
+            page.context.route(url, lambda route: route.fulfill(content_type="text/html", body="<p>Article</p>"))
+            saved = state()
+            with page.expect_popup() as popup:
+                link.click()
+            article = popup.value
+            article.wait_for_load_state()
+            assert article.url == url and article.evaluate("!window.opener && !document.referrer")
+            article.close()
+            assert state() == saved and page.locator("dialog[open] .explore[open]").count() == 1
+            check_layout("reading")
         assert_print()
         click("close")
         if plan != "relief":

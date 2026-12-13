@@ -631,6 +631,40 @@ messages.de = {
     "Der Abstand wird in Prozentpunkten (PP) gemessen, zum Beispiel 15 % − 10 % = 5 PP.",
   tryMore:
     "Freiwillige Versuche · Was macht ein einzelner Dienst oder eine zufällige Verteilung mit dem Abstand?",
+  readSource: "Auf Englisch · öffnet sich in neuem Tab",
+  rateTitle: "Prozent oder Prozentpunkte?",
+  rateNote:
+    "Tagsüber gingen 20 % des Teams, nachts 10 %. Ziehst du die Anteile voneinander ab, erhältst du 10 Prozentpunkte. Teilst du 20 durch 10, siehst du, dass der Anteil tagsüber doppelt so hoch war. Nenne immer die Vergleichsgruppe.",
+  qualityTitle: "Was bedeutet ein fehlender Beleg?",
+  qualityNote:
+    "Im Spiel gibt es nur Versetzungen und Kündigungen. Alle Versetzungen sind erfasst. Deshalb kannst du die übrigen drei Fälle als Kündigungen zählen. Hätte ein Depot seine Belege verspätet geliefert, müsstest du diese Fälle noch prüfen.",
+  surveyTitle: "Wessen Stimme fehlt?",
+  surveyNote:
+    "Längere Öffnungszeiten helfen den 60 Personen ohne Zugang. Eine Erinnerung erreicht vielleicht die zwei, die trotz Zugang nicht geantwortet haben. Wer die Schicht verlassen hat, wird so nicht erreicht. Biete ihnen vertrauliche Gespräche an und fasse die Themen so zusammen, dass niemand erkennbar ist.",
+  mixTitle: "Was wäre bei gleichem Gewicht beider Depots?",
+  mixNote:
+    "Gewichte beide Depots gleich. Bei früher Bekanntgabe ergibt sich ein Mittel von 20 % (aus 10 % und 30 %), bei später von 30 % (aus 20 % und 40 %). Der Abstand wird sichtbar. Das ist mit dem Simpson-Paradoxon verwandt. Hier verdeckt die Zusammensetzung den Unterschied, in anderen Fällen kehrt sie die Reihenfolge um.",
+  shuffleTitle: "Was sagt Jo der p-Wert?",
+  shuffleNote:
+    "Angenommen, der Vorlauf hat keinen Einfluss und die offenen Stellen verteilen sich in jedem Depot zufällig. Dann ergeben etwa 55 von 100 Ziehungen im Mittel mindestens 10 Prozentpunkte Abstand in die eine oder andere Richtung. Deine Ergebnisse schwanken. Damit schätzt du den zweiseitigen p-Wert. Die 55 % sagen nicht, wie wahrscheinlich es ist, dass der Vorlauf wirkungslos ist.",
+  beliefTitle: "Was würde deine Einschätzung ändern?",
+  beliefNote:
+    "Stell dir vor, fünf Personen nennen unabhängig voneinander die Bezahlung als Hauptgrund. Das wäre viel eher zu erwarten, wenn Jo recht hätte. Du hättest Grund, deine Schätzung zu erhöhen. Die Prozentzahlen geben dein Urteil wieder. Das Spiel berechnet keine Motive.",
+  choiceTitle: "Welche Unterlagen wären hilfreich?",
+  choiceNote:
+    "Überlege vor der Ausgabe, welche Antwort deinen Plan ändern würde. Setzt du auf Freiwillige? Überstunden können auf Erschöpfung hindeuten. Erwägst du eine Zulage? Frage nach den Gründen für den Weggang. Je nach Entscheidung hilft ein anderer Beleg.",
+  reportTitle: "Wie erklärst du Unsicherheit?",
+  reportNote:
+    "Erkläre der Finanzabteilung den Befund, eine andere mögliche Erklärung und wie ihr sie prüft. In jedem Depot blieb bei später Bekanntgabe ein höherer Anteil offen. Vielleicht wird früher geplant, wenn die Vertretung schon feststeht. Ein Versuch könnte das klären.",
+  outcomeTitle: "Wie könnte Jo die Wirkung prüfen?",
+  outcomeNote:
+    "Auch nach einer riskanten Entscheidung kann ein guter Monat folgen. Jo könnte in jedem Depot unter vergleichbaren Teams auslosen, wer den Plan zuerst früher erhält. Für dieselben Wochen vergleicht sie den Anteil offener Stellen mit dem der Teams im üblichen Rhythmus. Auch Überstunden zählen. Ein kleiner Versuch kann praktische Probleme aufdecken, selbst wenn die Wirkung unklar bleibt.",
+  testTitle: "Wie schätzt du den p-Wert durch Mischen?",
+  testNote:
+    "Angenommen, der Vorlauf hat keinen Einfluss. Verteile die offenen Stellen in jedem Depot zufällig. Wie oft ist der mittlere Abstand in die eine oder andere Richtung mindestens so groß wie der beobachtete? Der Anteil dieser Ziehungen schätzt den zweiseitigen p-Wert. Sind solche Abstände häufig, hat Jo allein deshalb wenig Grund, eine Verbesserung zu versprechen.",
+  biasTitle: "Gute Entscheidung oder Glück?",
+  biasNote:
+    "Stell dir vor, im letzten Moment melden sich acht Freiwillige. Wäre es klug, jeden Montag darauf zu bauen? Wer nur nach dem Ergebnis urteilt, kann Glück mit guter Planung verwechseln. Was hatte Jo für den Fall geplant, dass niemand kommt?",
   confidence:
     "Wie wahrscheinlich ist es, dass mindestens fünf der acht die Nachtschicht vor allem wegen zu geringer Bezahlung verlassen haben?",
   confidenceShort: "Lohn als Hauptgrund",
