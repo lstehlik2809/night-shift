@@ -216,7 +216,7 @@ messages.fr = {
     "Quel taux est le plus élevé sur chaque ligne ? Un écart positif indique plus de postes vacants en cas d’annonce tardive.",
   terminalSimulation: "Terminal / Simulation",
   shuffleModel:
-    "Supposons que le délai soit sans effet et que chaque poste d’un dépôt ait la même chance de rester vacant. Les effectifs par délai restent fixes. Soustrayez le taux précoce du taux tardif dans chaque dépôt, puis faites la moyenne. +20 et −20 s’annulent. +10 et −10 comptent tous deux.",
+    "Supposons que le délai soit sans effet et que chaque poste d’un dépôt ait la même chance de rester vacant. Le nombre de postes annoncés tôt et celui des postes annoncés tard restent fixes, tout comme le nombre de postes vacants par dépôt (7 à Harbor, 13 à Hill). Soustrayez le taux précoce du taux tardif dans chaque dépôt, puis faites la moyenne. +20 et −20 s’annulent. +10 et −10 comptent tous deux.",
   shuffleAgain: "Nouveau tirage",
   run100More: "100 tirages de plus",
   shuffleInterpretation:
@@ -262,8 +262,8 @@ messages.fr = {
   payEveryoneWhoStaysOnNights:
     "Verser une prime à ceux qui restent de nuit trois mois. Laisser l’exploitation combler les absences de lundi.",
   theMoneyIsCommitted: "Le budget est engagé.",
-  financeApprovesThePaymentJoTurns:
-    "Le service financier approuve la dépense. Jo retourne le formulaire. « Où est la partie sur lundi ? »",
+  bonusUnanswered:
+    "Les Finances débloquent la prime pour trois mois et notent la question restée en suspens. « Pas de prolongation sans réponse. » Jo appelle les Opérations pour trouver des renforts en urgence.",
   thePaymentLanded: "La prime est versée.",
   twoCrewMembersTellMaraThe:
     "Deux personnes disent à Mara que l’argent les a aidées. Il a quand même fallu du renfort en urgence lundi. Le service financier demande combien de démissions la prime a évitées. Il manque un groupe de comparaison.",
@@ -275,6 +275,10 @@ messages.fr = {
   eightNamesInInk: "Huit noms à l’encre.",
   joBooksTheReliefCrewMara:
     "Jo réserve les renforts. Mara écrit du bus. « D’accord pour le test. Vous compterez aussi les changements après publication ? »",
+  reliefTrackedMoment:
+    "Jo réserve les renforts. Mara écrit du bus. « On m’a parlé du registre des changements. Je garde mon planning annoté pour qu’on puisse comparer. »",
+  reliefTrackedStory:
+    "Lundi, l’équipe était au complet. Mara entoure trois horaires au crayon. Le registre demandé a bien relevé les trois changements après publication. Un agent avait vu le planning une semaine à l’avance, mais n’a reçu son horaire définitif que la veille au soir.",
   thePencilMarksMatter: "Les traces de crayon.",
   mondayRanWithAFullCrew:
     "Lundi, l’équipe était au complet. Sur le papier, tous les plannings du test ont été publiés tôt. Mara en apporte un couvert de ratures. Trois horaires ont changé depuis. L’équipe mesure désormais le délai réel dont chacun a disposé.",
@@ -705,6 +709,8 @@ messages.fr = {
   scopeRelief: "Lundi seul + test",
   scopeTest: "Test seul · aucun remplacement",
   scopeVolunteer: "Lundi seul · estimation",
+  scopeVolunteerPilot: "Lundi seul + test · estimation",
+  estimateAtSigning: "À la signature",
   signedCost: "Engagement initial",
   oneNightOnly:
     "Les remplacements couvraient une nuit. Les nuits suivantes et les recrutements restaient à financer.",

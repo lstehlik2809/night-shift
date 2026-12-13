@@ -195,15 +195,18 @@ with sync_playwright() as pw:
             ['volunteer','files','hours','hours'],
             ['volunteer','crt','','noise'],
             ['volunteer','crt','edits','edits'],
-            ['relief','crt','','noise']
+            ['relief','crt','','noise'],
+            ['relief','crt','','cause','reliefTrackedStory','files'],
+            ...['board','files','phone'].map(first=>
+              ['relief','crt','edits','edits','reliefTrackedStory',first])
           ];
-          for(const [plan,key,extra,topic,story] of calls)
+          for(const [plan,key,extra,topic,story,first='board'] of calls)
           for(const word of ['cause','zero'])
           for(const reply of ['send','insist']){
             Object.assign(state,{archive:true,extra,plan:'',pins:[],addPilot:false});
             click('decide'); click('plan-'+plan);
             if(plan==='volunteer' && key==='crt')click('pilot');
-            click('pin-board');click('pin-'+key);click('word-'+word);click('defend');
+            click('pin-'+first);click('pin-'+key);click('word-'+word);click('defend');
             check(panel.textContent.includes(tr('ledgerEcho')),'ledger');
             check(panel.querySelector('.replacement').textContent.includes(tr('trueNotice')),'preview');
             click(reply);
@@ -211,10 +214,21 @@ with sync_playwright() as pw:
             check(state.challenge===topic,plan+key+state.challenge);
             check(state.dispatch.wording===(corrected?'balanced':word),'signature');
             check(state.dispatch.replaced===(corrected?word:''),'revision');
-            if(corrected && plan==='bonus')check(signOffStory()===tr(story),'conditions');
+            const screen=document.querySelector('#end');
+            if(plan==='bonus'){
+              const expected=corrected?story:'bonusUnanswered';
+              check(screen.textContent.includes(messages[lang][expected]),'bonus at midnight '+topic+reply);
+            }
+            if(plan==='relief'){
+              const expected=corrected && story?'reliefTrackedMoment':'joBooksTheReliefCrewMara';
+              check(screen.textContent.includes(messages[lang][expected]),'Mara at midnight '+topic+reply);
+            }
             click('later');
-            if(corrected && plan==='test')check(outcomeStory().includes(tr(story)),'callback');
+            const followUp=corrected && story && plan!=='bonus'
+              ? messages[lang][story] : decisions[plan].story;
+            check(screen.textContent.includes(followUp),'30 days '+plan+topic+reply);
             click('debrief');
+            check(panel.textContent.includes(followUp),'debrief '+plan+topic+reply);
             check(!!panel.querySelector('.signedDraft s')===corrected,'signed copy');
             check(panel.textContent.includes(objections[topic][1]),'caller');
             check(!panel.textContent.includes('undefined'),'translations');
@@ -222,7 +236,7 @@ with sync_playwright() as pw:
           }
           return count + calls.length*4;
         }""")
-        assert total == 92
+        assert total == 108
         print(locale, total, "decision paths passed")
     assert not errors, errors
     browser.close()

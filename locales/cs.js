@@ -212,7 +212,7 @@ messages.cs = {
     "Který podíl je v každém řádku vyšší? Kladné číslo znamená vyšší podíl neobsazených míst při pozdním vypsání.",
   terminalSimulation: "Terminál / Simulace",
   shuffleModel:
-    "Představ si, že předstih nemá vliv a každé místo v daném depu má stejnou šanci zůstat volné. Počty včas a pozdě vypsaných míst zachováme. V každém depu odečteme podíl u včasných od podílu u pozdních a oba rozdíly zprůměrujeme. +20 a −20 se vyruší. +10 i −10 se počítá.",
+    "Představ si, že předstih nemá vliv a každé místo v daném depu má stejnou šanci zůstat volné. Počty včas a pozdě vypsaných míst se nemění. V depu Harbor zůstává 7 míst volných, v depu Hill 13. V každém depu odečteme podíl u včasných od podílu u pozdních a oba rozdíly zprůměrujeme. +20 a −20 se vyruší. +10 i −10 se počítá.",
   shuffleAgain: "Znovu promíchat",
   run100More: "Dalších 100",
   shuffleInterpretation:
@@ -257,8 +257,8 @@ messages.cs = {
   payEveryoneWhoStaysOnNights:
     "Vyplatit příplatek všem, kdo zůstanou tři měsíce na noční. Pondělní výpadek vyřeší provoz.",
   theMoneyIsCommitted: "Peníze jsou přislíbené.",
-  financeApprovesThePaymentJoTurns:
-    "Finanční oddělení schvaluje platbu. Jo otočí formulář. „A kde se tu píše o pondělku?“",
+  bonusUnanswered:
+    "Finanční oddělení uvolní peníze na tři měsíce a zapíše nezodpovězenou otázku. „Bez odpovědi příplatek neprodloužíme.“ Jo volá na provoz a shání záskoky na poslední chvíli.",
   thePaymentLanded: "Příplatek je na účtu.",
   twoCrewMembersTellMaraThe:
     "Dva lidé říkají Maře, že jim peníze pomohly. V pondělí se přesto musel narychlo shánět záskok. Finanční oddělení chce vědět, kolika výpovědím příplatek zabránil. Chybí srovnávací skupina.",
@@ -270,6 +270,10 @@ messages.cs = {
   eightNamesInInk: "Osm jmen perem.",
   joBooksTheReliefCrewMara:
     "Jo zajišťuje záskoky. Mara píše z autobusu. „Do toho pokusu jdu. Budete počítat i změny po zveřejnění rozpisu?“",
+  reliefTrackedMoment:
+    "Jo objednává záskoky. Mara píše z autobusu. „Prý budete evidovat změny. Schovám si svůj rozpis s poznámkami, ať to můžeme porovnat.“",
+  reliefTrackedStory:
+    "V pondělí byla směna kompletní. Mara zakroužkuje tužkou tři směny. V záznamech, na kterých jste se domluvili, najdeš všechny tři změny. Jeden pracovník viděl rozpis týden dopředu, ale přesný čas nástupu se dozvěděl až večer před směnou.",
   thePencilMarksMatter: "Stopy po tužce.",
   mondayRanWithAFullCrew:
     "V pondělí byla směna kompletní. Na papíře vyšly všechny zkušební rozpisy včas. Mara přináší jeden plný poznámek tužkou. Po vyvěšení se posunuly tři směny. Tým začíná měřit, s jakým předstihem lidé skutečně znali svou směnu.",
@@ -692,7 +696,9 @@ messages.cs = {
   scopeRelief: "Jen pondělí + test",
   scopeTest: "Jen test · bez záskoků",
   scopeVolunteer: "Jen pondělí · odhad",
-  signedCost: "Při podpisu",
+  scopeVolunteerPilot: "Jen pondělí + test · odhad",
+  estimateAtSigning: "Při podpisu",
+  signedCost: "Závazek při podpisu",
   oneNightOnly:
     "Záskoky pokryly jedinou noc. Na další směny a trvalé obsazení míst bylo ještě potřeba najít peníze.",
   draftQuestion:

@@ -171,10 +171,10 @@ function balance(k, addPilot = false, signed = false) {
     shortcut: "scopeBonus",
     test: "scopeTest",
     relief: "scopeRelief",
-    volunteer: addPilot ? "scopeRelief" : "scopeVolunteer",
+    volunteer: addPilot ? "scopeVolunteerPilot" : "scopeVolunteer",
   }[k];
   const amount = signed
-    ? `${tr("signedCost")} ${money(spend)}`
+    ? `${tr(k === "volunteer" ? "estimateAtSigning" : "signedCost")} ${money(spend)}`
     : `${money(spend)} · ${tr("leftOver")} ${money(fund - spend)}`;
   return `<span class="balance"><span class="scope">${tr(scope)}</span>${amount}</span>`;
 }

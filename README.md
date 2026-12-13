@@ -16,7 +16,7 @@ The main link opens in English. Use the globe in the top right to switch languag
 
 ## Inside the case
 
-Play the same case on a phone or desktop. Tap two records on the **Evidence desk** to see how they fit together. Records can send one extra file before midnight. Pick the one most likely to change your advice. At the gate, compare four uses of a £24,000 fund and choose the sentence you will sign for Finance.
+Play the same case on a phone or desktop. Tap two records on the **Evidence desk** to see how they fit together. Records can send one extra file before midnight. Choose the file that would help you decide. Jo can cite it if it bears on the call. At the gate, compare four uses of a £24,000 fund and choose the sentence you will sign for Finance.
 
 At the start and again before committing, you can estimate how likely it is that low pay was the main reason most of the eight left nights. The debrief puts your estimates side by side. What would you expect to see if the real problem were shift times? A clue can fit both explanations.
 

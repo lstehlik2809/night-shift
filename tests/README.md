@@ -14,4 +14,4 @@ Run `python3 tests/decisions.py http://localhost:3000/` to exercise all 240 base
 
 The language paths include both probability estimates, the optional ledger, all five records requests across languages, all three draft lines, the optional pilot and a check that subsequent edits leave the signed debrief intact. The decision suite tests the two group sizes, switching and undoing changes in both depots.
 
-The decision suite also exercises 220 follow-up paths with optional files, pilot choices, corrections and unanswered objections. It verifies all 88 possible pairs of small-group vacancy counts and checks 25,000 seeded shuffles against the exact probability.
+The decision suite also exercises 300 follow-up paths with optional files, pilot choices, corrections and unanswered objections. It checks that the midnight conversation, the 30-day outcome and the debrief reflect whether the player agreed to track roster changes. It verifies all 88 possible pairs of small-group vacancy counts and checks 25,000 seeded shuffles against the exact probability.

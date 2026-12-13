@@ -68,12 +68,25 @@ with sync_playwright() as pw:
         page.fill("#miss", "60")
         play("check", "close", "phone", "reply-survey", "close", "crt", "split",
              "plus-harbor", "plus-harbor", "plus-hill", "plus-hill", "check",
-             "counterfactual", "flip-0", "flip-1", "flip-2", "flip-3", "simback", "simulate", "predict-1", "batch", "simback", "door", "recall", "key-6", "key-Del",
+             "counterfactual", "flip-0", "flip-1", "flip-2", "flip-3", "simback", "simulate")
+        page.locator("dialog summary").click()
+        model = page.locator("dialog details p").inner_text()
+        assert all(value in model for value in ["7", "Harbor", "13", "Hill"])
+        play("predict-1", "batch", "simback", "door", "recall", "key-6", "key-Del",
              "key-2", "key-Clear", "key-8", "key-3", "key-6", "key-0", "file",
              "records-decide", "ask-hours", "records-decide")
         selected = dict(zip(START, ["exits", "hours", "pay", "edits", "trend"]))[lang]
         play("ask-"+selected, "order-"+selected, "decide", "notes", "archive", "notes",
-             "pin-phone", "pin-files", "decide", "plan-volunteer", "pilot")
+             "pin-phone", "pin-files", "decide", "plan-volunteer")
+        def check_scope(root, key):
+            expected = page.evaluate("key => messages[lang][key]", key)
+            assert expected and page.locator(root+" .scope").text_content() == expected
+        check_scope("#meter", "scopeVolunteer")
+        play("pilot")
+        check_scope("#meter", "scopeVolunteerPilot")
+        play("pilot")
+        check_scope("#meter", "scopeVolunteer")
+        play("pilot")
         assert page.locator(".desktop article").count() == 2
         assert page.evaluate("cost(state.plan,state.addPilot)") == 5000
         play("defend")
@@ -82,9 +95,13 @@ with sync_playwright() as pw:
         assert page.evaluate("panel.innerText.includes(tr('reviewCause'))")
         play("edit", "word-zero", "defend")
         assert page.evaluate("panel.innerText.includes(tr('reviewZero'))")
-        play("edit", "word-balanced", "defend", "after-30", "send", "later")
+        play("edit", "word-balanced", "defend", "after-30", "send")
+        check_scope("#end", "scopeVolunteerPilot")
+        play("later")
+        check_scope("#end", "scopeVolunteerPilot")
         assert page.evaluate("$('#end').innerText.includes(tr('studyOutcome'))")
         play("decide", "plan-bonus", "close", "debrief")
+        check_scope(".signedBudget", "scopeVolunteerPilot")
         assert page.evaluate("panel.innerText.includes(money(5000))")
         assert page.evaluate("panel.textContent.includes(tr('bayes'))")
         assert page.evaluate("panel.innerText.includes('70% → 30%')")
@@ -99,6 +116,7 @@ with sync_playwright() as pw:
         assert not page.locator('[data-do="records-decide"]').count()
         play("plan-relief", "pin-phone", "pin-files", "word-balanced",
              "defend", "send", "later", "future", "debrief")
+        check_scope(".signedBudget", "scopeRelief")
         assert page.evaluate("panel.innerText.includes(tr('historyNote'))")
         assert page.evaluate("panel.innerText.includes(tr(state.dispatch.extra+'File'))")
         assert page.locator("#heading").text_content() == page.evaluate("messages[lang].whatChangedYourMind")

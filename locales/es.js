@@ -215,7 +215,7 @@ messages.es = {
     "¿Qué tasa es mayor en cada fila? Un valor positivo indica más vacantes con aviso tardío.",
   terminalSimulation: "Terminal / Simulación",
   shuffleModel:
-    "Supón que el aviso no influye y que cada puesto del depósito tiene la misma probabilidad de quedar libre. Se mantienen los tamaños de los grupos. En cada depósito resta la tasa temprana de la tardía y luego calcula la media. +20 y −20 se anulan. Cuentan tanto +10 como −10.",
+    "Supón que el aviso no influye y que cada puesto del depósito tiene la misma probabilidad de quedar libre. Se mantiene el número de puestos anunciados con tiempo y el de los anunciados tarde. También se mantienen las vacantes de cada depósito (7 en Harbor y 13 en Hill). En cada depósito resta la tasa temprana de la tardía y luego calcula la media. +20 y −20 se anulan. Cuentan tanto +10 como −10.",
   shuffleAgain: "Otro reparto",
   run100More: "Simular 100 más",
   shuffleInterpretation:
@@ -261,8 +261,8 @@ messages.es = {
   payEveryoneWhoStaysOnNights:
     "Pagar a quienes sigan de noche tres meses. Pedir a Operaciones que cubra las vacantes del lunes.",
   theMoneyIsCommitted: "El dinero está comprometido.",
-  financeApprovesThePaymentJoTurns:
-    "Finanzas aprueba el pago. Jo da la vuelta al formulario. «¿Dónde está lo del lunes?»",
+  bonusUnanswered:
+    "Finanzas autoriza la prima por tres meses y deja constancia de la pregunta pendiente. «Sin respuesta no habrá prórroga». Jo llama a Operaciones para pedir refuerzos de urgencia.",
   thePaymentLanded: "El plus ya se ha pagado.",
   twoCrewMembersTellMaraThe:
     "Dos personas le dicen a Mara que el dinero les ayudó. Aun así hubo que buscar refuerzos de urgencia el lunes. Finanzas pregunta cuántas renuncias evitó el plus. No hay grupo de comparación.",
@@ -274,6 +274,10 @@ messages.es = {
   eightNamesInInk: "Ocho nombres a tinta.",
   joBooksTheReliefCrewMara:
     "Jo reserva los refuerzos. Mara escribe desde el autobús. «Me apunto a la prueba. ¿Vais a contar también los cambios después de publicar el horario?»",
+  reliefTrackedMoment:
+    "Jo reserva los refuerzos. Mara escribe desde el autobús. «Me han dicho que vais a registrar los cambios. Guardaré mi horario con las anotaciones para que podamos comparar».",
+  reliefTrackedStory:
+    "El lunes se cubrieron todos los puestos. Mara rodea tres turnos a lápiz. El registro que pediste recogió los tres cambios posteriores a la publicación. Un trabajador vio el horario con una semana de antelación, pero solo supo la hora definitiva de entrada la noche anterior.",
   thePencilMarksMatter: "Marcas de lápiz.",
   mondayRanWithAFullCrew:
     "El lunes se cubrieron todos los puestos. En teoría, todos los horarios de la prueba se publicaron antes. Mara trae uno lleno de anotaciones. Tres turnos cambiaron después. El equipo empieza a medir el aviso real que recibió cada persona.",
@@ -702,6 +706,8 @@ messages.es = {
   scopeRelief: "Solo el lunes + prueba",
   scopeTest: "Solo prueba · sin refuerzos",
   scopeVolunteer: "Solo el lunes · estimación",
+  scopeVolunteerPilot: "Solo el lunes + prueba · estimación",
+  estimateAtSigning: "Al firmar",
   signedCost: "Compromiso inicial",
   oneNightOnly:
     "Los refuerzos cubrían una noche. Las demás noches y la cobertura permanente aún requerían financiación.",

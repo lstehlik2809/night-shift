@@ -214,7 +214,7 @@ messages.de = {
     "Welche Quote ist in jeder Zeile höher? Positiv bedeutet mehr unbesetzte Einsätze bei später Ankündigung.",
   terminalSimulation: "Rechner / Simulation",
   shuffleModel:
-    "Angenommen, der Vorlauf hat keinen Einfluss und jeder Einsatz im Depot bleibt mit gleicher Wahrscheinlichkeit offen. Die Anzahl früher und später Angebote bleibt gleich. Rechne pro Depot spät minus früh und bilde dann den Mittelwert. +20 und −20 heben sich auf. +10 und −10 zählen beide.",
+    "Angenommen, der Vorlauf hat keinen Einfluss und jeder Einsatz im Depot bleibt mit gleicher Wahrscheinlichkeit offen. Die Zahl der früh und spät ausgeschriebenen Dienste bleibt jeweils gleich. In Harbor bleiben 7 Dienste offen, in Hill 13. Rechne pro Depot spät minus früh und bilde dann den Mittelwert. +20 und −20 heben sich auf. +10 und −10 zählen beide.",
   shuffleAgain: "Neu mischen",
   run100More: "100 weitere",
   shuffleInterpretation:
@@ -260,8 +260,8 @@ messages.de = {
   payEveryoneWhoStaysOnNights:
     "Zahle allen eine Prämie, die drei Monate nachts bleiben. Der Betrieb soll die Lücken am Montag auffangen.",
   theMoneyIsCommitted: "Das Geld ist verplant.",
-  financeApprovesThePaymentJoTurns:
-    "Die Finanzabteilung gibt die Zahlung frei. Jo dreht das Blatt um. „Wo steht hier was von Montag?“",
+  bonusUnanswered:
+    "Die Finanzabteilung gibt die Zulage für drei Monate frei und vermerkt die offene Frage. „Ohne Antwort gibt es keine Verlängerung.“ Jo ruft die Einsatzleitung an, um kurzfristig Ersatz zu finden.",
   thePaymentLanded: "Die Prämie ist da.",
   twoCrewMembersTellMaraThe:
     "Zwei aus dem Team sagen Mara, das Geld habe geholfen. Montag brauchte es trotzdem kurzfristig Ersatz. Die Finanzabteilung fragt, wie viele Kündigungen die Prämie verhindert hat. Es fehlt eine Vergleichsgruppe.",
@@ -273,6 +273,10 @@ messages.de = {
   eightNamesInInk: "Acht Namen in Tinte.",
   joBooksTheReliefCrewMara:
     "Jo bucht die Vertretungen. Mara schreibt aus dem Bus. „Beim Test bin ich dabei. Zählt ihr auch Änderungen nach der Veröffentlichung?“",
+  reliefTrackedMoment:
+    "Jo bucht die Vertretungen. Mara schreibt aus dem Bus. „Ich habe vom Änderungsprotokoll gehört. Ich hebe meinen Dienstplan mit den Notizen zum Vergleich auf.“",
+  reliefTrackedStory:
+    "Montag war das Team vollzählig. Mara kreist drei Dienste mit Bleistift ein. Im vereinbarten Protokoll stehen alle drei nachträglichen Änderungen. Ein Mitarbeiter sah den Plan eine Woche im Voraus, erfuhr aber erst am Vorabend, wann sein Dienst tatsächlich beginnt.",
   thePencilMarksMatter: "Spuren von Bleistift.",
   mondayRanWithAFullCrew:
     "Montag war das Team vollzählig. Auf dem Papier kamen alle Testpläne früh heraus. Mara bringt einen voller Bleistiftkorrekturen mit. Drei Dienste wurden nachträglich verlegt. Jetzt misst das Team den tatsächlichen Vorlauf.",
@@ -704,6 +708,8 @@ messages.de = {
   scopeRelief: "Nur Montag + Test",
   scopeTest: "Nur Test · kein Ersatz",
   scopeVolunteer: "Nur Montag · Schätzung",
+  scopeVolunteerPilot: "Nur Montag + Test · Schätzung",
+  estimateAtSigning: "Bei Zusage",
   signedCost: "Bei Zusage gebunden",
   oneNightOnly:
     "Die Vertretung galt für eine Nacht. Weitere Nächte und dauerhafte Nachbesetzungen mussten gesondert finanziert werden.",

@@ -139,7 +139,7 @@ function loadText() {
       title: tr("fundANightBonus"),
       plan: tr("payEveryoneWhoStaysOnNights"),
       headline: tr("theMoneyIsCommitted"),
-      moment: tr("financeApprovesThePaymentJoTurns"),
+      moment: tr("bonusUnanswered"),
       later: tr("thePaymentLanded"),
       story: tr("twoCrewMembersTellMaraThe"),
       lesson: tr("aBonusMightHelpRetentionIt"),
@@ -1490,10 +1490,18 @@ function future() {
       btn("debrief", tr("teamDebrief")),
   );
 }
+function agreedToTrackChanges() {
+  return (
+    state.ending === "relief" &&
+    state.answered &&
+    (state.challenge === "cause" || state.challenge === "edits")
+  );
+}
 function outcomeStory() {
   let story = signedAgainstEvidence()
     ? tr("auditStory")
     : decisions[state.ending].story;
+  if (agreedToTrackChanges()) story = tr("reliefTrackedStory");
   if (state.ending === "test" && state.answered) {
     if (state.challenge === "cause") story = tr("trialCauseStory");
     if (state.challenge === "edits") story = tr("trialEditsStory");
@@ -1509,6 +1517,7 @@ function outcomeStory() {
     .join(" ");
 }
 function signOffStory() {
+  if (agreedToTrackChanges()) return tr("reliefTrackedMoment");
   if (state.answered) {
     if (state.ending === "test" && state.challenge === "trial")
       return tr("trialCallback");

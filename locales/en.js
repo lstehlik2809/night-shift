@@ -214,7 +214,7 @@ messages.en = {
     "Whose rate is higher in each row? A positive gap means more empty slots with late notice.",
   terminalSimulation: "Terminal  /  Simulation",
   shuffleModel:
-    "Imagine notice makes no difference and each slot in a depot is equally likely to be open. The numbers posted early and late stay fixed. Subtract early from late at each depot, then average the two signed gaps. +20 and −20 cancel out. Both +10 and −10 count.",
+    "Imagine notice makes no difference and each slot in a depot is equally likely to be open. Shuffle 7 vacancies at Harbor and 13 at Hill. Keep the number of early and late slots in each depot fixed. Subtract early from late at each depot, then average the two signed gaps. +20 and −20 cancel out. Both +10 and −10 count.",
   shuffleAgain: "Shuffle again",
   run100More: "Run 100 more",
   shuffleInterpretation:
@@ -259,8 +259,8 @@ messages.en = {
   payEveryoneWhoStaysOnNights:
     "Pay everyone who stays on nights for three months. Ask Operations to absorb Monday’s gaps.",
   theMoneyIsCommitted: "The money is committed.",
-  financeApprovesThePaymentJoTurns:
-    "Finance approves the payment. Jo turns over the form. “Where’s the part about Monday?”",
+  bonusUnanswered:
+    "Finance releases the bonus for three months and flags the unanswered question. “We need an answer before we extend this.” Jo calls Operations for emergency cover.",
   thePaymentLanded: "The payment landed.",
   twoCrewMembersTellMaraThe:
     "Two crew members tell Mara the money helped. Monday still needed emergency cover. Finance asks how many resignations the bonus prevented. There’s no comparison group.",
@@ -272,6 +272,10 @@ messages.en = {
   eightNamesInInk: "Eight names in ink.",
   joBooksTheReliefCrewMara:
     "Jo books the relief crew. Mara texts from the bus. “I’m in for the trial. Count changes after posting too, will you?”",
+  reliefTrackedMoment:
+    "Jo books the relief crew. Mara texts from the bus. “I heard about the log. I’ll keep my marked-up roster so we can compare.”",
+  reliefTrackedStory:
+    "Monday ran with a full crew. Mara circles three shifts in pencil. The log you asked for caught all three changes after posting. One worker saw the roster a week ahead but only got the final time the night before.",
   thePencilMarksMatter: "The pencil marks matter.",
   mondayRanWithAFullCrew:
     "Monday ran with a full crew. On paper every trial roster went up early. Mara brings one covered in pencil marks. Three shifts moved after posting. The team adds a measure of how much notice people actually got.",
@@ -698,6 +702,8 @@ messages.en = {
   scopeRelief: "Monday only + trial",
   scopeTest: "Trial only · no cover",
   scopeVolunteer: "Monday only · estimate",
+  scopeVolunteerPilot: "Monday only + trial · estimate",
+  estimateAtSigning: "At signing",
   signedCost: "Committed at signing",
   oneNightOnly:
     "Monday’s cover bought one night. Later shifts and permanent replacements still needed a separate budget.",
