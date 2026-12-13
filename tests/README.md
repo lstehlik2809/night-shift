@@ -4,12 +4,14 @@ This is an optional development test. Players do not need Python or Playwright. 
 
 The test opens a fresh browser context, switches screen sizes, checks a clean share link, solves the four investigations, reloads midway, exercises unsuccessful attempts, enters the code, visits every ending and resets. It contains spoilers.
 
-The suite also covers both orders of the personnel files and board, all three replies to Jo, the shortcut ending and recovery, the optional simulation, all 24 combinations of four plans and two pinned records, nine objections and the 30-day follow-up.
+The suite also covers both orders of the personnel files and board, all three replies to Jo, the shortcut ending and recovery, the optional simulation, all 24 combinations of four plans and two pinned records, stakeholder objections and the 30-day follow-up.
 
 Optional checks use environment variables. Set `AXE_PATH` to an installed axe-core browser bundle to print accessibility findings. Set `CHECK_PDF` to an output PDF path to verify printable content and page count with Poppler’s `pdftotext`. The latter keeps the most recent report at that path. These tools run during testing only.
 
 Run `python3 tests/languages.py http://localhost:3000/` to check the five languages on a small screen. This plays a full case per language, including the simulator, and checks switching during play, saving, sharing, the facilitator guide and fallback to English. Set `CHECK_PDF=1` to check both A4 sheets of each printed debrief with Poppler.
 
-Run `python3 tests/decisions.py http://localhost:3000/` to exercise all 240 combinations of language, plan, evidence pair and final reply with the privacy follow-up. It checks which evidence each objection requires, the original and knowingly incorrect shortcuts, restoration of all four solved records, keyboard submission, regional language links and the one-slot experiment. Set `CHECK_PDF=1` to check that printing the ending produces text.
+Run `python3 tests/decisions.py http://localhost:3000/` to exercise all 240 baseline combinations of language, plan, evidence pair and final reply with the privacy follow-up. It checks which evidence each objection requires, the original and knowingly incorrect shortcuts, restoration of all four solved records, keyboard submission, regional language links and the one-slot experiment. Set `CHECK_PDF=1` to check that printing the ending produces text.
 
 The language paths include both probability estimates, the optional ledger, all five records requests across languages, all three draft lines, the optional pilot and a check that subsequent edits leave the signed debrief intact. The decision suite tests the two group sizes, switching and undoing changes in both depots.
+
+The decision suite also exercises 220 follow-up paths with optional files, pilot choices, corrections and unanswered objections. It verifies all 88 possible pairs of small-group vacancy counts and checks 25,000 seeded shuffles against the exact probability.

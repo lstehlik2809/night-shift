@@ -185,6 +185,11 @@ function loadText() {
     budget: ["Jo", tr("bonusCover"), tr("bonusResponse")],
     trial: ["Jo", tr("trialAsk"), tr("trialResponse")],
     rest: ["Mara", tr("restRisk"), tr("restReply")],
+    hours: ["Mara", tr("hoursRisk"), tr("hoursReply")],
+    exits: [tr("finance"), tr("exitRisk"), tr("exitReply")],
+    pay: [tr("finance"), tr("payRisk"), tr("payReply")],
+    trend: [tr("finance"), tr("trendRisk"), tr("trendReply")],
+    edits: [tr("theHarborSupervisor"), tr("editRisk"), tr("editReply")],
     count: [
       "Jo",
       tr("eightNamesCostMeEightPlaces"),
@@ -224,6 +229,7 @@ function loadText() {
 const storage = "northline.night.v3";
 const fresh = () => ({
   started: false,
+  investigated: false,
   archive: false,
   extra: "",
   initialConfidence: null,
@@ -560,20 +566,22 @@ const redEight = () =>
   "</span></div>";
 // Keep the initial claims visible alongside the evidence available so far.
 function report(only = "") {
+  const loss = [
+    solved("board") ? tr(solved("files") ? "rosterRates" : "rosterOnly") : "",
+    solved("files") ? tr("trueLoss") : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
   const rows = [
-    [
-      "board",
-      "claimLoss",
-      solved("files") ? "trueLoss" : solved("board") ? "rosterOnly" : "",
-    ],
-    ["phone", "claimSurvey", solved("phone") ? "trueSurvey" : ""],
-    ["crt", "noticeMakesNoDifference", solved("crt") ? "trueNotice" : ""],
+    ["board", "claimLoss", loss],
+    ["phone", "claimSurvey", solved("phone") ? tr("trueSurvey") : ""],
+    ["crt", "noticeMakesNoDifference", solved("crt") ? tr("trueNotice") : ""],
   ];
   const lines = rows
     .filter(([k]) => !only || k === (only === "files" ? "board" : only))
     .map(
       ([k, initial, revision]) =>
-        `<div class="reportLine">${icon(k)}<div>${revision ? `<s>${tr(initial)}</s><strong>${tr(revision)}</strong>` : tr(initial)}</div></div>`,
+        `<div class="reportLine">${icon(k)}<div>${revision ? `<s>${tr(initial)}</s><strong>${revision}</strong>` : tr(initial)}</div></div>`,
     )
     .join("");
   return `<section class="paper report"><div class="label">${tr("morning")} · 23:40</div>${lines}</section>`;
@@ -611,7 +619,13 @@ function notes() {
   show(
     tr("caseNotebook"),
     tr("desk"),
-    desk() +
+    (!state.investigated &&
+    !state.found.length &&
+    !state.archive &&
+    !state.called.length
+      ? confidence("before")
+      : "") +
+      desk() +
       '<p id="warning" role="alert"></p><div class="actions">' +
       records("notes") +
       (state.archive ? btn("archive", tr("history"), "link") : "") +
@@ -734,7 +748,7 @@ function win(k) {
           tr("mixNotice") +
           "</details>" +
           btn("counterfactual", tr("whatIf")) +
-          btn("simulate", icon("crt") + " " + tr("runTheMonthAgain")) +
+          btn("simulate", icon("crt") + " " + tr("shuffleVacancies")) +
           "</div>"
         : "") +
       '<div class="actions">' +
@@ -940,6 +954,10 @@ function split(by) {
   updateScrollCue();
 }
 function puzzle(k, review = false) {
+  if (!state.investigated) {
+    state.investigated = true;
+    save();
+  }
   if (!review && pending()?.key === k)
     return k === "board" ? correctBoard() : joCall();
   if (!review && solved(k)) return win(k);
@@ -1203,6 +1221,7 @@ function file() {
   if (pin.length !== 4) return warn(tr("theHandoverNeedsAllFourDigits"));
   if (pin === "8800" || pin === "8860") {
     const known = solved("files");
+    memo.draftConfidence = null;
     show(
       tr("gateReleasedDraft"),
       tr("joHasTheBonusFormOpen"),
@@ -1214,7 +1233,7 @@ function file() {
         tr("theTrainIsAtThePlatform") +
         "</p>" +
         balance("shortcut") +
-        confidence("after") +
+        confidence("draft") +
         '<div class="actions">' +
         (known
           ? primary(
@@ -1311,7 +1330,7 @@ function togglePin(k) {
 const challenges = {
   bonus: {
     board_files: "reason",
-    board_phone: "sample",
+    board_phone: "budget",
     board_crt: "budget",
     files_phone: "reason",
     files_crt: "reason",
@@ -1342,8 +1361,29 @@ const challenges = {
     phone_crt: "rest",
   },
 };
-function objection(plan, pins) {
-  return challenges[plan][pairId(pins)];
+// Resolve the call while preparing the recommendation. Once signed, the
+// debrief uses the stored challenge even if another plan is being explored.
+function objection(plan, pins, extra = state.extra, pilot = state.addPilot) {
+  const pair = pairId(pins);
+  let topic = challenges[plan][pair];
+  if (plan === "volunteer" && pilot && pins.includes("crt")) {
+    topic = pair === "board_crt" ? "noise" : "cause";
+  }
+  if (topic === "reason" && ["pay", "exits", "trend"].includes(extra))
+    return extra;
+  if (
+    plan === "volunteer" &&
+    extra === "hours" &&
+    !["noise", "cause"].includes(topic)
+  )
+    return "hours";
+  if (
+    extra === "edits" &&
+    pins.includes("crt") &&
+    (plan === "test" || plan === "relief" || (plan === "volunteer" && pilot))
+  )
+    return "edits";
+  return topic;
 }
 function answerText(answer, privacy = state.reply === "private") {
   return answer + (privacy ? " " + tr("promise") : "");
@@ -1359,7 +1399,12 @@ function callback() {
 function defend() {
   if (state.pins.length !== 2) return warn(tr("pickTwoEntriesFirst"));
   if (!state.wording) return warn(tr("editLine"));
-  const [who, line, answer] = objections[objection(state.plan, state.pins)];
+  const topic = objection(state.plan, state.pins);
+  const [who, line, answer] = objections[topic];
+  const revise = state.wording !== "balanced";
+  const correction = revise
+    ? `<span class="replacement">${tr("replacement")} · ${tr("trueNotice")}</span>${tr("recapReply")} · `
+    : "";
   show(
     tr("conferenceLine2359"),
     tr("oneObjection"),
@@ -1368,11 +1413,16 @@ function defend() {
       "</p>" +
       signedLine(state.wording) +
       btn("edit", tr("revise"), "link") +
-      extraNote(state.extra) +
+      (state.archive ? `<p class="marginNote">${tr("ledgerEcho")}</p>` : "") +
+      (topic === state.extra ? "" : extraNote(state.extra)) +
       callback() +
       confidence("after") +
       letter(who, line) +
-      note("send", tr("replyAndCommit"), answerText(answer)) +
+      note(
+        "send",
+        tr(revise ? "correctAndCommit" : "replyAndCommit"),
+        correction + answerText(answer),
+      ) +
       note(
         "insist",
         tr("standByTheOriginalBrief"),
@@ -1384,6 +1434,10 @@ function defend() {
   );
 }
 function commit(plan, answered) {
+  const draft = plan === "shortcut";
+  const replaced =
+    !draft && answered && state.wording !== "balanced" ? state.wording : "";
+  if (replaced) state.wording = "balanced";
   state.ending = plan;
   state.challenge = plan === "shortcut" ? "" : objection(plan, state.pins);
   state.privacyFollowUp = plan !== "shortcut" && state.reply === "private";
@@ -1391,7 +1445,8 @@ function commit(plan, answered) {
   state.epilogue = false;
   state.sent = plan === "shortcut" ? [] : state.pins.slice();
   state.dispatch = {
-    confidence: state.finalConfidence,
+    confidence: draft ? (memo.draftConfidence ?? null) : state.finalConfidence,
+    replaced,
     wording: plan === "shortcut" ? "" : state.wording,
     addPilot: plan === "volunteer" && state.addPilot,
     archive: state.archive,
@@ -1431,14 +1486,18 @@ function future() {
   show(
     tr("sameChoice"),
     decisions[state.ending].title,
-    `<div class="paper alternative"><div class="label">${tr("label30DaysLater")}</div><p>${tr(k)}</p></div><p class="question">${tr("futureQuestion")}</p>` +
+    `<div class="paper alternative"><div class="label">${tr("label30DaysLater")}</div><p>${tr(k)}</p></div><p class="question">${tr(state.ending === "shortcut" ? "draftQuestion" : "futureQuestion")}</p>` +
       btn("debrief", tr("teamDebrief")),
   );
 }
 function outcomeStory() {
-  const story = signedAgainstEvidence()
+  let story = signedAgainstEvidence()
     ? tr("auditStory")
     : decisions[state.ending].story;
+  if (state.ending === "test" && state.answered) {
+    if (state.challenge === "cause") story = tr("trialCauseStory");
+    if (state.challenge === "edits") story = tr("trialEditsStory");
+  }
   return [
     story,
     state.dispatch.addPilot ? tr("studyOutcome") : "",
@@ -1449,11 +1508,22 @@ function outcomeStory() {
     .filter(Boolean)
     .join(" ");
 }
+function signOffStory() {
+  if (state.answered) {
+    if (state.ending === "test" && state.challenge === "trial")
+      return tr("trialCallback");
+    if (state.ending === "bonus")
+      return tr(
+        state.challenge === "budget" ? "bonusCallback" : "bonusCondition",
+      );
+  }
+  return decisions[state.ending].moment;
+}
 function ending() {
   const d = decisions[state.ending],
     later = state.epilogue;
   const missed = state.ending === "test";
-  const trialCallback = missed && state.answered && state.challenge === "trial";
+
   $("#stage").className =
     "end " + (later ? "dawn" : missed ? "missed" : "aboard");
   const tag = later
@@ -1475,9 +1545,9 @@ function ending() {
       ? comparison() + beliefReview()
       : '<p class="label">' + d.title + "</p>") +
     "<p>" +
-    (later ? outcomeStory() : trialCallback ? tr("trialCallback") : d.moment) +
+    (later ? outcomeStory() : signOffStory()) +
     "</p>" +
-    balance(state.ending, state.dispatch.addPilot) +
+    balance(state.ending, state.dispatch.addPilot, true) +
     (later && state.dispatch.wording && state.dispatch.wording !== "balanced"
       ? signedLine(state.dispatch.wording)
       : "") +
@@ -1612,6 +1682,7 @@ const actions = {
     change("end");
   },
   resume: () => {
+    state.finalConfidence = null;
     state.ending = "";
     state.epilogue = false;
     save();
@@ -1695,7 +1766,7 @@ document.addEventListener("click", (e) => {
   if (verb === "records") return requestFile(keyName);
   if (verb === "ask") return confirmFile(keyName);
   if (verb === "order") return deliverFile(keyName);
-  if (verb === "before" || verb === "after")
+  if (verb === "before" || verb === "after" || verb === "draft")
     return setConfidence(verb, Number(keyName));
   if (verb === "word") return chooseLine(keyName);
   if (verb === "pin") return togglePin(keyName);

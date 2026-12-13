@@ -108,7 +108,7 @@ messages.cs = {
   joIsOnTheOtherLine: "Na druhé lince čeká Jo",
   theTransferSlipsBelongWithJo:
     "Porovnej záznamy o přesunech s rozpisem od Jo. Zkontroluj zakroužkované číslo.",
-  runTheMonthAgain: "Simulovat měsíc",
+  shuffleVacancies: "Promíchat volná místa",
   reviewEvidence: "Znovu projít stopu",
   nightRosterCorrection: "Noční směna / Oprava",
   whatGoesInJoSReport: "Co má Jo napsat do hlášení?",
@@ -137,7 +137,7 @@ messages.cs = {
   askItToIdentifyTheUnhappy:
     "Požádej IT o jméno nespokojeného člověka kvůli důvěrnému hovoru.",
   solRefusesWePromisedConfidentialityGive:
-    "Sol to odmítá. „Slíbili jsme důvěrnost. Dej mi deset minut s Marou a vymyslíme, jak umožnit odpovědět oběma směnám.“",
+    "Sol to odmítá. „Jména nemáme. Porovnáním časů odpovědí s odchody z práce by ale šlo někoho poznat. Slíbili jsme důvěrnost.“",
   putPayFirst: "Zaměřit se na mzdu",
   schedulingLooksPopularTellFinanceTo:
     "Rozpis zřejmě vyhovuje. Ať finanční oddělení spočítá náklady na příplatek.",
@@ -211,12 +211,12 @@ messages.cs = {
   whoseRateIsHigherInEach:
     "Který podíl je v každém řádku vyšší? Kladné číslo znamená vyšší podíl neobsazených míst při pozdním vypsání.",
   terminalSimulation: "Terminál / Simulace",
-  supposeEveryReliefSlotHasThe:
-    "Představ si, že předstih <b>nemá žádný vliv</b>. Každé místo zůstane volné nezávisle na ostatních s pravděpodobností 17,5 % v Harbor a 32,5 % v Hill. Jde o odhady z jediného měsíce.",
-  anotherMonth: "Další měsíc",
+  shuffleModel:
+    "Představ si, že předstih nemá vliv a každé místo v daném depu má stejnou šanci zůstat volné. Počty včas a pozdě vypsaných míst zachováme. V každém depu odečteme podíl u včasných od podílu u pozdních a oba rozdíly zprůměrujeme. +20 a −20 se vyruší. +10 i −10 se počítá.",
+  shuffleAgain: "Znovu promíchat",
   run100More: "Dalších 100",
-  howOftenIsTheLateRate:
-    "Takový rozdíl může vzniknout náhodou i bez účinku. Tahle četnost nám neřekne, jestli dřívější rozpisy v Northline pomáhají.",
+  shuffleInterpretation:
+    "Tak velký rozdíl se při náhodném rozdělení objevuje běžně. Procento ukazuje, jak často ho losování vytvoří. Neříká, s jakou pravděpodobností je předstih bez účinku.",
   returnToTerminal: "Zpět na terminál",
   waitingForDispatch: "Čekání na dispečink",
   theGateOpensWhenTheHandover:
@@ -308,7 +308,7 @@ messages.cs = {
   handoverAccepted2359: "Hlášení přijato / 23:59",
   oneFundEightOpenPosts: "Jeden rozpočet. Osm volných míst.",
   iCanPayForABlanket:
-    "Můžu zaplatit plošný příplatek, nebo náhradníky na pondělí. Dispečink může zkombinovat dobrovolníky se záskoky. Pilotní zkouška zabere lidem čas. Co mám podepsat?",
+    "K čemu se dnes zavážeme? Příplatek je na tři měsíce, záskoky na jednu noc. Po pondělku pořád musíme vyřešit, kdo volná místa převezme.",
   reviewTheEvidence: "Projít podklady",
   callToJoEvidence: "Hovor s Jo / Podklady",
   callJo: "Zavolat Jo",
@@ -336,7 +336,7 @@ messages.cs = {
   allEightOpeningsCheckTheRelief:
     "Se všemi osmi. Prověřme u náhradníků kvalifikaci a dodržení doby odpočinku.",
   canIPutTenPointsFewer:
-    "Můžu v prognóze počítat s poklesem neobsazenosti o deset bodů?",
+    "Můžeme se při odhadu na příští měsíc spolehnout na desetibodový rozdíl, který vidíme v obou depech?",
   noOneSlotInTenCan:
     "Ne. Rozdíl může smazat jediné místo z deseti. Potřebujeme férové srovnání na více směnách.",
   pickTwoEntriesFirst: "Nejdřív vyber dva záznamy.",
@@ -349,7 +349,7 @@ messages.cs = {
   finalCall: "Rozhodnutí",
   joFiledTheDraftBeforeAll: "Jo odevzdala návrh dřív, než se vše vyjasnilo.",
   unanswered:
-    "Nezodpovězená otázka ({who}). Finanční oddělení pozastavuje prodloužení.",
+    "{who} · Dotaz zůstal bez odpovědi. Jo ho zařadí na příští poradu o obsazení směn.",
   label30DaysLater0530: "O 30 dní později / 05:30",
   label0001Platform4: "00:01 / Nástupiště 4",
   label0000OnBoard: "00:00 / Ve vlaku",
@@ -455,9 +455,9 @@ messages.cs = {
   undo: "Vrátit",
   lateGap: "Rozdíl · pozdě − včas",
   predict:
-    "V kolika ze 100 měsíců by při pozdním vypsání byl podíl volných míst v obou depech aspoň o 10 bodů vyšší?",
+    "Vezmeme průměr obou rozdílů. V kolika ze 100 pokusů vyjde včasné nebo pozdní vypsání v průměru lépe aspoň o 10 procentních bodů?",
   yourGuess: "Tvůj odhad ze 100",
-  matches: "Měsíce s rozdílem aspoň +10 bodů v obou depech",
+  matches: "Pokusy s průměrným rozdílem aspoň 10 bodů v jednom či druhém směru",
   amendBoard: "Nejdřív uprav rozpis směn.",
   amendPhone: "Nejdřív odpověz Jo.",
   amendMore: "Před změnou hlášení prověř zbývající podklady.",
@@ -477,7 +477,8 @@ messages.cs = {
     "Osm míst, zatím nikdo potvrzený. Dispečink má obvolat obvyklé náhradníky a nahlásit, kolik lidí chybí.",
   trialCallback:
     "„Dispečink má seznam. Dva to neberou. Kdy sáhneme do rezervy?“ Než stihneš odpovědět, dveře vlaku se zavřou.",
-  restRisk: "Minule šli ti samí čtyři. Kdo zkontroluje, že měli dost volna?",
+  restRisk:
+    "O záskoky žádáme pořád stejné lidi. Kdo zkontroluje, jestli měli dost odpočinku?",
   restReply:
     "Dispečink prověří odpočinek a kvalifikaci. Kdo nemá dost volna, toho zastoupí náhradník, i kdyby se hlásil sám.",
   privacyEcho:
@@ -498,8 +499,9 @@ messages.cs = {
   futureTest:
     "Zákazník přesunul dvě práce na úterý. Pondělí proběhlo hladce. Jo se ptá, jestli je to zásluha nového rozpisu.",
   futureVolunteer:
-    "Bouře uzavřela trať. Čtyři dobrovolníci čekali v depu. Finance se ptají, proč firma zaplatila směnu, na které se nepracovalo.",
-  futureQuestion: "Hodnotíš své rozhodnutí jinak? Co se dalo vědět ve 23:40?",
+    "Bouře uzavře trať. V depu čekají čtyři dobrovolníci a čtyři náhradníci. Finanční oddělení se ptá, proč firma zaplatila osm nevyužitých směn.",
+  futureQuestion:
+    "Hodnotíš své rozhodnutí jinak? Co bylo známo při hovoru ve 23:59?",
   yourShift: "Tvoje směna v People Analytics",
   didBoard: "Srovnání různě velkých směn",
   didFiles: "Rozlišení přesunů a výpovědí",
@@ -538,7 +540,7 @@ messages.cs = {
     "Za posledních 12 měsíců mizelo z rozpisu nočních každý měsíc 6 až 9 jmen. Osm je v běžném rozmezí. Výkaz ale slučuje přesuny a výpovědi.",
   request: "Poslední žádost",
   requestPrompt:
-    "Spisovna zavírá o půlnoci. Stihnou poslat jediný podklad. Který by mohl změnit tvé doporučení?",
+    "Spisovna stihne do půlnoci poslat jeden podklad. Který ti pomůže při rozhodování? Jo ho může při hovoru použít, pokud se bude týkat otázky.",
   requestAction: "Vyžádat podklad",
   askExits: "Výstupní rozhovory",
   askHours: "Přesčasy",
@@ -563,12 +565,12 @@ messages.cs = {
   bigShift:
     "Jedno místo ze třiceti změní podíl jen o 3,3 bodu. Rozdíl zůstává.",
   simQuestion:
-    "„Mohl by takový rozdíl vzniknout náhodou?“ Představ si, že na termínu oznámení nezáleží. Stejných 80 míst zkusíme obsadit stokrát.",
+    "Mohl tak velký rozdíl vzniknout náhodou? V depu Harbor necháme 7 volných míst a v depu Hill 13. V každém depu je náhodně rozmístíme mezi jeho 40 záskoků.",
   modelDetails: "Jak funguje losování",
   actualGap: "Minulý měsíc · pozdě mínus včas",
   lastDraw: "Jen poslední pokus",
-  bothHit: "V obou depech aspoň +10",
-  notBoth: "Alespoň v jednom depu pod +10",
+  gapCounted: "Započítáno",
+  gapBelow: "Pod hranicí",
   fund: "Rozpočet na lidi",
   leftOver: "Zbývá",
   pilotPlan:
@@ -582,7 +584,8 @@ messages.cs = {
     "Odhad · 4 příplatky × 300 £ + 4 záskoky × 450 £. Každý chybějící dobrovolník stojí dalších 150 £.",
   studyOutcome:
     "Při dodatečném testu si dobrovolníci prohazovali směny mezi skupinami. Jo se ptá, jak tyhle výměny zachytit.",
-  editLine: "Pod kterou větu pro finanční oddělení se podepíšeš?",
+  editLine:
+    "Finanční oddělení dostane s každým plánem i ranní hlášení od Jo. Jak zformuluješ třetí řádek o předstihu?",
   claimCause: "Týdenní předstih sníží podíl neobsazených míst o deset bodů.",
   claimZero: "Celkově je to vždy 25 %. Dřívější oznámení nemá vliv.",
   reviewCause:
@@ -604,7 +607,7 @@ messages.cs = {
   optional: "Nepovinné",
   mixQuestion: "Proč tedy celkově vychází shoda?",
   mixNotice:
-    "V depu Hill zůstává víc volných míst. Pochází odtud 30 ze 40 včas oznámených míst, ale jen 10 ze 40 pozdě oznámených. Tím se rozdíl skryje.",
+    "V depu Hill se podle místních pravidel většina míst vypisuje včas, i když se tam záskoky shánějí hůř. Pochází odtud 30 ze 40 včas vypsaných míst, ale jen 10 ze 40 pozdě vypsaných. Tím se rozdíl v součtu skryje.",
   deskTip: "Porovnat dva podklady",
   made: "Luděk Stehlík vymyslel zadání a jako hlavní model pro tvorbu hry použil ChatGPT Astra 6.3. K nezávislým recenzím během vývoje využil Claude Opus 5.5 a Gemini Neon.",
   recapLead:
@@ -612,7 +615,7 @@ messages.cs = {
   recapStart: "Tvoje první reakce",
   recapBoard: "Která směna přišla o větší část týmu?",
   recapRates:
-    "Z noční zmizelo dvakrát víc jmen, jenže tým byl čtyřikrát větší. Na noční tak odešel každý desátý, na denní každý pátý. Pro plánování záskoků potřebuje Jo počty. Pro srovnání různě velkých týmů potřebuje podíly.",
+    "Pro plánování záskoků potřebuje Jo počty, ke srovnání týmů podíly. Na denní byl tento měsíc podíl odchodů dvojnásobný. V týmu o 20 lidech ho ale změna o jednoho člověka posune o pět bodů. Než z toho vyvodíš obecný závěr, porovnej víc měsíců.",
   recapPilot: "Součástí plánu byl i test dřívějšího rozpisu.",
   recapFiles: "Kolik lidí skutečně odešlo z Northline?",
   recapClean:
@@ -636,7 +639,7 @@ messages.cs = {
   recapCause:
     "V obou depech zůstalo při pozdním vypsání o deset procentních bodů víc míst volných. Jenže kdo má záskok jistý, může rozpis vyvěsit dřív. A jediné místo z deseti může rozdíl smazat. Dřívější rozpis stojí za vyzkoušení. Slibovat zlepšení o deset bodů by bylo předčasné.",
   recapSim:
-    "Změň jedno místo a porovnej, jak záleží na velikosti skupiny. Pak zkus simulovat měsíce, ve kterých předstih nemá žádný vliv. Jak často se i tak objeví oba rozdíly?",
+    "Změň jedno místo a porovnej vliv velikosti skupiny. Pak volná místa promíchej. Jak často vyjde průměrný rozdíl aspoň tak velký v jednom či druhém směru?",
   recapBelief: "Co svědčilo pro nízkou mzdu?",
   recapUp:
     "Tvůj odhad stoupl. Která stopa mluvila víc pro nízkou mzdu než pro jiná vysvětlení?",
@@ -680,6 +683,51 @@ messages.cs = {
   recapVolunteer:
     "Příplatek za pondělí a záskoky na zbylá místa daly Jo čas zjistit důvody odchodů před rozhodnutím o pravidelném příplatku. Hned ale bylo potřeba ověřit, jestli si lidé, kteří se hlásí opakovaně, stihli odpočinout.",
   recapMix:
-    "V součtu zůstalo v obou skupinách volné každé čtvrté místo. Po rozdělení podle dep se objevil rozdíl. V depu Hill se záskoky sháněly hůř. Pocházelo odtud 30 ze 40 včas vypsaných míst, ale jen 10 ze 40 pozdě vypsaných. Tím se rozdíl v součtu skryl.",
+    "V součtu zůstalo v obou skupinách volné každé čtvrté místo. Proč to po rozdělení podle dep vypadá jinak?",
   recapGiven: "Před pátráním a těsně před podpisem",
+  meanGap: "Průměrný rozdíl",
+  rosterRates:
+    "Z rozpisu tento měsíc zmizelo 20 % lidí na denní a 10 % na noční.",
+  scopeBonus: "3 měsíce · bez záskoků",
+  scopeRelief: "Jen pondělí + test",
+  scopeTest: "Jen test · bez záskoků",
+  scopeVolunteer: "Jen pondělí · odhad",
+  signedCost: "Při podpisu",
+  oneNightOnly:
+    "Záskoky pokryly jedinou noc. Na další směny a trvalé obsazení míst bylo ještě potřeba najít peníze.",
+  draftQuestion:
+    "Hodnotíš stejné rozhodnutí jinak? Co bylo známo při podpisu návrhu?",
+  beforeSignature: "Před podpisem",
+  ledgerEcho:
+    "Jo přikládá výkaz. Osm odchodů je v obvyklém rozmezí šesti až devíti. Na pondělí ale pořád chybí osm lidí.",
+  hoursRisk:
+    "Šest z osmi posledních záskoků odpracovali dva lidé. Výkaz končí pátkem. Kdo zkontroluje víkend?",
+  hoursReply:
+    "Dispečink před obvoláváním prověří víkendové hodiny a odpočinek. Kde bude potřeba, objednáme záskok.",
+  payRisk:
+    "Polovina nabídek zahrnuje dopravu. Můžeme těch šest procent označit za rozdíl ve mzdě?",
+  payReply:
+    "Srovnejme zvlášť základní mzdu a příspěvky. Ani skutečný rozdíl nám sám o sobě neřekne, proč ti tři odešli.",
+  exitRisk:
+    "V jednom rozhovoru zazněla mzda i dojíždění. Co to říká o zbývajících dvou výpovědích?",
+  exitReply:
+    "Jejich důvody neznáme. Nabídneme jim důvěrný rozhovor a původní citaci nezveřejníme.",
+  editRisk:
+    "Čtyři z dvanácti včasných rozpisů se změnily těsně před směnou. Jak zjistíš skutečný předstih?",
+  editReply:
+    "Zaznamenejme, kdy se každý dozvěděl o poslední změně. Týmy porovnejme podle původně přiděleného předstihu.",
+  trendRisk:
+    "Tři výpovědi za měsíc už tu byly. Vzrostlo skutečně riziko odchodu?",
+  trendReply:
+    "K porovnání podílů potřebujeme velikost týmu na začátku každého měsíce. Samotné počty o mzdě nic neříkají.",
+  correctAndCommit: "Nahradit třetí řádek, odpovědět a podepsat",
+  replacement: "Nové znění třetího řádku",
+  bonusCondition:
+    "Finanční oddělení souhlasí jen na tři měsíce. „Před prodloužením chceme důvěrnou zpětnou vazbu od těch, kteří odešli, a férové srovnání, kolik lidí zůstalo.“ Jo kvůli pondělku volá na provoz.",
+  bonusCallback:
+    "Jo zapisuje do formuláře riziko přesčasů. „Na provozu jsem si vyžádala osm jmen. Zavolají mi, na kolik to vyjde.“ Celý rozpočet padne na příplatek.",
+  trialCauseStory:
+    "Dispečink obsadil šest míst a dvě práce odložil. Podle dohody z hovoru v depu Harbor porovnali přidělené termíny se skutečným vyvěšením. Vedoucí dál odkládali nejisté směny. Pro srovnání je tým ponechal v původně přidělených skupinách.",
+  trialEditsStory:
+    "Dispečink obsadil šest míst a dvě práce odložil. V depu Harbor teď zapisují, kdy lidé dostali poslední změnu. U několika „včasných“ rozpisů jim na plánování zbyly necelé dva dny.",
 };

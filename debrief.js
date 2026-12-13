@@ -61,10 +61,10 @@ function checkedRecords() {
         "recapCrt",
         `
  <p>${tr("recapSlots")}</p>${table(true, true)}
- <p>${tr("recapMix")}</p><p class="lesson">${tr("recapCause")}</p>
+ <p>${tr("recapMix")} ${tr("mixNotice")}</p><p class="lesson">${tr("recapCause")}</p>
  ${sent.extra === "edits" ? extraNote(sent.extra) : ""}
  <div class="replay"><p>${tr("recapSim")}</p>
- ${btn("counterfactual", tr("whatIf"), "link")}${btn("simulate", tr("runTheMonthAgain"), "link")}</div>`,
+ ${btn("counterfactual", tr("whatIf"), "link")}${btn("simulate", tr("shuffleVacancies"), "link")}</div>`,
       )
     : "";
   return (archiveAtStart ? ledger : "") + board + files + phone + terminal;
@@ -121,13 +121,13 @@ function recommendation() {
     test: "recapTest",
     volunteer: "recapVolunteer",
   };
-  const budget = `<div class="signedBudget"><b>${plan.title}</b>${balance(state.ending, addPilot)}</div>
+  const budget = `<div class="signedBudget"><b>${plan.title}</b>${balance(state.ending, addPilot, true)}</div>
  <p>${tr(planRecaps[state.ending])}${addPilot ? " " + tr("recapPilot") : ""}</p>`;
   const records = shortcut
     ? ""
     : `<p class="sentRecords"><b>${tr("evidenceSent")} · ${state.sent.map((k) => clues[k].name).join(" + ")}</b>
  ${tr(pairFindings[pairId(state.sent)])}</p>
- <div class="signedDraft"><b>${tr("recapLine")}</b>${signedLine(wording)}</div>`;
+ <div class="signedDraft"><b>${tr("recapLine")}</b>${state.dispatch.replaced && Object.hasOwn(wordings, state.dispatch.replaced) ? `<s>${tr(wordings[state.dispatch.replaced])}</s>` : ""}${signedLine(wording)}</div>`;
   return chapter(
     "door",
     tr("finalCall"),
@@ -155,7 +155,7 @@ function outcomeReview() {
     tr("label30DaysLater"),
     "recapResult",
     `
- <p>${outcomeStory()}</p><p>${tr("recapOutcome")}</p>
+ <p>${outcomeStory()}</p><p>${["volunteer", "relief"].includes(state.ending) ? tr("oneNightOnly") + " " : ""}${tr("recapOutcome")}</p>
  <p class="lesson"><b>${tr("recapNext")}</b> · ${signedAgainstEvidence() ? tr("auditLesson") : plan.lesson}</p>`,
   );
 }

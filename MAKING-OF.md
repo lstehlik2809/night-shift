@@ -31,7 +31,7 @@ The case debrief follows the questions behind Jo’s decision, regardless of the
 
 **Roster board**
 
-Four of 20 day workers left that roster (20%). Eight of 80 night workers left theirs (10%). Day’s share is twice as high. These are one-month losses from the starting cohorts. Comparing counts alone answers a different question about holes to fill. Neither number establishes a resignation rate.
+Four of 20 day workers left that roster (20%). Eight of 80 night workers left theirs (10%). Day’s share is twice as high. These are one-month losses from the starting cohorts. Comparing counts alone answers a different question about holes to fill. Neither number establishes a resignation rate. One person on days moves the rate by five percentage points. Check several months before treating a single month’s ranking as a pattern.
 
 **Personnel files**
 
@@ -43,11 +43,15 @@ The survey kiosk was inaccessible at 05:30, when 60 people finished. Of the 12 w
 
 **Dispatch terminal**
 
-Both groups have 10 unfilled shifts in 40. With early publication, 30 of 40 shifts come from Hill, where gaps are more frequent. With late publication, only 10 of 40 do. Within Harbor the rates are 10% early and 20% late. Within Hill they are 30% and 40%. The difference is ten percentage points in each depot. Staffing certainty might affect when rosters are published and whether shifts get filled. This comparison cannot identify the effect of publishing earlier.
+Both groups have 10 unfilled shifts in 40. With early publication, 30 of 40 shifts come from Hill, where gaps are more frequent. With late publication, only 10 of 40 do. Within Harbor the rates are 10% early and 20% late. Within Hill they are 30% and 40%. The difference is ten percentage points in each depot. Hill has a local rule to publish most shifts early. Within each depot, staffing certainty might affect when rosters are published and whether shifts get filled. This comparison cannot identify the effect of publishing earlier.
 
-**Why run the month again?**
+**How often would a shuffle produce a gap this large?**
 
-The optional simulator draws 80 independent outcomes per month. Within each depot, the model gives early and late slots the same probability of going unfilled. Harbor uses 7/40 (17.5%) and Hill uses 13/40 (32.5%). These are estimates pooled over notice periods from a single fictional month. The earlier uniform 25% model was a simpler illustration. Using different rates makes it easier to follow the same depots across the case and the simulation. The group sizes stay at 10 early and 30 late for Harbor, 30 early and 10 late for Hill. The screen counts months where both late rates exceed their respective early rates by at least ten percentage points. The comparison uses integer counts before rounding. After a prediction, the first run covers 100 months. The display shows the last month alongside the cumulative count. The exact chance of a match under these assumptions is about 8.88% per month. Your observed frequency will vary.
+Imagine that all 40 slots within each depot are equally likely to be vacant, regardless of notice. Shuffle Harbor’s seven vacancies among its 10 early and 30 late slots, and Hill’s 13 among its 30 early and 10 late slots. The two shuffles are independent. Each samples without replacement, keeping both vacancy totals and all four group sizes fixed.
+
+In each depot subtract the early vacancy rate from the late rate. Average the two signed differences, giving each depot equal weight. A gap of +20 points in one depot and −20 in the other would cancel out. The observed mean is +10 percentage points. Count any shuffle with a mean of at least +10 or at most −10. The code checks the threshold before rounding. Your first 100 shuffles and any further draws contribute to the running tally.
+
+The exact probability of a match under this model is about 54.73%. To reproduce it, let x be the number of early vacancies at Harbor and y the number of late vacancies at Hill. Each is a draw of ten slots from 40, with seven and thirteen vacancies respectively. The signed mean as a proportion is (4(y − x) − 6)/60. Sum the products of the two hypergeometric probabilities over all pairs where |4(y − x) − 6| ≥ 6. The game samples these outcomes, so results vary.
 
 The one-slot exercise lets you leave an extra early shift open or fill a late vacancy in either depot. Changing Harbor early from 1/10 to 2/10 or Hill late from 4/10 to 3/10 removes that depot’s ten-point gap. Changing Harbor late from 6/30 to 5/30 or Hill early from 9/30 to 10/30 leaves a gap of about 6.7 points. Switching columns restores the first one. Each experiment starts with the original records.
 
@@ -55,17 +59,17 @@ This illustrates variation under one deliberately simple assumption. It gives no
 
 **The optional archive and records request**
 
-The folded sheet near the lamp shows 89 departures from nights across the preceding twelve months, averaging 7.4. The combined count includes transfers. Even an ordinary month for this count could be a bad one for resignations. After two investigations you can also request one of five files. The archive is independent of that choice. The files address motives, overtime, comparable pay, schedule revisions or the history of resignations. None resolves the case alone.
+The folded sheet near the lamp shows 89 departures from nights across the preceding twelve months, averaging 7.4. The combined count includes transfers. Even an ordinary month for this count could be a bad one for resignations. After two investigations you can also request one of five files. The archive is independent of that choice. The files address motives, overtime, comparable pay, schedule revisions or the history of resignations. When a file bears directly on a caller’s question, the caller uses its details. If you found the ledger, Jo gets its context alongside your two pinned records. None resolves the case alone.
 
 **A Bayesian habit**
 
 Before seeing the evidence and again before signing, estimate the probability of one claim. Was low pay the main reason at least five of the eight left nights? The five buttons record coarse, subjective estimates. There is no score. The debrief asks whether a finding would be more likely under one explanation than another. For example, observing a single mention of pay in a self-selected interview could be quite plausible even if most people moved for other reasons. A large change in belief deserves a reason.
 
-The case supplies no likelihood model for motives and the explanations can overlap. The game never calculates a posterior. The terminal simulation concerns a different question about vacancies under an assumed zero effect of notice. Its frequency is unrelated to the player’s estimate about pay.
+The case supplies no likelihood model for motives and the explanations can overlap. The game never calculates a posterior. An estimate made before signing the shortcut stays with that signature. Reopening the case leaves the final call estimate blank. The terminal simulation concerns a different question about vacancies under an assumed zero effect of notice. Its frequency is unrelated to the player’s estimate about pay.
 
 **The staffing fund**
 
-All prices are fictional. Spending the full £24,000 on 72 people for three months works out to about £111 each per month. That leaves Monday’s cover to Operations. Eight relief shifts at £450 plus £2,000 of pilot staff time cost £5,600. The trial alone costs £2,000. Four premiums at £300 and four relief shifts at £450 cost £3,000, or £5,000 if you also commission the trial. Each volunteer replaced by relief adds £150. The scripted outcome assumes four volunteers. The amounts show commitments from this fund only. Emergency overtime, lost output and retention benefits are outside the calculation.
+All prices are fictional. Spending the full £24,000 on 72 people for three months works out to about £111 each per month. That leaves Monday’s cover to Operations. Eight relief shifts at £450 plus £2,000 of pilot staff time cost £5,600. The trial alone costs £2,000. Four premiums at £300 and four relief shifts at £450 cost £3,000, or £5,000 if you also commission the trial. Each volunteer replaced by relief adds £150. The scripted outcome assumes four volunteers. The cards compare commitments from the same fund at signature. Only the bonus lasts three months. Cover buys Monday night alone. Subsequent shifts and permanent replacements still need a plan. The follow-up reports the original commitment because later spending is unknown. Emergency overtime, lost output and retention benefits are outside the calculation.
 
 **Handover codes**
 
@@ -75,7 +79,7 @@ The corrected code is 8360. Eight positions need cover, three people resigned, a
 
 **The last call**
 
-Four plans and six possible pairs of evidence yield 24 combinations. The selected plan and attached evidence determine which concern Jo, Mara, Finance or the Harbor supervisor raises. The player also signs one of three statements about posting dates. Finance challenges causal claims in either direction and the player can revise the sentence. The caller also reacts to the earlier survey conversation. A request to identify an employee raises a confidentiality concern that the player can address before committing. The player can answer, change the evidence, change the plan or proceed without addressing the concern. Unresolved questions hold up renewal. The debrief records the decision actually sent, even if a player later experiments with another pairing.
+Four plans and six possible pairs of evidence yield 24 combinations. The selected plan and attached evidence determine which concern Jo, Mara, Finance or the Harbor supervisor raises. Every plan includes line three of Jo’s morning brief about posting dates. If it claims that earlier posting works or has no effect, the player can edit it, accept a visible correction with the reply, or send the original without answering. The debrief shows the correction alongside the original. The caller also reacts to the earlier survey conversation. A request to identify an employee raises a confidentiality concern that the player can address before committing. The player can answer, change the evidence, change the plan or proceed without addressing the concern. Jo takes unresolved questions to the next staffing review. The debrief records the decision actually sent, even if a player later experiments with another pairing.
 
 Paying a recurring bonus, booking immediate relief, piloting changes alone and arranging a one-night premium all have different consequences. Two questions matter. How do you cover Monday? How do you learn why people left? The scripted endings are possibilities written for discussion. A second possible future holds the choice fixed while changing circumstances. Ask how much of a decision the team would defend with the information available at the time. Comparing endings cannot identify a causal effect.
 

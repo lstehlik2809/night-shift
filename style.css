@@ -1912,7 +1912,7 @@ dialog .badges button[aria-pressed="true"]:disabled {
     margin: 13px 0 17px;
   }
   .decision {
-    width: min(790px, 94vw);
+    width: min(898px, 94vw);
   }
   .plans {
     display: grid;
@@ -2835,5 +2835,61 @@ summary {
   .debrief .workPrompt {
     border: 1px solid;
     padding: 6pt 9pt;
+  }
+}
+.scope,
+.replacement {
+  display: block;
+  color: var(--cream);
+}
+.scope {
+  font:
+    700 1rem/1.26 Barlow,
+    sans-serif;
+  margin-bottom: 3px;
+}
+.replacement {
+  margin: 6px 0 10px;
+  padding-left: 9px;
+  border-left: 2px solid var(--aqua);
+}
+#draw .monitor p b {
+  color: var(--gold);
+  white-space: nowrap;
+}
+@media print {
+  .debrief .scope {
+    font-size: 10pt;
+    display: inline;
+    margin-right: 8pt;
+  }
+}
+
+@media screen and (min-width: 621px) {
+  .plans .note {
+    align-items: stretch;
+    line-height: 1.28;
+  }
+  .plans .note > span {
+    display: flex;
+    flex-direction: column;
+  }
+  .plans .balance {
+    margin-top: auto;
+    padding-top: 6px;
+  }
+}
+.sim .estimates {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.sim .estimates button {
+  min-height: 44px;
+  padding: 8px;
+}
+@media (max-width: 480px) {
+  .sim .estimates {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

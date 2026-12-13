@@ -59,7 +59,7 @@ Use a pointer or touch, or move with Tab and activate with Enter. Escape closes 
 
 **Optional exercise**
 
-After the dispatch terminal, choose **What if one slot changed?** and change one shift. Select the same button to undo or the other column to switch the experiment. Then choose **Run the month again**. Each depot has its own vacancy rate in this simulation. Posting early has zero effect by design. Predict how many of the first 100 months will show at least ten percentage points more vacancies with late notice in both depots. Simulate 100 more months and discuss which assumptions would be shaky in a real depot.
+After the dispatch terminal, choose **What if one slot changed?** and change one shift. Select the same button to undo or the other column to switch the experiment. Then choose **Shuffle the vacancies**. Keep the same seven vacancies at Harbor and thirteen at Hill. Imagine each slot in its depot has an equal chance of being vacant. Predict how many of 100 shuffles will show an average gap of at least ten percentage points in either direction. Which features of real shifts would make that assumption hard to defend?
 
 ## Running and maintaining the game
 

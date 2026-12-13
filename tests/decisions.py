@@ -1,4 +1,5 @@
-"""Reproduce the 2.0 review findings and check the new 3.0 decision paths."""
+"""Check the statistical exercises, decision paths and case debrief."""
+from math import comb
 import os
 import sys
 import subprocess
@@ -28,18 +29,20 @@ with sync_playwright() as pw:
           }
         }""", steps)
 
-    play("start", "gut-wait", "board", *(["plus-day"]*4), "plus-night", "plus-night", "check",
+    play("start", "gut-wait", "notes", "before-70", "close", "board", *(["plus-day"]*4), "plus-night", "plus-night", "check",
          "close", "phone", "call-crew", "call-tech")
     page.fill("#miss", "60")
     play("check", "close", "phone", "reply-private", "close", "door")
     page.keyboard.type("8800")
     page.keyboard.press("Enter")
-    play("shortcut", "later")
+    play("draft-30", "shortcut", "later")
+    assert page.evaluate("state.dispatch.confidence === 30")
     assert page.locator(".ending h1").text_content() == "Five familiar faces."
     play("debrief")
     assert page.locator(".chapter").count() == 5
     assert page.evaluate("panel.textContent.includes(tr('recapDraft'))")
-    assert not page.locator(".signedDraft, .replay, .sentRecords, .belief").count()
+    assert not page.locator(".signedDraft, .replay, .sentRecords").count()
+    assert page.locator("dialog .belief .estimate").text_content() == "70% → 30%"
     play("close", "resume", "files", "slip-1", "check")
     assert "copy" in page.locator("#warning").text_content()
     play("slip-6", "badge-18", "badge-39", "badge-58", "check", "close", "board",
@@ -62,8 +65,42 @@ with sync_playwright() as pw:
         assert page.locator(".ticks .changed").count() == 0
     assert page.evaluate("JSON.stringify(depotRows)") == original
 
+    # x = Harbor early vacancies, y = Hill late vacancies (the two groups of ten).
+    # Enumerate their independent hypergeometric distributions, including ties.
+    def weight(k, slots):
+        return comb(slots, k) * comb(40-slots, 10-k) / comb(40, 10)
+
+    cases = page.evaluate("""() => Array.from({length:8},(_,x) =>
+        Array.from({length:11},(_,y) => meanGap([
+          ["Harbor",x,10,7-x,30],["Hill",13-y,30,y,10]])))""")
+    expected = 0
+    for x, row in enumerate(cases):
+        for y, result in enumerate(row):
+            delta = 4*(y-x)-6
+            assert abs(result["points"] - 100*delta/60) < 1e-8
+            assert result["match"] == (abs(delta) >= 6)
+            if result["match"]:
+                expected += weight(x, 7) * weight(y, 13)
+    assert abs(expected - 0.547273224) < 1e-9
+    sampled = page.evaluate("""() => {
+      let seed=12345, hits=0;
+      const random=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
+      for(let i=0;i<25000;i++){
+        const rows=depotRows.map(row=>shuffleDepot(row,random));
+        rows.forEach(([,a,n,b,m],j)=>{
+          if(a<0 || a>n || b<0 || b>m || a+b!==[7,13][j] ||
+             n!==[10,30][j] || m!==40-n) throw Error('shuffle totals');
+        });
+        hits+=meanGap(rows).match;
+      }
+      return hits/25000;
+    }""")
+    assert abs(sampled - expected) < 0.012, sampled
     page.reload()
     play("start", "notes")
+    assert not page.locator('[data-do="before-70"]').count()
+    assert page.evaluate("""['rosterRates','trueLoss'].every(k =>
+        document.querySelector('.report').textContent.includes(tr(k)))""")
     assert page.locator(".report s").count() == 3
     play("close")
     for clue in ["board", "files", "phone", "crt"]:
@@ -84,9 +121,10 @@ with sync_playwright() as pw:
         page.keyboard.type(code)
         page.keyboard.press("Enter")
         assert "five transfers" in page.locator("dialog").inner_text()
-        play("shortcut", "later")
+        play("draft-50", "shortcut", "later")
         assert "Finance lays your notes" in page.locator(".ending").inner_text()
         play("resume")
+        assert page.evaluate("state.finalConfidence === null")
     play("door")
     page.keyboard.type("83601")
     assert page.locator(".fields strong").all_text_contents() == ["8","3","6 0"]
@@ -100,6 +138,7 @@ with sync_playwright() as pw:
     play("plan-bonus", "pin-files", "pin-board", "decide", "plan-test")
     assert page.locator(".pin[aria-pressed=true]").count() == 0
     play("pin-board", "pin-phone", "word-balanced", "defend", "send")
+    assert page.evaluate("state.dispatch.confidence === null")
     assert "Dispatch has the list" in page.locator(".ending").inner_text()
     play("later")
     if os.getenv("CHECK_PDF"):
@@ -147,9 +186,43 @@ with sync_playwright() as pw:
             click('close');
             count++;
           }
-          return count;
+          const calls=[
+            ['bonus','phone','','budget','bonusCallback'],
+            ['bonus','files','','reason','bonusCondition'],
+            ...['pay','trend','exits'].map(file=>['bonus','files',file,file,'bonusCondition']),
+            ['test','crt','','cause','trialCauseStory'],
+            ['test','crt','edits','edits','trialEditsStory'],
+            ['volunteer','files','hours','hours'],
+            ['volunteer','crt','','noise'],
+            ['volunteer','crt','edits','edits'],
+            ['relief','crt','','noise']
+          ];
+          for(const [plan,key,extra,topic,story] of calls)
+          for(const word of ['cause','zero'])
+          for(const reply of ['send','insist']){
+            Object.assign(state,{archive:true,extra,plan:'',pins:[],addPilot:false});
+            click('decide'); click('plan-'+plan);
+            if(plan==='volunteer' && key==='crt')click('pilot');
+            click('pin-board');click('pin-'+key);click('word-'+word);click('defend');
+            check(panel.textContent.includes(tr('ledgerEcho')),'ledger');
+            check(panel.querySelector('.replacement').textContent.includes(tr('trueNotice')),'preview');
+            click(reply);
+            const corrected=reply==='send';
+            check(state.challenge===topic,plan+key+state.challenge);
+            check(state.dispatch.wording===(corrected?'balanced':word),'signature');
+            check(state.dispatch.replaced===(corrected?word:''),'revision');
+            if(corrected && plan==='bonus')check(signOffStory()===tr(story),'conditions');
+            click('later');
+            if(corrected && plan==='test')check(outcomeStory().includes(tr(story)),'callback');
+            click('debrief');
+            check(!!panel.querySelector('.signedDraft s')===corrected,'signed copy');
+            check(panel.textContent.includes(objections[topic][1]),'caller');
+            check(!panel.textContent.includes('undefined'),'translations');
+            click('close');
+          }
+          return count + calls.length*4;
         }""")
-        assert total == 48
+        assert total == 92
         print(locale, total, "decision paths passed")
     assert not errors, errors
     browser.close()

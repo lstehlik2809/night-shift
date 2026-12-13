@@ -111,7 +111,7 @@ messages.de = {
   joIsOnTheOtherLine: "Jo ist in der anderen Leitung",
   theTransferSlipsBelongWithJo:
     "Vergleiche die Versetzungen mit Jos Dienstplan. Prüfe die eingekreiste Zahl.",
-  runTheMonthAgain: "Monat simulieren",
+  shuffleVacancies: "Offene Einsätze neu verteilen",
   reviewEvidence: "Belege prüfen",
   nightRosterCorrection: "Nachtschicht / Korrektur",
   whatGoesInJoSReport: "Was gehört in Jos Bericht?",
@@ -140,7 +140,7 @@ messages.de = {
   askItToIdentifyTheUnhappy:
     "Bitte die IT um den Namen der unzufriedenen Person für ein vertrauliches Gespräch.",
   solRefusesWePromisedConfidentialityGive:
-    "Sol lehnt ab. „Wir haben Vertraulichkeit zugesagt. Gib Mara und mir zehn Minuten, dann finden wir einen Weg für beide Schichten.“",
+    "Sol lehnt ab. „Wir speichern keine Namen. Ein Abgleich der Antwortzeiten mit dem Ausstempeln könnte jemanden erkennbar machen. Wir haben Vertraulichkeit zugesagt.“",
   putPayFirst: "Bezahlung in den Fokus rücken",
   schedulingLooksPopularTellFinanceTo:
     "Die Dienstzeiten scheinen beliebt. Lass die Prämie kalkulieren.",
@@ -213,12 +213,12 @@ messages.de = {
   whoseRateIsHigherInEach:
     "Welche Quote ist in jeder Zeile höher? Positiv bedeutet mehr unbesetzte Einsätze bei später Ankündigung.",
   terminalSimulation: "Rechner / Simulation",
-  supposeEveryReliefSlotHasThe:
-    "Angenommen, der Vorlauf hat <b>keinen Einfluss</b>. Unabhängig voneinander bleiben Stellen in Harbor mit 17,5 % und in Hill mit 32,5 % Wahrscheinlichkeit offen. Schätzungen aus einem Monat.",
-  anotherMonth: "Noch ein Monat",
+  shuffleModel:
+    "Angenommen, der Vorlauf hat keinen Einfluss und jeder Einsatz im Depot bleibt mit gleicher Wahrscheinlichkeit offen. Die Anzahl früher und später Angebote bleibt gleich. Rechne pro Depot spät minus früh und bilde dann den Mittelwert. +20 und −20 heben sich auf. +10 und −10 zählen beide.",
+  shuffleAgain: "Neu mischen",
   run100More: "100 weitere",
-  howOftenIsTheLateRate:
-    "Selbst ohne Wirkung kann dieser Abstand zufällig auftreten. Die Häufigkeit sagt uns nicht, ob frühere Pläne bei Northline helfen.",
+  shuffleInterpretation:
+    "So große Abstände kommen beim Mischen häufig vor. Die Prozentzahl gibt deren Häufigkeit an. Wie wahrscheinlich es ist, dass der Vorlauf nichts bewirkt, lässt sich daraus nicht ablesen.",
   returnToTerminal: "Zurück zum Rechner",
   waitingForDispatch: "Warten auf die Leitstelle",
   theGateOpensWhenTheHandover:
@@ -311,7 +311,7 @@ messages.de = {
   handoverAccepted2359: "Übergabe bestätigt / 23:59",
   oneFundEightOpenPosts: "Ein Budget. Acht offene Stellen.",
   iCanPayForABlanket:
-    "Ich kann eine Prämie für alle oder Ersatz für Montag bezahlen. Die Leitstelle kann Freiwillige und Vertretungen kombinieren. Ein Test bindet Personal. Was soll ich unterschreiben?",
+    "Was sagen wir heute zu? Die Zulage läuft drei Monate, der Ersatz gilt für eine Nacht. Für die Zeit nach Montag brauchen wir einen Besetzungsplan.",
   reviewTheEvidence: "Belege ansehen",
   callToJoEvidence: "Anruf bei Jo / Belege",
   callJo: "Jo anrufen",
@@ -340,7 +340,7 @@ messages.de = {
   allEightOpeningsCheckTheRelief:
     "Alle acht. Prüfen wir Qualifikationen und Ruhezeiten der Vertretungen.",
   canIPutTenPointsFewer:
-    "Kann ich zehn Prozentpunkte weniger unbesetzte Dienste einplanen?",
+    "Können wir den beobachteten Abstand von zehn Punkten pro Depot für nächsten Monat einplanen?",
   noOneSlotInTenCan:
     "Nein. Ein Einsatz von zehn kann den Abstand aufheben. Wir brauchen einen fairen Vergleich mit mehr Diensten.",
   pickTwoEntriesFirst: "Wähle zuerst zwei Einträge.",
@@ -354,7 +354,7 @@ messages.de = {
   joFiledTheDraftBeforeAll:
     "Jo reichte den Entwurf ein, obwohl noch Fragen offen waren.",
   unanswered:
-    "Offene Frage ({who}). Die Finanzabteilung setzt die Verlängerung aus.",
+    "{who} · Diese Frage blieb offen. Jo nimmt sie in die nächste Personalbesprechung mit.",
   label30DaysLater0530: "30 Tage später / 05:30",
   label0001Platform4: "00:01 / Gleis 4",
   label0000OnBoard: "00:00 / Im Zug",
@@ -462,9 +462,10 @@ messages.de = {
   undo: "Rückgängig",
   lateGap: "Abstand · spät − früh",
   predict:
-    "In wie vielen von 100 Monaten gäbe es in beiden Depots bei später Meldung mindestens 10 Prozentpunkte mehr Lücken?",
+    "Nimm den Mittelwert beider Abstände. Bei wie vielen von 100 Verteilungen beträgt er mindestens 10 Prozentpunkte, egal in welche Richtung?",
   yourGuess: "Deine Schätzung pro 100",
-  matches: "Monate mit mindestens +10 Prozentpunkten in beiden Depots",
+  matches:
+    "Verteilungen mit mindestens 10 Punkten mittlerem Abstand in beliebiger Richtung",
   amendBoard: "Prüfe zuerst Jos Plan.",
   amendPhone: "Antworte zuerst Jo.",
   amendMore: "Prüfe die übrigen Unterlagen, bevor du den Entwurf änderst.",
@@ -484,7 +485,7 @@ messages.de = {
     "Acht Lücken, keine Zusage. Die Leitstelle soll die übliche Liste abtelefonieren und offene Stellen melden.",
   trialCallback:
     "„Die Leitstelle hat die Liste. Zwei gehen nicht ran. Wann greifen wir auf die Reserve zurück?“ Im Gespräch hörst du die Türen zufallen.",
-  restRisk: "Letztes Mal waren es dieselben vier. Wer prüft die Ruhezeiten?",
+  restRisk: "Wir fragen immer dieselben Leute. Wer prüft die Ruhezeiten?",
   restReply:
     "Die Leitstelle prüft Zeiten und Qualifikation. Fehlt Ruhezeit, buchen wir Ersatz, auch bei einer Zusage.",
   privacyEcho:
@@ -506,9 +507,9 @@ messages.de = {
   futureTest:
     "Auf Kundenwunsch rutschen zwei Aufträge auf Dienstag. Montag läuft glatt. Jo fragt, ob es am neuen Plan lag.",
   futureVolunteer:
-    "Ein Sturm sperrt die Strecke. Die vier Freiwilligen warten im Depot. Die Finanzabteilung fragt, warum ihr eine Schicht ohne Einsatz bezahlt habt.",
+    "Ein Sturm legt die Strecke lahm. Vier Freiwillige und vier Aushilfen warten im Depot. Die Finanzabteilung fragt, warum acht ungenutzte Einsätze bezahlt wurden.",
   futureQuestion:
-    "Bewertest du die Entscheidung jetzt anders? Was konntest du um 23:40 wissen?",
+    "Würdest du anders urteilen? Was wusstest du beim Anruf um 23:59 Uhr?",
   yourShift: "Deine Schicht in People Analytics",
   didBoard: "Quoten verschieden großer Teams verglichen",
   didFiles: "Wechsel und Kündigungen getrennt",
@@ -547,7 +548,7 @@ messages.de = {
     "Acht liegt zwischen 6 und 9 wie im Vorjahr. Ob Kündigungen zunehmen, bleibt offen.",
   request: "Eine letzte Anfrage",
   requestPrompt:
-    "Das Archiv schließt um Mitternacht. Zeit für eine einzige Akte. Welche könnte deinen Rat ändern?",
+    "Das Archiv kann vor Mitternacht eine Akte schicken. Welche hilft dir bei der Entscheidung? Jo kann sie bei einer passenden Frage anführen.",
   requestAction: "Akte anfordern",
   askExits: "Austrittsgespräche",
   askHours: "Überstunden",
@@ -573,12 +574,12 @@ messages.de = {
   bigShift:
     "Eine von 30 Stellen ändert die Quote um nur 3,3 Punkte. Ein Abstand bleibt.",
   simQuestion:
-    "„Kann der Abstand durch Zufall entstehen?“ Stell dir vor, der Zeitpunkt hätte keinen Einfluss. Wir spielen dieselben 80 Stellen 100-mal durch.",
+    "Könnte ein so großer Abstand zufällig entstehen? Verteile die 7 offenen Einsätze in Harbor und die 13 in Hill jeweils zufällig auf die 40 Plätze im Depot.",
   modelDetails: "So funktioniert die Ziehung",
   actualGap: "Vormonat · spät minus früh",
   lastDraw: "Nur letzte Ziehung",
-  bothHit: "Beide Abstände erreichen +10",
-  notBoth: "Mindestens ein Abstand unter +10",
+  gapCounted: "Zählt",
+  gapBelow: "Unter der Schwelle",
   fund: "Personalbudget",
   leftOver: "Übrig",
   pilotPlan:
@@ -592,7 +593,8 @@ messages.de = {
     "Schätzung · 4 Zulagen × 300 £ + 4 Aushilfen × 450 £. Pro fehlender Zusage kommen 150 £ dazu.",
   studyOutcome:
     "Beim zusätzlichen Test haben Freiwillige gruppenübergreifend Schichten getauscht. Jo fragt, wie sich das erfassen lässt.",
-  editLine: "Welchen Satz unterschreibst du für die Finanzabteilung?",
+  editLine:
+    "Jos Bericht geht bei jedem Plan an die Finanzabteilung. Wie formulierst du Zeile 3 zum Vorlauf?",
   claimCause: "Eine Woche Vorlauf senkt die Leerstandsquote um zehn Punkte.",
   claimZero:
     "Beide Gesamtquoten liegen bei 25 %. Früherer Aushang hat keine Wirkung.",
@@ -615,7 +617,7 @@ messages.de = {
   optional: "Freiwillig",
   mixQuestion: "Warum gleiche Gesamtquoten?",
   mixNotice:
-    "In Hill bleiben mehr Stellen frei. Von dort kommen 30 der 40 frühen, aber nur 10 der 40 späten Ausschreibungen. Diese Mischung verdeckt den Abstand.",
+    "Hill schreibt die meisten Einsätze laut Vorgabe früh aus. Dort ist Ersatz schwerer zu finden. Von dort kommen 30 der 40 frühen, aber nur 10 der 40 späten Angebote. Das verdeckt den Abstand.",
   deskTip: "Zwei Belege vergleichen",
   made: "Luděk Stehlík entwickelte die Spielidee und nutzte für die Umsetzung vor allem ChatGPT Astra 6.3. Claude Opus 5.5 und Gemini Neon prüften das Spiel während der Entwicklung.",
   recapLead:
@@ -623,7 +625,7 @@ messages.de = {
   recapStart: "Dein erster Impuls",
   recapBoard: "Welches Team verlor anteilig mehr Leute?",
   recapRates:
-    "Nachts fehlten doppelt so viele Namen, doch das Team war viermal so groß. Im Nachtdienst ging jede zehnte Person, im Tagdienst jede fünfte. Jo braucht die Anzahl für die Einsatzplanung und die Anteile für den Vergleich unterschiedlich großer Teams.",
+    "Für die Einsatzplanung braucht Jo die Anzahl, zum Vergleich die Anteile. Diesen Monat war der Anteil tagsüber doppelt so hoch. Doch eine Person im Tagdienst ändert ihn um fünf Punkte. Prüfe mehrere Monate, bevor du ein Muster ableitest.",
   recapPilot:
     "Du hast auch einen Versuch mit früheren Dienstplänen finanziert.",
   recapFiles: "Wie viele haben Northline tatsächlich verlassen?",
@@ -648,7 +650,7 @@ messages.de = {
   recapCause:
     "In beiden Depots lag der Anteil offener Stellen bei später Ankündigung zehn Prozentpunkte höher. Wer schon Ersatz hat, kann aber vielleicht früher planen. Eine von zehn Stellen kann den Abstand aufheben. Teste den Vorlauf, bevor du mit zehn Punkten rechnest.",
   recapSim:
-    "Ändere eine Stelle und vergleiche die Gruppengrößen. Spiele dann Monate durch, in denen der Vorlauf nichts bewirkt. Wie oft treten trotzdem beide Abstände auf?",
+    "Ändere einen Einsatz und vergleiche die Gruppengrößen. Verteile dann die offenen Einsätze zufällig. Wie oft ist der mittlere Abstand in beliebiger Richtung mindestens so groß?",
   recapBelief: "Was sprach für den Lohn als Grund?",
   recapUp:
     "Deine Schätzung ist gestiegen. Welcher Hinweis sprach stärker für den Lohn als für andere Gründe?",
@@ -693,6 +695,51 @@ messages.de = {
   recapVolunteer:
     "Du hast für Montag eine Zulage angeboten und Ersatz für die restlichen Plätze vorgesehen. So blieb vor einer dauerhaften Zusage Zeit, nach den Gründen zu fragen. Kurzfristig galt es, die Erholung der Freiwilligen zu sichern.",
   recapMix:
-    "In beiden Gruppen blieb insgesamt jeder vierte Einsatz offen. Pro Depot zeigt sich ein Unterschied. In Hill war Ersatz schwerer zu finden. Von dort kamen 30 der 40 frühen, aber nur 10 der 40 späten Angebote. Das verdeckte den Unterschied.",
+    "In beiden Gruppen blieb insgesamt jeder vierte Einsatz offen. Warum sieht es pro Depot anders aus?",
   recapGiven: "Deine Schätzung vor der Untersuchung und vor der Unterschrift",
+  meanGap: "Mittlerer Abstand",
+  rosterRates:
+    "Abgänge vom Dienstplan diesen Monat · tagsüber 20 %, nachts 10 %.",
+  scopeBonus: "3 Monate · kein Ersatz",
+  scopeRelief: "Nur Montag + Test",
+  scopeTest: "Nur Test · kein Ersatz",
+  scopeVolunteer: "Nur Montag · Schätzung",
+  signedCost: "Bei Zusage gebunden",
+  oneNightOnly:
+    "Die Vertretung galt für eine Nacht. Weitere Nächte und dauerhafte Nachbesetzungen mussten gesondert finanziert werden.",
+  draftQuestion:
+    "Würdest du anders urteilen? Was wusstest du bei der Unterschrift unter den Entwurf?",
+  beforeSignature: "Vor der Unterschrift",
+  ledgerEcho:
+    "Jo legt das Register bei. Acht Abgänge liegen im üblichen Bereich von sechs bis neun. Am Montag fehlen dennoch acht Leute.",
+  hoursRisk:
+    "Zwei Leute übernahmen sechs der letzten acht Extraschichten. Die Liste endet am Freitag. Wer prüft das Wochenende?",
+  hoursReply:
+    "Die Disposition prüft vor jedem Anruf Wochenendstunden und Ruhezeiten. Wo nötig buchen wir Ersatz.",
+  payRisk:
+    "Die Hälfte der Angebote enthält Fahrtkosten. Ist das wirklich ein Lohnunterschied von 6 %?",
+  payReply:
+    "Vergleichen wir Grundlohn und Zulagen getrennt. Auch ein echter Abstand erklärt die drei Kündigungen nicht von selbst.",
+  exitRisk:
+    "In einem Gespräch ging es um Lohn und Arbeitsweg. Was sagt das über die anderen beiden Kündigungen?",
+  exitReply:
+    "Ihre Gründe kennen wir nicht. Bieten wir vertrauliche Gespräche an und schützen das Originalzitat.",
+  editRisk:
+    "Vier von zwölf frühen Plänen änderten sich kurzfristig. Wie misst du den tatsächlichen Vorlauf?",
+  editReply:
+    "Erfassen wir, wann jede Person die letzte Änderung bekam. Vergleichen wir die Teams nach ursprünglich zugeteiltem Vorlauf.",
+  trendRisk:
+    "Drei Kündigungen hatten wir schon. Ist das Risiko wirklich gestiegen?",
+  trendReply:
+    "Für die Quoten brauchen wir die Teamgröße zu Monatsbeginn. Die Zahlen allein sagen nichts über den Lohn.",
+  correctAndCommit: "Zeile 3 ersetzen, antworten und unterschreiben",
+  replacement: "Neue Zeile 3",
+  bonusCondition:
+    "Die Finanzabteilung stimmt nur für drei Monate zu. „Vor einer Verlängerung brauchen wir vertrauliche Rückmeldungen von Ausgetretenen und einen fairen Vergleich der Verbleibsquoten.“ Jo ruft wegen Montag die Einsatzleitung an.",
+  bonusCallback:
+    "Jo vermerkt das Überstundenrisiko. „Ich habe acht Namen bei der Einsatzleitung angefordert. Sie meldet sich mit den Kosten.“ Die Zulage bindet das ganze Budget.",
+  trialCauseStory:
+    "Die Disposition besetzte sechs Plätze und verschob zwei Aufträge. Wie vereinbart verglich Harbor geplante und tatsächliche Aushänge. Unsichere Einsätze wurden weiter später veröffentlicht. Für den Vergleich bleiben sie in den ursprünglich zugeteilten Gruppen.",
+  trialEditsStory:
+    "Sechs Plätze wurden besetzt, zwei Aufträge verschoben. Harbor erfasst jetzt, wann die letzte Änderung mitgeteilt wird. Bei mehreren „frühen“ Plänen blieben weniger als zwei Tage Vorlauf.",
 };

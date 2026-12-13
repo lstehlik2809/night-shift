@@ -106,18 +106,23 @@ function deliverFile(k) {
   );
 }
 const confidenceLevels = [10, 30, 50, 70, 90];
+// An abandoned shortcut must never prefill the final recommendation.
+function confidenceField(stage) {
+  if (stage === "draft") return [memo, "draftConfidence"];
+  return [state, stage === "before" ? "initialConfidence" : "finalConfidence"];
+}
 function confidence(stage) {
-  const field = stage === "before" ? "initialConfidence" : "finalConfidence";
-  return `<fieldset class="confidence"><legend><small>${tr("optional")} · ${stage === "before" ? "23:40" : tr("finalCall")}</small>${tr("confidence")}</legend>
- <div>${confidenceLevels.map((n) => `<button aria-pressed="${state[field] === n}" data-do="${stage}-${n}">${n}%</button>`).join("")}</div></fieldset>`;
+  const [model, field] = confidenceField(stage);
+  return `<fieldset class="confidence"><legend><small>${tr("optional")} · ${stage === "before" ? "23:40" : tr(stage === "draft" ? "beforeSignature" : "finalCall")}</small>${tr("confidence")}</legend>
+ <div>${confidenceLevels.map((n) => `<button aria-pressed="${model[field] === n}" data-do="${stage}-${n}">${n}%</button>`).join("")}</div></fieldset>`;
 }
 function setConfidence(stage, value) {
-  const field = stage === "before" ? "initialConfidence" : "finalConfidence";
-  state[field] = state[field] === value ? null : value;
+  const [model, field] = confidenceField(stage);
+  model[field] = model[field] === value ? null : value;
   for (const n of confidenceLevels)
     el(stage + "-" + n).setAttribute(
       "aria-pressed",
-      String(n === state[field]),
+      String(n === model[field]),
     );
   save();
 }
@@ -132,7 +137,7 @@ function beliefReview(label = tr("confidenceShort")) {
       ? `${a}% → ${b}%`
       : before
         ? `23:40 · ${a}%`
-        : `${tr("finalCall")} · ${b}%`;
+        : `${tr(state.ending === "shortcut" ? "beforeSignature" : "finalCall")} · ${b}%`;
   return `<div class="belief"><b>${label} · <span class="estimate">${estimates}</span></b></div>`;
 }
 
@@ -159,9 +164,19 @@ const money = (n) =>
 function cost(k, addPilot = false) {
   return planCosts[k] + (k === "volunteer" && addPilot ? 2000 : 0);
 }
-function balance(k, addPilot = false) {
+function balance(k, addPilot = false, signed = false) {
   const spend = cost(k, addPilot);
-  return `<span class="balance">${money(spend)} · ${tr("leftOver")} ${money(fund - spend)}</span>`;
+  const scope = {
+    bonus: "scopeBonus",
+    shortcut: "scopeBonus",
+    test: "scopeTest",
+    relief: "scopeRelief",
+    volunteer: addPilot ? "scopeRelief" : "scopeVolunteer",
+  }[k];
+  const amount = signed
+    ? `${tr("signedCost")} ${money(spend)}`
+    : `${money(spend)} · ${tr("leftOver")} ${money(fund - spend)}`;
+  return `<span class="balance"><span class="scope">${tr(scope)}</span>${amount}</span>`;
 }
 function budgetBar(k, addPilot = false) {
   return `<span class="track" aria-hidden="true"><i style="width:${(100 * cost(k, addPilot)) / fund}%"></i></span>`;

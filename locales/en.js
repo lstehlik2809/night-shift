@@ -110,7 +110,7 @@ messages.en = {
   joIsOnTheOtherLine: "Jo is on the other line",
   theTransferSlipsBelongWithJo:
     "The transfer slips belong with Jo’s roster. Check the figure she circled.",
-  runTheMonthAgain: "Run the month again",
+  shuffleVacancies: "Shuffle the vacancies",
   reviewEvidence: "Review evidence",
   nightRosterCorrection: "Night roster  /  Correction",
   whatGoesInJoSReport: "What goes in Jo’s report?",
@@ -140,7 +140,7 @@ messages.en = {
   askItToIdentifyTheUnhappy:
     "Ask IT to identify the unhappy respondent for a private call.",
   solRefusesWePromisedConfidentialityGive:
-    "Sol refuses. “We promised confidentiality. Give me ten minutes with Mara and we can get both shifts a way to reply.”",
+    "Sol refuses. “There are no names. Matching response times to clock-outs could identify someone. We promised confidentiality.”",
   putPayFirst: "Put pay first",
   schedulingLooksPopularTellFinanceTo:
     "Scheduling looks popular. Tell Finance to price the bonus.",
@@ -213,12 +213,12 @@ messages.en = {
   whoseRateIsHigherInEach:
     "Whose rate is higher in each row? A positive gap means more empty slots with late notice.",
   terminalSimulation: "Terminal  /  Simulation",
-  supposeEveryReliefSlotHasThe:
-    "Suppose notice has <b>no effect</b>. Each slot independently stays open with probability 17.5% at Harbor and 32.5% at Hill. These are estimates from one month.",
-  anotherMonth: "Another month",
+  shuffleModel:
+    "Imagine notice makes no difference and each slot in a depot is equally likely to be open. The numbers posted early and late stay fixed. Subtract early from late at each depot, then average the two signed gaps. +20 and −20 cancel out. Both +10 and −10 count.",
+  shuffleAgain: "Shuffle again",
   run100More: "Run 100 more",
-  howOftenIsTheLateRate:
-    "Even with no effect, a gap like this can happen by chance. This frequency cannot tell us whether earlier notice works at Northline.",
+  shuffleInterpretation:
+    "Gaps this large are common in this shuffle. The percentage tells you how often the shuffle produces one. It can’t tell you the probability that notice has no effect.",
   returnToTerminal: "Return to terminal",
   waitingForDispatch: "Waiting for dispatch",
   theGateOpensWhenTheHandover:
@@ -311,7 +311,7 @@ messages.en = {
   handoverAccepted2359: "Handover accepted  /  23:59",
   oneFundEightOpenPosts: "One fund. Eight open posts.",
   iCanPayForABlanket:
-    "I can pay for a blanket bonus or buy cover for Monday. Dispatch can mix volunteers and relief. A scheduling trial uses staff time. What do I sign?",
+    "What do we commit tonight? A bonus lasts three months. Cover buys one night. We still need a plan to replace people after Monday.",
   reviewTheEvidence: "Review the evidence",
   callToJoEvidence: "Call to Jo  /  Evidence",
   callJo: "Call Jo",
@@ -340,7 +340,7 @@ messages.en = {
   allEightOpeningsCheckTheRelief:
     "All eight openings. Check the relief list against rest and qualification requirements.",
   canIPutTenPointsFewer:
-    "Can I put ten points fewer empty shifts in my forecast?",
+    "Is the ten-point gap at each depot safe to use in next month’s forecast?",
   noOneSlotInTenCan:
     "No. One slot in ten can erase that gap. We need a fair comparison over more shifts.",
   pickTwoEntriesFirst: "Pick two entries first.",
@@ -354,7 +354,7 @@ messages.en = {
   joFiledTheDraftBeforeAll:
     "Jo filed the draft before all the questions were settled.",
   unanswered:
-    "{who} flags the unanswered question in the minutes. Finance puts renewal on hold.",
+    "{who} · This question went unanswered. Jo adds it to the next staffing review.",
   label30DaysLater0530: "30 days later  /  05:30",
   label0001Platform4: "00:01  /  Platform 4",
   label0000OnBoard: "00:00  /  On board",
@@ -461,9 +461,9 @@ messages.en = {
   undo: "Undo",
   lateGap: "Gap · late − early",
   predict:
-    "Out of 100 months, how often would late postings have at least 10 points more vacancies in both depots?",
+    "Average the two gaps. In how many of 100 shuffles will early or late notice come out ahead by at least 10 percentage points on average?",
   yourGuess: "Your estimate per 100",
-  matches: "Months with a gap of +10 points or more at both depots",
+  matches: "Shuffles with a mean gap of at least 10 points in either direction",
   amendBoard: "Check Jo’s roster before you amend the report.",
   amendPhone: "Answer Jo’s call before you amend the report.",
   amendMore: "To amend Jo’s draft, check the remaining records.",
@@ -484,7 +484,7 @@ messages.en = {
   trialCallback:
     "“Dispatch has the list. Two people aren’t picking up. When do we dip into the reserve?” You’re still talking when the doors close.",
   restRisk:
-    "Last time it was the same four people. Who checks they’ve had enough rest?",
+    "We keep asking the same people to cover. Who checks they’ve had enough rest?",
   restReply:
     "Dispatch checks hours and qualifications first. Book relief for any gaps, even if a volunteer says yes.",
   privacyEcho:
@@ -506,9 +506,9 @@ messages.en = {
   futureTest:
     "Two jobs move to Tuesday at the client’s request. Monday runs smoothly. Jo asks whether the new timetable deserves the credit.",
   futureVolunteer:
-    "A storm closes the line. The four volunteers spend Monday waiting in the depot. Finance asks why you paid for a shift nobody worked.",
+    "A storm closes the line. Four volunteers and four relief workers wait at the depot. Finance asks why the railway paid for eight unused shifts.",
   futureQuestion:
-    "Would you judge your decision differently? What could you have known at 23:40?",
+    "Would you judge your choice differently? What did you know at the 23:59 call?",
   yourShift: "Your shift in People Analytics",
   didBoard: "Compared rates across unequal crews",
   didFiles: "Reconciled transfers and resignations",
@@ -547,7 +547,7 @@ messages.en = {
     "The ledger puts 8 inside last year’s range of 6–9. A rise in resignations is still unproven.",
   request: "One last request",
   requestPrompt:
-    "Records closes at midnight. There’s time to send one file. Which would change your advice?",
+    "Records can send one file before midnight. Which would help you decide? Jo can cite it if it bears on the call.",
   requestAction: "Request this file",
   askExits: "Exit interviews",
   askHours: "Overtime log",
@@ -571,12 +571,12 @@ messages.en = {
   smallShift: "One in ten moves the rate by 10 points. The gap is gone.",
   bigShift: "One in thirty moves the rate by just 3.3 points. A gap remains.",
   simQuestion:
-    "“Could we see that gap just by chance?” Imagine the posting date makes no difference. We’ll replay the same 80 slots 100 times.",
+    "Could chance alone produce a gap this large? Keep the 7 vacancies at Harbor and 13 at Hill. Randomly move them among the 40 slots at each depot.",
   modelDetails: "How the draw works",
   actualGap: "Last month · late minus early",
   lastDraw: "Last draw only",
-  bothHit: "Both gaps reached +10",
-  notBoth: "At least one gap was below +10",
+  gapCounted: "Counts",
+  gapBelow: "Below threshold",
   fund: "Staffing fund",
   leftOver: "Left",
   pilotPlan:
@@ -590,7 +590,8 @@ messages.en = {
     "Estimate · 4 premiums × £300 + 4 relief shifts × £450. Each missing volunteer adds £150.",
   studyOutcome:
     "The trial you added found a snag. Volunteers swapped shifts between the two groups. Jo asks how to track swaps.",
-  editLine: "Which line will you sign for Finance?",
+  editLine:
+    "Jo’s morning brief goes to Finance with every plan. How will you word line 3 about notice?",
   claimCause: "A week’s notice cuts vacancies by ten points.",
   claimZero: "Both totals are 25%. Earlier notice has no effect.",
   reviewCause:
@@ -612,7 +613,7 @@ messages.en = {
   optional: "Optional",
   mixQuestion: "Why are both totals 25%?",
   mixNotice:
-    "Hill has more gaps and supplies 30 of the 40 early slots, but just 10 of the 40 late ones. That mix hides the difference.",
+    "Hill requires most slots to be posted early. It’s harder to staff and contributes 30 of the 40 early slots but just 10 of the 40 late ones. That mix hides the gap.",
   deskTip: "Compare two records",
   made: "Luděk Stehlík designed the brief and used ChatGPT Astra 6.3 as the main model to create the game. Claude Opus 5.5 and Gemini Neon reviewed the game during development.",
   recapLead:
@@ -620,7 +621,7 @@ messages.en = {
   recapStart: "Your first instinct",
   recapBoard: "Which crew lost a larger share of its people?",
   recapRates:
-    "Twice as many names disappeared from nights, but the night crew was four times as large. One in ten left nights compared with one in five on days. Jo needs counts to arrange cover and rates to compare crews of different sizes.",
+    "Jo needs counts to arrange cover and rates to compare crews. The day crew lost twice the share this month. But one person on days moves the rate by five points. Check several months before treating this as a pattern.",
   recapPilot: "You also funded a trial of earlier schedules.",
   recapFiles: "How many actually left Northline?",
   recapClean:
@@ -644,7 +645,7 @@ messages.en = {
   recapCause:
     "Within each depot, late postings had ten percentage points more vacancies. But a supervisor who already has cover may post earlier. And one slot in ten can erase the gap. That makes earlier notice worth testing before using ten points in a forecast.",
   recapSim:
-    "Change one slot to see how much the group size matters. Then replay months in which notice has no effect. How often do both gaps still appear?",
+    "Change a slot to see why group size matters. Then shuffle the vacancies. How often is the average gap just as large in either direction?",
   recapBelief: "How strong was the case for pay?",
   recapUp:
     "Your estimate rose. Which clue made low pay more plausible than the alternatives?",
@@ -689,6 +690,50 @@ messages.en = {
   recapVolunteer:
     "You offered a premium for Monday and arranged relief staff for any gaps. That bought time to ask why people left before promising a recurring bonus. The immediate risk was fatigue among regular volunteers.",
   recapMix:
-    "Overall, one in four slots stayed open in both groups. Look at each depot separately and a gap appears. Hill was harder to staff and accounted for 30 of the 40 early slots but just 10 of the 40 late ones. That mix hid the gap.",
+    "Overall, one in four slots stayed open in both groups. Why did the depots tell a different story?",
   recapGiven: "Your estimate before the investigation and just before signing",
+  meanGap: "Mean gap",
+  rosterRates: "Off the roster this month · 20% on days, 10% on nights.",
+  scopeBonus: "3 months · no cover",
+  scopeRelief: "Monday only + trial",
+  scopeTest: "Trial only · no cover",
+  scopeVolunteer: "Monday only · estimate",
+  signedCost: "Committed at signing",
+  oneNightOnly:
+    "Monday’s cover bought one night. Later shifts and permanent replacements still needed a separate budget.",
+  draftQuestion:
+    "Would you judge the same choice differently? What did you know when you signed the draft?",
+  beforeSignature: "Before signing",
+  ledgerEcho:
+    "Jo adds the ledger to the brief. Eight departures are within the usual range of six to nine. We still need eight people on Monday.",
+  hoursRisk:
+    "Two people took six of the last eight extra shifts. The log stops on Friday. Who checks the weekend?",
+  hoursReply:
+    "Dispatch will check weekend hours and rest before calling anyone. We’ll book relief wherever needed.",
+  payRisk:
+    "Half the other offers include travel. Can we call that 6% a pay gap?",
+  payReply:
+    "Compare base pay and allowances separately. Even a real gap wouldn’t tell us why those three resigned.",
+  exitRisk:
+    "One interview mentions both pay and commuting. What does that tell us about the other two resignations?",
+  exitReply:
+    "We don’t know their reasons. Invite them to talk privately and keep the original quote confidential.",
+  editRisk:
+    "Four of twelve early rosters changed just before duty. How will you tell how much notice people really had?",
+  editReply:
+    "Record when each person received the last change. Compare teams by the posting schedule originally assigned.",
+  trendRisk:
+    "We’ve seen three resignations before. Has the risk actually gone up?",
+  trendReply:
+    "We need each month’s starting crew size to compare rates. The counts alone say nothing about pay.",
+  correctAndCommit: "Replace line 3, reply and sign",
+  replacement: "New line 3",
+  bonusCondition:
+    "Finance agrees to three months only. “Before we extend it, bring us confidential feedback from leavers and a fair comparison of who stayed.” Jo calls Operations for Monday.",
+  bonusCallback:
+    "Jo marks the overtime risk on the form. “I’ve asked Operations for eight names. They’ll call back with the cost.” The bonus commits the full fund.",
+  trialCauseStory:
+    "Dispatch filled six gaps and postponed two jobs. As agreed on the call, Harbor compared assigned dates with actual postings. Supervisors still delayed uncertain shifts. The team keeps those shifts in their original groups for comparison.",
+  trialEditsStory:
+    "Dispatch filled six gaps and postponed two jobs. Harbor now logs when workers hear about the last change. Several “early” rosters gave people less than two days to plan.",
 };

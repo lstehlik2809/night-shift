@@ -110,7 +110,7 @@ messages.fr = {
   joIsOnTheOtherLine: "Jo est sur l’autre ligne",
   theTransferSlipsBelongWithJo:
     "Comparez les fiches de mutation au planning de Jo. Vérifiez le chiffre entouré.",
-  runTheMonthAgain: "Rejouer le mois",
+  shuffleVacancies: "Redistribuer les postes vacants",
   reviewEvidence: "Revoir les indices",
   nightRosterCorrection: "Service de nuit / Rectificatif",
   whatGoesInJoSReport: "Que doit écrire Jo ?",
@@ -141,7 +141,7 @@ messages.fr = {
   askItToIdentifyTheUnhappy:
     "Demander à l’informatique le nom de la personne insatisfaite pour l’appeler en privé.",
   solRefusesWePromisedConfidentialityGive:
-    "Sol refuse. « On a promis la confidentialité. Donnez-moi dix minutes avec Mara et on trouvera une façon de faire répondre les deux équipes. »",
+    "Sol refuse. « Aucun nom n’est enregistré. Croiser les heures de réponse et de sortie pourrait identifier quelqu’un. Nous avons promis la confidentialité. »",
   putPayFirst: "Miser sur le salaire",
   schedulingLooksPopularTellFinanceTo:
     "Les horaires semblent convenir. Demander au service financier de chiffrer la prime.",
@@ -215,12 +215,12 @@ messages.fr = {
   whoseRateIsHigherInEach:
     "Quel taux est le plus élevé sur chaque ligne ? Un écart positif indique plus de postes vacants en cas d’annonce tardive.",
   terminalSimulation: "Terminal / Simulation",
-  supposeEveryReliefSlotHasThe:
-    "Imaginons que le délai soit <b>sans effet</b>. Chaque poste reste vacant indépendamment avec une probabilité de 17,5 % à Harbor et 32,5 % à Hill. Estimations sur un mois.",
-  anotherMonth: "Mois suivant",
-  run100More: "Simuler 100 mois",
-  howOftenIsTheLateRate:
-    "Même sans effet, le hasard peut produire cet écart. Cette fréquence ne dit pas si publier plus tôt fonctionne chez Northline.",
+  shuffleModel:
+    "Supposons que le délai soit sans effet et que chaque poste d’un dépôt ait la même chance de rester vacant. Les effectifs par délai restent fixes. Soustrayez le taux précoce du taux tardif dans chaque dépôt, puis faites la moyenne. +20 et −20 s’annulent. +10 et −10 comptent tous deux.",
+  shuffleAgain: "Nouveau tirage",
+  run100More: "100 tirages de plus",
+  shuffleInterpretation:
+    "Un tel écart est fréquent dans ces tirages. Le pourcentage indique à quelle fréquence le tirage le produit. Il ne donne pas la probabilité que le délai soit sans effet.",
   returnToTerminal: "Retour au terminal",
   waitingForDispatch: "En attente de connexion",
   theGateOpensWhenTheHandover:
@@ -313,7 +313,7 @@ messages.fr = {
   handoverAccepted2359: "Rapport accepté / 23 h 59",
   oneFundEightOpenPosts: "Un budget. Huit postes à pourvoir.",
   iCanPayForABlanket:
-    "J’ai de quoi payer une prime générale ou les renforts de lundi. On peut associer volontaires et remplaçants. Un test mobilisera les équipes. Qu’est-ce que je signe ?",
+    "Quelle somme engager ce soir ? La prime dure trois mois. Les remplacements couvrent une nuit. Il reste à pourvoir les postes après lundi.",
   reviewTheEvidence: "Revoir les éléments",
   callToJoEvidence: "Appel à Jo / Éléments",
   callJo: "Appeler Jo",
@@ -342,7 +342,7 @@ messages.fr = {
   allEightOpeningsCheckTheRelief:
     "Huit. Vérifions les qualifications et les temps de repos des remplaçants.",
   canIPutTenPointsFewer:
-    "Puis-je prévoir dix points de moins de postes vacants ?",
+    "Indépendamment de la note, peut-on utiliser les dix points d’écart dans chaque dépôt pour les prévisions du mois prochain ?",
   noOneSlotInTenCan:
     "Non. Un seul poste sur dix peut effacer cet écart. Comparons davantage de services dans des conditions équitables.",
   pickTwoEntriesFirst: "Sélectionnez d’abord deux éléments.",
@@ -356,7 +356,7 @@ messages.fr = {
   joFiledTheDraftBeforeAll:
     "Jo a transmis le brouillon avant d’avoir toutes les réponses.",
   unanswered:
-    "Question en suspens ({who}). Le service financier suspend le renouvellement.",
+    "{who} · Cette question reste sans réponse. Jo la reprend à la prochaine réunion sur les effectifs.",
   label30DaysLater0530: "30 jours plus tard / 05 h 30",
   label0001Platform4: "00 h 01 / Quai 4",
   label0000OnBoard: "Minuit / À bord",
@@ -464,9 +464,10 @@ messages.fr = {
   undo: "Annuler",
   lateGap: "Écart · tard − tôt",
   predict:
-    "Sur 100 mois, combien montreraient au moins 10 points de postes vacants en plus pour les annonces tardives dans les deux dépôts ?",
+    "Faites la moyenne des deux écarts. Sur 100 tirages, combien donneront un écart moyen d’au moins 10 points de pourcentage, dans un sens ou dans l’autre ?",
   yourGuess: "Votre estimation sur 100",
-  matches: "Mois où l’écart atteint au moins +10 points dans les deux dépôts",
+  matches:
+    "Tirages avec un écart moyen d’au moins 10 points dans un sens ou dans l’autre",
   amendBoard: "Vérifiez le tableau de Jo avant de modifier le rapport.",
   amendPhone: "Répondez à Jo avant de modifier le rapport.",
   amendMore: "Pour modifier le rapport, vérifiez les autres documents.",
@@ -487,7 +488,7 @@ messages.fr = {
   trialCallback:
     "« La régulation a la liste. Deux personnes ne répondent pas. Quand puise-t-on dans la réserve ? » Les portes se ferment pendant votre appel.",
   restRisk:
-    "La dernière fois, c’étaient les quatre mêmes. Qui vérifie leur temps de repos ?",
+    "On sollicite toujours les mêmes. Qui vérifie leur temps de repos ?",
   restReply:
     "La régulation vérifie les horaires et les qualifications. Prévoyez des renforts si le repos est insuffisant, même pour les volontaires.",
   privacyEcho:
@@ -509,9 +510,9 @@ messages.fr = {
   futureTest:
     "Le client reporte deux travaux à mardi. Lundi se passe bien. Jo demande si le nouveau planning y est pour quelque chose.",
   futureVolunteer:
-    "Une tempête ferme la ligne. Les quatre volontaires attendent au dépôt. Le service financier conteste le paiement d’un service sans travail.",
+    "Une tempête ferme la ligne. Quatre volontaires et quatre remplaçants attendent au dépôt. Les Finances demandent pourquoi huit postes inutilisés ont été payés.",
   futureQuestion:
-    "Votre jugement change-t-il ? Que pouviez-vous savoir à 23 h 40 ?",
+    "Votre jugement changerait-il ? Que saviez-vous lors de l’appel de 23 h 59 ?",
   yourShift: "Votre service en People Analytics",
   didBoard: "Comparaison d’équipes de tailles différentes",
   didFiles: "Distinction entre mutations et démissions",
@@ -550,7 +551,7 @@ messages.fr = {
     "Le registre situe 8 dans la plage de 6 à 9 de l’an passé. La hausse des démissions reste à prouver.",
   request: "Une dernière demande",
   requestPrompt:
-    "Les archives ferment à minuit. Il reste du temps pour un seul dossier. Lequel changerait votre avis ?",
+    "Les archives peuvent envoyer un dossier avant minuit. Lequel vous aiderait à décider ? Jo pourra le citer si la question s’y prête.",
   requestAction: "Demander ce dossier",
   askExits: "Entretiens de départ",
   askHours: "Heures supplémentaires",
@@ -576,12 +577,12 @@ messages.fr = {
   bigShift:
     "Un poste sur trente ne change le taux que de 3,3 points. L’écart persiste.",
   simQuestion:
-    "« Et si cet écart était dû au hasard ? » Imaginons que la date d’annonce ne change rien. Rejouons 100 fois les 80 mêmes postes.",
+    "Le hasard pourrait-il produire un tel écart ? Gardez les 7 postes vacants de Harbor et les 13 de Hill. Répartissez-les au hasard entre les 40 postes de chaque dépôt.",
   modelDetails: "Principe du tirage",
   actualGap: "Mois dernier · tardif moins anticipé",
   lastDraw: "Dernier tirage seul",
-  bothHit: "Les deux écarts atteignent +10",
-  notBoth: "Au moins un écart inférieur à +10",
+  gapCounted: "Retenu",
+  gapBelow: "Sous le seuil",
   fund: "Budget de personnel",
   leftOver: "Solde",
   pilotPlan:
@@ -595,7 +596,8 @@ messages.fr = {
     "Estimation · 4 primes × 300 £ + 4 remplacements × 450 £. Chaque volontaire en moins coûte 150 £ de plus.",
   studyOutcome:
     "Le test ajouté révèle un problème. Des volontaires ont échangé des postes entre les groupes. Jo demande comment suivre ces échanges.",
-  editLine: "Quelle phrase signerez-vous pour les Finances ?",
+  editLine:
+    "Les Finances reçoivent la note de Jo avec chaque plan. Que signerez-vous à la ligne 3 sur le préavis ?",
   claimCause:
     "Un préavis d’une semaine réduit les postes vacants de dix points.",
   claimZero: "Les deux totaux sont à 25 %. Prévenir plus tôt ne change rien.",
@@ -618,7 +620,7 @@ messages.fr = {
   optional: "Facultatif",
   mixQuestion: "Pourquoi ces totaux identiques ?",
   mixNotice:
-    "Hill a plus de postes vacants et fournit 30 des 40 postes annoncés tôt, mais seulement 10 des 40 annoncés tard. Cette répartition masque l’écart.",
+    "Hill impose d’annoncer la plupart des postes tôt. Plus difficile à pourvoir, ce dépôt fournit 30 des 40 annonces précoces mais seulement 10 des 40 tardives. Cette répartition masque l’écart.",
   deskTip: "Comparer deux documents",
   made: "Luděk Stehlík a défini le projet et utilisé ChatGPT Astra 6.3 comme modèle principal pour créer le jeu. Claude Opus 5.5 et Gemini Neon ont servi à évaluer le jeu pendant sa conception.",
   recapLead:
@@ -626,7 +628,7 @@ messages.fr = {
   recapStart: "Votre première intuition",
   recapBoard: "Quelle équipe a perdu la plus grande part de son effectif ?",
   recapRates:
-    "Deux fois plus de noms ont disparu la nuit, mais l’équipe était quatre fois plus grande. Une personne sur dix a quitté la nuit, contre une sur cinq le jour. Jo utilise les effectifs pour organiser les remplacements et les proportions pour comparer les équipes.",
+    "Pour organiser les remplacements, Jo a besoin des nombres. Pour comparer, elle utilise les taux. Ce mois-ci le taux de jour est le double, mais une seule personne le fait varier de cinq points. Vérifiez plusieurs mois avant de conclure.",
   recapPilot: "Vous avez aussi financé un test de publication anticipée.",
   recapFiles: "Combien ont vraiment quitté Northline ?",
   recapClean:
@@ -650,7 +652,7 @@ messages.fr = {
   recapCause:
     "Dans chaque dépôt, les annonces tardives avaient dix points de vacance en plus. Mais un responsable qui a déjà son équipe peut publier plus tôt. Et un seul poste sur dix suffit à effacer l’écart. Testez le préavis avant de promettre ce gain.",
   recapSim:
-    "Modifiez un poste pour voir le rôle de la taille du groupe. Puis simulez des mois où le préavis n’a aucun effet. Les deux écarts apparaissent-ils encore ?",
+    "Modifiez un poste pour voir le rôle de la taille du groupe. Puis redistribuez les postes vacants. À quelle fréquence l’écart moyen est-il au moins aussi grand, dans un sens ou dans l’autre ?",
   recapBelief: "Que savait-on du rôle du salaire ?",
   recapUp:
     "Votre estimation a augmenté. Quel indice a rendu le salaire plus plausible que les autres explications ?",
@@ -695,6 +697,50 @@ messages.fr = {
   recapVolunteer:
     "Vous avez proposé une prime pour lundi et prévu des remplaçants pour le reste. Cela laissait le temps de comprendre les départs avant de promettre une prime régulière. Premier risque à surveiller, la fatigue des volontaires habituels.",
   recapMix:
-    "Au total, un poste sur quatre est resté vacant dans chaque groupe. Un écart apparaît dans chaque dépôt. Hill, où les postes étaient plus difficiles à pourvoir, représentait 30 des 40 annonces précoces mais seulement 10 des 40 tardives. Cette répartition masquait l’écart.",
+    "Au total, un poste sur quatre est resté vacant dans chaque groupe. Pourquoi les dépôts racontent-ils une autre histoire ?",
   recapGiven: "Votre estimation avant l’enquête puis avant la signature",
+  meanGap: "Écart moyen",
+  rosterRates: "Départs du planning ce mois-ci · 20 % de jour, 10 % de nuit.",
+  scopeBonus: "3 mois · aucun remplacement",
+  scopeRelief: "Lundi seul + test",
+  scopeTest: "Test seul · aucun remplacement",
+  scopeVolunteer: "Lundi seul · estimation",
+  signedCost: "Engagement initial",
+  oneNightOnly:
+    "Les remplacements couvraient une nuit. Les nuits suivantes et les recrutements restaient à financer.",
+  draftQuestion:
+    "Votre jugement changerait-il ? Que saviez-vous en signant le projet ?",
+  beforeSignature: "Avant la signature",
+  ledgerEcho:
+    "Jo joint le registre à la note. Huit départs restent dans la fourchette habituelle de six à neuf. Il faut toujours huit personnes lundi.",
+  hoursRisk:
+    "Deux personnes ont assuré six des huit derniers renforts. Le relevé s’arrête vendredi. Qui vérifie le week-end ?",
+  hoursReply:
+    "La régulation vérifiera les heures du week-end et le repos avant tout appel. On réservera des remplaçants si nécessaire.",
+  payRisk:
+    "La moitié des offres inclut le transport. Peut-on parler d’un écart salarial de 6 % ?",
+  payReply:
+    "Comparons séparément salaires de base et indemnités. Même un écart réel n’expliquerait pas à lui seul ces trois démissions.",
+  exitRisk:
+    "Un entretien évoque à la fois salaire et trajet. Que dit-il des deux autres démissions ?",
+  exitReply:
+    "Nous ignorons leurs raisons. Proposons un entretien privé et protégeons la confidentialité du témoignage.",
+  editRisk:
+    "Quatre des douze plannings publiés tôt ont changé au dernier moment. Comment mesurer le préavis réel ?",
+  editReply:
+    "Notons la date de la dernière modification reçue par chacun. Comparons les équipes selon le délai attribué au départ.",
+  trendRisk:
+    "Il y a déjà eu trois démissions en un mois. Le risque a-t-il vraiment augmenté ?",
+  trendReply:
+    "Il faut l’effectif initial de chaque mois pour comparer les taux. Les nombres seuls ne disent rien sur le salaire.",
+  correctAndCommit: "Remplacer la ligne 3, répondre et signer",
+  replacement: "Nouvelle ligne 3",
+  bonusCondition:
+    "Les Finances acceptent trois mois seulement. « Avant toute prolongation, recueillez les avis confidentiels des partants et comparez la fidélisation de groupes similaires. » Jo appelle les Opérations pour lundi.",
+  bonusCallback:
+    "Jo note le risque d’heures supplémentaires. « J’ai demandé huit noms aux Opérations. Elles vont chiffrer le coût. » La prime engage tout le budget.",
+  trialCauseStory:
+    "La régulation a couvert six postes et reporté deux travaux. Comme convenu, Harbor a comparé dates prévues et réelles. Les responsables retardaient encore les annonces incertaines. L’équipe conserve ces postes dans leurs groupes initiaux pour la comparaison.",
+  trialEditsStory:
+    "Six postes ont été couverts et deux travaux reportés. Harbor note désormais quand chaque personne apprend le dernier changement. Plusieurs plannings « précoces » laissaient moins de deux jours pour s’organiser.",
 };

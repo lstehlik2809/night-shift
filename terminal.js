@@ -70,49 +70,64 @@ function flip(index, changed) {
 function simulate() {
   show(
     tr("terminalSimulation"),
-    tr("runTheMonthAgain"),
+    tr("shuffleVacancies"),
     `<p>${tr("simQuestion")}</p><div class="monitor"><div class="label">${tr("actualGap")}</div>${depotRows.map(([name]) => `<div class="pairHead"><strong>${name}</strong><b>+10 ${tr("pts")}</b></div>`).join("")}</div>
- <p>${tr("predict")}</p><div class="actions">${["0–5", "6–15", "16–100"].map((v, i) => btn("predict-" + i, v)).join("")}</div>
- <details><summary>${tr("modelDetails")}</summary><p>${tr("supposeEveryReliefSlotHasThe")}</p></details>` +
+ <p>${tr("predict")}</p><div class="actions estimates">${["0–25", "26–50", "51–75", "76–100"].map((v, i) => btn("predict-" + i, v)).join("")}</div>
+ <details><summary>${tr("modelDetails")}</summary><p>${tr("shuffleModel")}</p></details>` +
       simBack(),
     "sim",
   );
 }
 function runSimulation(guess) {
-  memo.months = 0;
+  memo.shuffles = 0;
   memo.matches = 0;
   show(
     tr("terminalSimulation"),
-    tr("runTheMonthAgain"),
+    tr("shuffleVacancies"),
     `<div class="label">${tr("yourGuess")} · ${guess}</div><div id="tally" role="status"></div>
- <p class="question">${tr("howOftenIsTheLateRate")}</p>
- <div class="actions">${primary("again", tr("anotherMonth"))}${btn("batch", tr("run100More"))}</div>
+ <p class="question">${tr("shuffleInterpretation")}</p>
+ <div class="actions">${primary("again", tr("shuffleAgain"))}${btn("batch", tr("run100More"))}</div>
  <div id="draw"></div>` + simBack(),
     "sim",
   );
   draw(100);
 }
+// Draw the early slots without replacement. The remaining vacancies go to late slots.
+// This is equivalent to uniformly shuffling vacancies within each depot.
+function shuffleDepot([name, a, n, b, m], random = Math.random) {
+  let open = a + b;
+  for (let i = 0; i < n; i++) if (random() * (n + m - i) < open) open--;
+  return [name, a + b - open, n, open, m];
+}
+
+// Use integer cross-products until display so equality at ±10 points is counted.
+function meanGap(rows) {
+  let numerator = 0,
+    denominator = 1;
+  for (const [, early, n, late, m] of rows) {
+    numerator = numerator * n * m + (late * n - early * m) * denominator;
+    denominator *= n * m;
+  }
+  denominator *= rows.length;
+  return {
+    points: (100 * numerator) / denominator,
+    match: 10 * Math.abs(numerator) >= denominator,
+  };
+}
 function draw(count) {
-  function sample(n, p) {
-    let x = 0;
-    for (let i = 0; i < n; i++) if (Math.random() < p) x++;
-    return x;
-  }
-  let groups, match;
+  let groups, gap;
   for (let i = 0; i < count; i++) {
-    groups = depotRows.map(([name, a, n, b, m]) => {
-      const p = (a + b) / (n + m);
-      return [name, sample(n, p), n, sample(m, p), m];
-    });
-    // Compare exact proportions before rounding the on-screen rates.
-    match = groups.every(([, a, n, b, m]) => 10 * (b * n - a * m) >= n * m);
-    memo.months++;
-    if (match) memo.matches++;
+    groups = depotRows.map((row) => shuffleDepot(row));
+    gap = meanGap(groups);
+    memo.shuffles++;
+    if (gap.match) memo.matches++;
   }
-  const rate = (100 * memo.matches) / memo.months;
+  const rate = (100 * memo.matches) / memo.shuffles;
   $("#tally").innerHTML =
-    `<strong>${memo.matches} / ${memo.months} · ${decimal(rate)}%</strong>${tr("matches")}<div class="track"><i style="width:${rate}%"></i></div>`;
+    `<strong>${memo.matches} / ${memo.shuffles} · ${decimal(rate)}%</strong>${tr("matches")}<div class="track"><i style="width:${rate}%"></i></div>`;
   $("#draw").innerHTML =
-    `<div class="monitor"><div class="label">${tr("lastDraw")} · #${memo.months}</div><p>${tr(match ? "bothHit" : "notBoth")}</p>${slotKey()}${groups.map((row) => slotRows(row)).join("")}<small>${tr("lateGap")}</small></div>`;
+    `<div class="monitor"><div class="label">${tr("lastDraw")} · #${memo.shuffles}</div>
+   <p>${tr("meanGap")} <b>${gap.points > 0 ? "+" : ""}${decimal(gap.points)} ${tr("pts")}</b> · ${tr(gap.match ? "gapCounted" : "gapBelow")}</p>
+   ${slotKey()}${groups.map((row) => slotRows(row)).join("")}<small>${tr("lateGap")}</small></div>`;
   updateScrollCue();
 }
