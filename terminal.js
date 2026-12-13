@@ -67,12 +67,17 @@ function flip(index, changed) {
   if (changed) $("#effect-" + i).scrollIntoView({ block: "nearest" });
   updateScrollCue();
 }
+const outOf100 = (value) => tr("outOf100").replace("{n}", value);
 function simulate() {
   show(
     tr("terminalSimulation"),
     tr("shuffleVacancies"),
     `<p>${tr("simQuestion")}</p><div class="monitor"><div class="label">${tr("actualGap")}</div>${depotRows.map(([name]) => `<div class="pairHead"><strong>${name}</strong><b>+10 ${tr("pts")}</b></div>`).join("")}</div>
- <p>${tr("predict")}</p><div class="actions estimates">${["0–25", "26–50", "51–75", "76–100"].map((v, i) => btn("predict-" + i, v)).join("")}</div>
+ <h3 id="guessPrompt">${tr("guessPrompt")}</h3>
+ <p id="guessQuestion">${tr("predict")}</p>
+ <p id="guessAction" class="question">${tr("chooseRange")}</p>
+ <div class="estimates" role="group" aria-labelledby="guessPrompt" aria-describedby="guessQuestion guessAction">
+ ${["0–25", "26–50", "51–75", "76–100"].map((v, i) => btn("predict-" + i, outOf100(v))).join("")}</div>
  <details><summary>${tr("modelDetails")}</summary><p>${tr("shuffleModel")}</p></details>` +
       simBack(),
     "sim",
@@ -84,7 +89,10 @@ function runSimulation(guess) {
   show(
     tr("terminalSimulation"),
     tr("shuffleVacancies"),
-    `<div class="label">${tr("yourGuess")} · ${guess}</div><div id="tally" role="status"></div>
+    `<div class="monitor comparison">
+ <div class="pairHead"><strong>${tr("yourGuess")}</strong><b id="guessValue">${guess}</b></div>
+ <div class="pairHead"><strong>${tr("firstShuffles")}</strong><b id="firstResult"></b></div>
+ </div><div id="tally" role="status"></div>
  <p class="question">${tr("shuffleInterpretation")}</p>
  <div class="actions">${primary("again", tr("shuffleAgain"))}${btn("batch", tr("run100More"))}</div>
  <div id="draw"></div>` + simBack(),
@@ -123,8 +131,15 @@ function draw(count) {
     if (gap.match) memo.matches++;
   }
   const rate = (100 * memo.matches) / memo.shuffles;
+  // Keep the original prediction paired with its first 100 shuffles.
+  if (memo.shuffles === 100)
+    $("#firstResult").textContent = outOf100(memo.matches);
+  const total =
+    memo.shuffles > 100
+      ? `${tr("totalShuffles")} ${memo.matches} / ${memo.shuffles} · `
+      : "";
   $("#tally").innerHTML =
-    `<strong>${memo.matches} / ${memo.shuffles} · ${decimal(rate)}%</strong>${tr("matches")}<div class="track"><i style="width:${rate}%"></i></div>`;
+    `<strong>${total}${decimal(rate)}%</strong>${tr("matches")}<div class="track"><i style="width:${rate}%"></i></div>`;
   $("#draw").innerHTML =
     `<div class="monitor"><div class="label">${tr("lastDraw")} · #${memo.shuffles}</div>
    <p>${tr("meanGap")} <b>${gap.points > 0 ? "+" : ""}${decimal(gap.points)} ${tr("pts")}</b> · ${tr(gap.match ? "gapCounted" : "gapBelow")}</p>

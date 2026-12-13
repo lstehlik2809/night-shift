@@ -765,6 +765,7 @@ function warn(s) {
   $("#warning").textContent = s;
   $("#warning").scrollIntoView({ block: "nearest" });
 }
+const instruction = (key) => `<p class="instruction">${tr(key)}</p>`;
 function correctBoard() {
   show(
     tr("nightRosterCorrection"),
@@ -773,6 +774,7 @@ function correctBoard() {
       "<p>" +
       tr("threeOf80NightWorkersResigned") +
       "</p>" +
+      instruction("chooseReport") +
       note("correct-day", tr("dayShift"), tr("fourOutOfTwentyIsHigher")) +
       note("correct-night", tr("nightShift"), tr("eightNamesCameOffTheNight")) +
       note(
@@ -806,6 +808,7 @@ function joCall() {
     tr("incomingCallJo"),
     tr("canIQuoteThe90"),
     letter("Jo", tr("financeWantsAReasonForThe")) +
+      instruction("chooseReply") +
       Object.entries(replies)
         .map(([k, v]) => note("reply-" + k, v.line, v.detail))
         .join(""),
@@ -949,6 +952,7 @@ function split(by) {
   el("pool").setAttribute("aria-pressed", String(!by));
   $("#screen").innerHTML = table(by);
   $("#gaps").hidden = !by;
+  if ($("#viewPrompt")) $("#viewPrompt").hidden = by;
   $("#warning").textContent = "";
   if (state.hints.crt && el("reveal")) showTip();
   updateScrollCue();
@@ -985,6 +989,7 @@ function puzzle(k, review = false) {
       "<p>" +
       tr("joCircledTheEightIfEach") +
       "</p>" +
+      (review ? "" : instruction("adjustRates")) +
       dial("day", tr("day")) +
       dial("night", tr("night"));
   }
@@ -1026,7 +1031,9 @@ function puzzle(k, review = false) {
     body =
       "<p>" +
       tr("tenRepliesNinePositiveTheSurvey") +
-      '</p><div class="row calls">' +
+      "</p>" +
+      (review ? "" : instruction("callBoth")) +
+      '<div class="row calls">' +
       Object.entries(calls)
         .map(([key, v]) =>
           btn("call-" + key, icon("phone") + v[0] + " " + v[1].split(" · ")[1]),
@@ -1043,12 +1050,17 @@ function puzzle(k, review = false) {
     body =
       "<p>" +
       tr("harborSentThisVerdictWithLast") +
-      '</p><div class="switch">' +
+      "</p>" +
+      (review
+        ? ""
+        : '<div id="viewPrompt">' + instruction("compareDepots") + "</div>") +
+      '<div class="switch">' +
       btn("pool", tr("allSlots"), "chip") +
       btn("split", tr("byDepot"), "chip") +
       '</div><div id="screen"></div><div id="gaps" hidden><p>' +
       tr("howManyPercentagePointsHigherOr") +
       "</p>" +
+      (review ? "" : instruction("setGaps")) +
       dial("harbor", "Harbor", true) +
       dial("hill", "Hill", true) +
       "</div>";
@@ -1270,6 +1282,8 @@ function decide() {
     tr("oneFundEightOpenPosts"),
     letter("Jo", tr("iCanPayForABlanket")) +
       '<div class="label">' +
+      tr("choosePlan") +
+      " · " +
       tr("fund") +
       " · " +
       money(fund) +

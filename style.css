@@ -2313,6 +2313,21 @@ summary {
   padding: 0;
   border: 0;
 }
+.instruction {
+  display: block;
+  color: var(--aqua);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 6px 0 10px;
+}
+#viewPrompt,
+.decision > .label {
+  margin-bottom: 10px;
+}
+.confidence .instruction {
+  font-size: 0.94rem;
+  margin: 6px 0 0;
+}
 .confidence legend {
   line-height: 1.26;
   padding: 0;
@@ -2879,17 +2894,39 @@ summary {
     padding-top: 6px;
   }
 }
+.sim .monitor .pairHead {
+  margin: 8px 0 0;
+}
+.sim .comparison .pairHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.sim .comparison .pairHead:first-child {
+  margin: 0;
+}
+.sim .comparison b {
+  white-space: nowrap;
+}
+.sim .comparison #firstResult {
+  color: var(--gold);
+}
+#guessPrompt {
+  margin: 12px 0 5px;
+}
+#guessQuestion,
+#guessAction {
+  margin-bottom: 9px;
+}
+#guessAction {
+  font-weight: 600;
+}
 .sim .estimates {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 .sim .estimates button {
   min-height: 44px;
-  padding: 8px;
-}
-@media (max-width: 480px) {
-  .sim .estimates {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  padding: 8px 4px;
+  font-size: clamp(0.82rem, 3.8vw, 1rem);
 }

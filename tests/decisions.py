@@ -35,6 +35,7 @@ with sync_playwright() as pw:
     play("check", "close", "phone", "reply-private", "close", "door")
     page.keyboard.type("8800")
     page.keyboard.press("Enter")
+    assert page.evaluate("panel.querySelector('.confidence').textContent.includes(tr('estimateHelp'))")
     play("draft-30", "shortcut", "later")
     assert page.evaluate("state.dispatch.confidence === 30")
     assert page.locator(".ending h1").text_content() == "Five familiar faces."

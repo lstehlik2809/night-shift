@@ -89,7 +89,7 @@ messages.de = {
     "Du hast heute Dienst bei People Analytics. Das Tor zum Bahnsteig ist zu. Gib an der Tür deinen Übergabebericht ab, um hinauszukommen.",
   whatSYourFirstInstinct: "Was sagt dein Bauchgefühl?",
   thisStaysInYourNotebookJo:
-    "Das bleibt in deinem Notizbuch. Jo bekommt deine Entscheidung später.",
+    "Wähle eine Antwort, um die Suche zu starten. Sie bleibt im Notizbuch. Was du Jo rätst, entscheidest du später.",
   caseNotebook: "Fallnotizen",
   mondayNight: "Montagnacht",
   joNeedsEightPeopleForMonday:
@@ -215,7 +215,7 @@ messages.de = {
   terminalSimulation: "Rechner / Simulation",
   shuffleModel:
     "Angenommen, der Vorlauf hat keinen Einfluss und jeder Einsatz im Depot bleibt mit gleicher Wahrscheinlichkeit offen. Die Zahl der früh und spät ausgeschriebenen Dienste bleibt jeweils gleich. In Harbor bleiben 7 Dienste offen, in Hill 13. Rechne pro Depot spät minus früh und bilde dann den Mittelwert. +20 und −20 heben sich auf. +10 und −10 zählen beide.",
-  shuffleAgain: "Neu mischen",
+  shuffleAgain: "1 weiterer Lauf",
   run100More: "100 weitere",
   shuffleInterpretation:
     "So große Abstände kommen beim Mischen häufig vor. Die Prozentzahl gibt deren Häufigkeit an. Wie wahrscheinlich es ist, dass der Vorlauf nichts bewirkt, lässt sich daraus nicht ablesen.",
@@ -224,7 +224,7 @@ messages.de = {
   theGateOpensWhenTheHandover:
     "Das Tor öffnet sich nach der Übergabe. Prüfe mindestens zwei Quellen, um die Leitung zu aktivieren.",
   platformGateHandover: "Bahnsteigtor / Übergabe",
-  keyInYourReport: "Bericht eingeben",
+  keyInYourReport: "Gib den vierstelligen Berichtscode ein",
   label2340Draft8800: "Entwurf 23:40 · 8800",
   label8NightGaps8Quit00: "8 offen · 8 Kündigungen · 00 ohne Zugang",
   fileThisAndYouLlMake: "„Schick das ab, dann kriegst du den Zug.“",
@@ -351,8 +351,9 @@ messages.de = {
   conferenceLine2359: "Konferenz / 23:59",
   oneObjection: "Das letzte Gespräch",
   replyAndCommit: "Antworten und bestätigen",
-  standByTheOriginalBrief: "Beim Vorschlag bleiben",
-  sendThePlanAndTheTwo: "Sende den Plan und beide Belege unverändert.",
+  standByTheOriginalBrief: "Ohne Antwort unterschreiben",
+  sendThePlanAndTheTwo:
+    "Du sendest den Plan, beide Belege und deine ursprüngliche Formulierung. Die Frage bleibt offen.",
   noPrediction: "Keine Einschätzung",
   finalCall: "Entscheidung",
   joFiledTheDraftBeforeAll:
@@ -465,9 +466,14 @@ messages.de = {
   fillOne: "Eine Lücke füllen",
   undo: "Rückgängig",
   lateGap: "Abstand · spät − früh",
+  guessPrompt: "Was schätzt du?",
   predict:
-    "Nimm den Mittelwert beider Abstände. Bei wie vielen von 100 Verteilungen beträgt er mindestens 10 Prozentpunkte, egal in welche Richtung?",
-  yourGuess: "Deine Schätzung pro 100",
+    "Wie oft liegt der mittlere Abstand über beide Depots bei mindestens 10 Prozentpunkten? Beide Richtungen zählen.",
+  chooseRange: "Wähle einen Bereich und starte damit 100 Durchläufe.",
+  outOf100: "{n} von 100",
+  firstShuffles: "Erste 100 Durchläufe",
+  totalShuffles: "Insgesamt",
+  yourGuess: "Dein Tipp",
   matches:
     "Verteilungen mit mindestens 10 Punkten mittlerem Abstand in beliebiger Richtung",
   amendBoard: "Prüfe zuerst Jos Plan.",
@@ -552,7 +558,7 @@ messages.de = {
     "Acht liegt zwischen 6 und 9 wie im Vorjahr. Ob Kündigungen zunehmen, bleibt offen.",
   request: "Eine letzte Anfrage",
   requestPrompt:
-    "Das Archiv kann vor Mitternacht eine Akte schicken. Welche hilft dir bei der Entscheidung? Jo kann sie bei einer passenden Frage anführen.",
+    "Wähle eine Akte, die du vor Mitternacht anfordern möchtest. Jo kann sie im Gespräch anführen, wenn sie zur Frage passt.",
   requestAction: "Akte anfordern",
   askExits: "Austrittsgespräche",
   askHours: "Überstunden",
@@ -578,7 +584,7 @@ messages.de = {
   bigShift:
     "Eine von 30 Stellen ändert die Quote um nur 3,3 Punkte. Ein Abstand bleibt.",
   simQuestion:
-    "Könnte ein so großer Abstand zufällig entstehen? Verteile die 7 offenen Einsätze in Harbor und die 13 in Hill jeweils zufällig auf die 40 Plätze im Depot.",
+    "Könnte so ein Abstand durch Zufall entstehen? Wir verteilen die offenen Dienste zufällig auf die 40 Plätze je Depot, 7 in Harbor und 13 in Hill.",
   modelDetails: "So funktioniert die Ziehung",
   actualGap: "Vormonat · spät minus früh",
   lastDraw: "Nur letzte Ziehung",
@@ -598,7 +604,7 @@ messages.de = {
   studyOutcome:
     "Beim zusätzlichen Test haben Freiwillige gruppenübergreifend Schichten getauscht. Jo fragt, wie sich das erfassen lässt.",
   editLine:
-    "Jos Bericht geht bei jedem Plan an die Finanzabteilung. Wie formulierst du Zeile 3 zum Vorlauf?",
+    "Jo schickt ihren Morgenbericht mit jedem Plan an die Finanzabteilung. Wähle für Zeile 3 einen Satz zum Vorlauf.",
   claimCause: "Eine Woche Vorlauf senkt die Leerstandsquote um zehn Punkte.",
   claimZero:
     "Beide Gesamtquoten liegen bei 25 %. Früherer Aushang hat keine Wirkung.",
@@ -608,8 +614,19 @@ messages.de = {
     "Die Finanzabteilung vermisst die zehn Punkte Abstand je Depot. Gleiche Gesamtquoten können Unterschiede verdecken.",
   revise: "Bericht ändern",
   onFile: "Bei der Finanzabteilung eingereicht",
+  estimateHelp:
+    "Wähle den Prozentwert, der deiner Schätzung am nächsten kommt. Erneut wählen löscht die Auswahl.",
+  chooseReport: "Wähle einen Eintrag für Jos Bericht.",
+  chooseReply: "Wähle, was du Jo jetzt antwortest.",
+  adjustRates:
+    "Stelle mit + und − für beide Schichten die Abgänge je 100 Personen ein.",
+  callBoth: "Ruf beide Nummern an und gib unten die Personenzahl ein.",
+  compareDepots: "Prüfe die Aussage in der Ansicht „Nach Depot“.",
+  setGaps: "Stelle mit + und − den Abstand für jedes Depot ein.",
+  choosePlan: "Wähle einen Plan zur Prüfung",
+  confirmRequest: "Du kannst nur eine Akte anfordern. Soll es diese sein?",
   confidence:
-    "Wie wahrscheinlich ist es, dass die meisten der acht vor allem wegen zu geringer Bezahlung den Nachtdienst verließen?",
+    "Wie wahrscheinlich ist es, dass mindestens fünf der acht die Nachtschicht vor allem wegen zu geringer Bezahlung verlassen haben?",
   confidenceShort: "Lohn als Hauptgrund",
   bayes: "Bayessches Denken",
   payExample:
@@ -618,7 +635,7 @@ messages.de = {
     "In einem Gespräch ging es um Geld. Wäre das überraschend, wenn die meisten andere Gründe hatten?",
   moveExample:
     "Fünf Wechsel zeigen, wohin die Leute gingen. Lohn und Schichtzeiten kommen beide als Gründe infrage.",
-  optional: "Freiwillig",
+  optional: "Freiwillige Schätzung",
   mixQuestion: "Warum gleiche Gesamtquoten?",
   mixNotice:
     "Hill schreibt die meisten Einsätze laut Vorgabe früh aus. Dort ist Ersatz schwerer zu finden. Von dort kommen 30 der 40 frühen, aber nur 10 der 40 späten Angebote. Das verdeckt den Abstand.",

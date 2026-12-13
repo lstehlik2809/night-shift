@@ -87,7 +87,7 @@ function confirmFile(k) {
   show(
     tr("request"),
     fileName(k),
-    `<p>${tr("requestPrompt")}</p><div class="actions">${primary("order-" + k, tr("requestAction"))}${btn("records-" + memo.fromDesk, tr("cancel"), "link")}</div>`,
+    `<p>${tr("confirmRequest")}</p><div class="actions">${primary("order-" + k, tr("requestAction"))}${btn("records-" + memo.fromDesk, tr("cancel"), "link")}</div>`,
   );
 }
 function deliverFile(k) {
@@ -113,7 +113,7 @@ function confidenceField(stage) {
 }
 function confidence(stage) {
   const [model, field] = confidenceField(stage);
-  return `<fieldset class="confidence"><legend><small>${tr("optional")} · ${stage === "before" ? "23:40" : tr(stage === "draft" ? "beforeSignature" : "finalCall")}</small>${tr("confidence")}</legend>
+  return `<fieldset class="confidence"><legend><small>${tr("optional")} · ${stage === "before" ? "23:40" : tr(stage === "draft" ? "beforeSignature" : "finalCall")}</small>${tr("confidence")}<span class="instruction">${tr("estimateHelp")}</span></legend>
  <div>${confidenceLevels.map((n) => `<button aria-pressed="${model[field] === n}" data-do="${stage}-${n}">${n}%</button>`).join("")}</div></fieldset>`;
 }
 function setConfidence(stage, value) {

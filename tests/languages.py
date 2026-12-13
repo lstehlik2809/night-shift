@@ -53,7 +53,17 @@ with sync_playwright() as pw:
         invite = page.evaluate("navigator.clipboard.readText()")
         assert "Night Shift 3.0" not in invite
         assert invite == page.locator("#invite").text_content() + "\n" + LIVE + suffix
-        play("close", "start", "before-70", "gut-wait", "ledger", "close", "board", "reveal",
+        play("close", "start")
+        def check_estimate(stage):
+            assert page.evaluate("panel.querySelector('.confidence legend').textContent.includes(tr('optional'))")
+            assert page.locator(".confidence .instruction").inner_text() == page.evaluate("tr('estimateHelp')")
+            play(stage+"-10", stage+"-90")
+            assert page.locator(".confidence [aria-pressed=true]").all_text_contents() == ["90%"]
+            play(stage+"-90")
+            assert not page.locator(".confidence [aria-pressed=true]").count()
+
+        check_estimate("before")
+        play("before-70", "gut-wait", "ledger", "close", "board", "reveal",
              *(["plus-day"] * 4), "plus-night", "plus-night", "check", "close")
         progress = page.evaluate("JSON.stringify(state)")
         picker = page.locator("#language")
@@ -72,7 +82,24 @@ with sync_playwright() as pw:
         page.locator("dialog summary").click()
         model = page.locator("dialog details p").inner_text()
         assert all(value in model for value in ["7", "Harbor", "13", "Hill"])
-        play("predict-1", "batch", "simback", "door", "recall", "key-6", "key-Del",
+        assert page.locator("#guessPrompt").inner_text() == page.evaluate("tr('guessPrompt')")
+        assert page.locator("#guessAction").inner_text() == page.evaluate("tr('chooseRange')")
+        choices = page.locator(".estimates button").all_text_contents()
+        assert len(choices) == 4 and all("100" in choice and "{n}" not in choice for choice in choices)
+        for i, choice in enumerate(choices):
+            if i:
+                play("simback", "simulate")
+            play("predict-"+str(i))
+            assert page.evaluate("memo.shuffles") == 100
+            assert page.locator("#guessValue").text_content() == choice
+            first = page.locator("#firstResult").text_content()
+            assert first == page.evaluate("outOf100(memo.matches)")
+            play("again", "batch")
+            assert page.evaluate("memo.shuffles") == 201
+            assert page.locator("#firstResult").text_content() == first
+            assert page.locator("#guessValue").text_content() == choice
+            assert "201" in page.locator("#tally").text_content()
+        play("simback", "door", "recall", "key-6", "key-Del",
              "key-2", "key-Clear", "key-8", "key-3", "key-6", "key-0", "file",
              "records-decide", "ask-hours", "records-decide")
         selected = dict(zip(START, ["exits", "hours", "pay", "edits", "trend"]))[lang]
@@ -95,7 +122,9 @@ with sync_playwright() as pw:
         assert page.evaluate("panel.innerText.includes(tr('reviewCause'))")
         play("edit", "word-zero", "defend")
         assert page.evaluate("panel.innerText.includes(tr('reviewZero'))")
-        play("edit", "word-balanced", "defend", "after-30", "send")
+        play("edit", "word-balanced", "defend")
+        check_estimate("after")
+        play("after-30", "send")
         check_scope("#end", "scopeVolunteerPilot")
         play("later")
         check_scope("#end", "scopeVolunteerPilot")

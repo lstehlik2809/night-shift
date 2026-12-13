@@ -88,7 +88,7 @@ messages.en = {
     "You’re the People Analytics partner on duty. The platform gate has locked for the night. File your shift handover at the door to get out.",
   whatSYourFirstInstinct: "What’s your first instinct?",
   thisStaysInYourNotebookJo:
-    "This stays in your notebook. Jo can wait for your final call.",
+    "Choose one answer to start investigating. It stays in your notebook. You’ll decide what to tell Jo later.",
   caseNotebook: "Case notebook",
   mondayNight: "Monday night",
   joNeedsEightPeopleForMonday:
@@ -215,7 +215,7 @@ messages.en = {
   terminalSimulation: "Terminal  /  Simulation",
   shuffleModel:
     "Imagine notice makes no difference and each slot in a depot is equally likely to be open. Shuffle 7 vacancies at Harbor and 13 at Hill. Keep the number of early and late slots in each depot fixed. Subtract early from late at each depot, then average the two signed gaps. +20 and −20 cancel out. Both +10 and −10 count.",
-  shuffleAgain: "Shuffle again",
+  shuffleAgain: "Run 1 more",
   run100More: "Run 100 more",
   shuffleInterpretation:
     "Gaps this large are common in this shuffle. The percentage tells you how often the shuffle produces one. It can’t tell you the probability that notice has no effect.",
@@ -224,7 +224,7 @@ messages.en = {
   theGateOpensWhenTheHandover:
     "The gate opens when the handover goes through. Check at least two records to bring the line online.",
   platformGateHandover: "Platform gate  /  Handover",
-  keyInYourReport: "Key in your report",
+  keyInYourReport: "Enter the four-digit report code",
   label2340Draft8800: "23:40 draft · 8800",
   label8NightGaps8Quit00: "8 night gaps · 8 quit · 00 excluded",
   fileThisAndYouLlMake: "“File this and you’ll make the train.”",
@@ -351,8 +351,9 @@ messages.en = {
   conferenceLine2359: "Conference line  /  23:59",
   oneObjection: "The final call",
   replyAndCommit: "Reply and commit",
-  standByTheOriginalBrief: "Stand by the original brief",
-  sendThePlanAndTheTwo: "Send the plan and the two entries as they are.",
+  standByTheOriginalBrief: "Sign without replying",
+  sendThePlanAndTheTwo:
+    "Send the plan, both records and your original wording. The question stays open.",
   noPrediction: "No prediction",
   finalCall: "Final call",
   joFiledTheDraftBeforeAll:
@@ -464,9 +465,14 @@ messages.en = {
   fillOne: "Fill one vacancy",
   undo: "Undo",
   lateGap: "Gap · late − early",
+  guessPrompt: "Take a guess",
   predict:
-    "Average the two gaps. In how many of 100 shuffles will early or late notice come out ahead by at least 10 percentage points on average?",
-  yourGuess: "Your estimate per 100",
+    "In how many of 100 shuffles will the average gap across the two depots be at least 10 percentage points? Either direction counts.",
+  chooseRange: "Choose a range to run 100 shuffles.",
+  outOf100: "{n} of 100",
+  firstShuffles: "First 100",
+  totalShuffles: "Total",
+  yourGuess: "Your guess",
   matches: "Shuffles with a mean gap of at least 10 points in either direction",
   amendBoard: "Check Jo’s roster before you amend the report.",
   amendPhone: "Answer Jo’s call before you amend the report.",
@@ -551,7 +557,7 @@ messages.en = {
     "The ledger puts 8 inside last year’s range of 6–9. A rise in resignations is still unproven.",
   request: "One last request",
   requestPrompt:
-    "Records can send one file before midnight. Which would help you decide? Jo can cite it if it bears on the call.",
+    "Choose one file to request before midnight. Jo can cite it if it’s relevant to the call.",
   requestAction: "Request this file",
   askExits: "Exit interviews",
   askHours: "Overtime log",
@@ -575,7 +581,7 @@ messages.en = {
   smallShift: "One in ten moves the rate by 10 points. The gap is gone.",
   bigShift: "One in thirty moves the rate by just 3.3 points. A gap remains.",
   simQuestion:
-    "Could chance alone produce a gap this large? Keep the 7 vacancies at Harbor and 13 at Hill. Randomly move them among the 40 slots at each depot.",
+    "Could chance alone produce a gap this large? We’ll randomly place 7 vacancies at Harbor and 13 at Hill among each depot’s 40 slots.",
   modelDetails: "How the draw works",
   actualGap: "Last month · late minus early",
   lastDraw: "Last draw only",
@@ -595,7 +601,7 @@ messages.en = {
   studyOutcome:
     "The trial you added found a snag. Volunteers swapped shifts between the two groups. Jo asks how to track swaps.",
   editLine:
-    "Jo’s morning brief goes to Finance with every plan. How will you word line 3 about notice?",
+    "Jo sends her morning brief to Finance with every plan. Choose one sentence for line 3 about notice.",
   claimCause: "A week’s notice cuts vacancies by ten points.",
   claimZero: "Both totals are 25%. Earlier notice has no effect.",
   reviewCause:
@@ -604,8 +610,18 @@ messages.en = {
     "Finance asks why you left out the ten-point gap at each depot. Equal totals can hide a difference.",
   revise: "Edit the brief",
   onFile: "Filed with Finance",
+  estimateHelp:
+    "Pick the percentage closest to your estimate. Select it again to clear it.",
+  chooseReport: "Choose one entry for Jo’s report.",
+  chooseReply: "Choose one reply to give Jo now.",
+  adjustRates: "Use + and − to set both counts per 100.",
+  callBoth: "Call both extensions, then enter the number of people below.",
+  compareDepots: "Switch to “By depot” to check the claim.",
+  setGaps: "Use + and − to set each depot’s gap.",
+  choosePlan: "Choose a plan to review",
+  confirmRequest: "You can only request one file. Send this request?",
   confidence:
-    "How likely is it that low pay was the main reason most of the eight left nights?",
+    "How likely is it that low pay was the main reason at least five of the eight left nights?",
   confidenceShort: "Low pay as the main reason",
   bayes: "A Bayesian habit",
   payExample:
@@ -614,7 +630,7 @@ messages.en = {
     "One interview mentions pay. Would that be surprising even if most people left for other reasons?",
   moveExample:
     "Five transfers tell you where people went. Both pay and shift times could explain a move.",
-  optional: "Optional",
+  optional: "Optional estimate",
   mixQuestion: "Why are both totals 25%?",
   mixNotice:
     "Hill requires most slots to be posted early. It’s harder to staff and contributes 30 of the 40 early slots but just 10 of the 40 late ones. That mix hides the gap.",

@@ -59,7 +59,7 @@ Use a pointer or touch, or move with Tab and activate with Enter. Escape closes 
 
 **Optional exercise**
 
-After the dispatch terminal, choose **What if one slot changed?** and change one shift. Select the same button to undo or the other column to switch the experiment. Then choose **Shuffle the vacancies**. Keep the same seven vacancies at Harbor and thirteen at Hill. Imagine each slot in its depot has an equal chance of being vacant. Predict how many of 100 shuffles will show an average gap of at least ten percentage points in either direction. Which features of real shifts would make that assumption hard to defend?
+After the dispatch terminal, choose **What if one slot changed?** and change one shift. Select the same button to undo or the other column to switch the experiment. Then choose **Shuffle the vacancies**. Keep the same seven vacancies at Harbor and thirteen at Hill. Imagine each slot in its depot has an equal chance of being vacant. Choose a range to predict how many of 100 shuffles will show an average gap of at least ten percentage points in either direction. Your choice starts the simulation. Compare your guess with the first 100 results. Additional shuffles update the running total. Which features of real shifts would make that assumption hard to defend?
 
 ## Running and maintaining the game
 

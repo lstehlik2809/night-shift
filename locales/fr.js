@@ -88,7 +88,7 @@ messages.fr = {
     "Vous êtes de garde pour l’équipe People Analytics. L’accès au quai est verrouillé. Pour sortir, déposez votre rapport de relève à la porte.",
   whatSYourFirstInstinct: "Votre première intuition ?",
   thisStaysInYourNotebookJo:
-    "La réponse reste dans votre carnet. Jo attendra votre décision.",
+    "Choisissez une réponse pour commencer l’enquête. Elle reste dans votre carnet. Vous conseillerez Jo plus tard.",
   caseNotebook: "Carnet d’enquête",
   mondayNight: "Lundi soir",
   joNeedsEightPeopleForMonday:
@@ -217,7 +217,7 @@ messages.fr = {
   terminalSimulation: "Terminal / Simulation",
   shuffleModel:
     "Supposons que le délai soit sans effet et que chaque poste d’un dépôt ait la même chance de rester vacant. Le nombre de postes annoncés tôt et celui des postes annoncés tard restent fixes, tout comme le nombre de postes vacants par dépôt (7 à Harbor, 13 à Hill). Soustrayez le taux précoce du taux tardif dans chaque dépôt, puis faites la moyenne. +20 et −20 s’annulent. +10 et −10 comptent tous deux.",
-  shuffleAgain: "Nouveau tirage",
+  shuffleAgain: "1 tirage de plus",
   run100More: "100 tirages de plus",
   shuffleInterpretation:
     "Un tel écart est fréquent dans ces tirages. Le pourcentage indique à quelle fréquence le tirage le produit. Il ne donne pas la probabilité que le délai soit sans effet.",
@@ -226,7 +226,7 @@ messages.fr = {
   theGateOpensWhenTheHandover:
     "La porte s’ouvre à l’envoi du rapport. Vérifiez au moins deux sources pour activer la ligne.",
   platformGateHandover: "Accès au quai / Relève",
-  keyInYourReport: "Saisissez le rapport",
+  keyInYourReport: "Saisissez les quatre chiffres du rapport",
   label2340Draft8800: "Brouillon de 23 h 40 · 8800",
   label8NightGaps8Quit00: "8 postes · 8 démissions · 00 sans accès",
   fileThisAndYouLlMake: "« Envoyez ça et vous aurez votre train. »",
@@ -353,8 +353,9 @@ messages.fr = {
   conferenceLine2359: "Conférence / 23 h 59",
   oneObjection: "Le dernier appel",
   replyAndCommit: "Répondre et confirmer",
-  standByTheOriginalBrief: "Maintenir la proposition",
-  sendThePlanAndTheTwo: "Envoyer le plan et les deux éléments tels quels.",
+  standByTheOriginalBrief: "Signer sans répondre",
+  sendThePlanAndTheTwo:
+    "Le plan, les deux pièces et votre texte initial seront envoyés. La question restera ouverte.",
   noPrediction: "Sans pronostic",
   finalCall: "Décision",
   joFiledTheDraftBeforeAll:
@@ -467,9 +468,14 @@ messages.fr = {
   fillOne: "Pourvoir un poste",
   undo: "Annuler",
   lateGap: "Écart · tard − tôt",
+  guessPrompt: "À vous de deviner",
   predict:
-    "Faites la moyenne des deux écarts. Sur 100 tirages, combien donneront un écart moyen d’au moins 10 points de pourcentage, dans un sens ou dans l’autre ?",
-  yourGuess: "Votre estimation sur 100",
+    "Sur 100 tirages, combien donneront un écart moyen d’au moins 10 points de pourcentage sur les deux dépôts ? Les deux sens comptent.",
+  chooseRange: "Choisissez une fourchette pour lancer 100 tirages.",
+  outOf100: "{n} sur 100",
+  firstShuffles: "100 premiers tirages",
+  totalShuffles: "Total",
+  yourGuess: "Votre estimation",
   matches:
     "Tirages avec un écart moyen d’au moins 10 points dans un sens ou dans l’autre",
   amendBoard: "Vérifiez le tableau de Jo avant de modifier le rapport.",
@@ -555,7 +561,7 @@ messages.fr = {
     "Le registre situe 8 dans la plage de 6 à 9 de l’an passé. La hausse des démissions reste à prouver.",
   request: "Une dernière demande",
   requestPrompt:
-    "Les archives peuvent envoyer un dossier avant minuit. Lequel vous aiderait à décider ? Jo pourra le citer si la question s’y prête.",
+    "Choisissez une pièce à demander avant minuit. Jo pourra la citer si elle est utile pendant l’appel.",
   requestAction: "Demander ce dossier",
   askExits: "Entretiens de départ",
   askHours: "Heures supplémentaires",
@@ -581,7 +587,7 @@ messages.fr = {
   bigShift:
     "Un poste sur trente ne change le taux que de 3,3 points. L’écart persiste.",
   simQuestion:
-    "Le hasard pourrait-il produire un tel écart ? Gardez les 7 postes vacants de Harbor et les 13 de Hill. Répartissez-les au hasard entre les 40 postes de chaque dépôt.",
+    "Le hasard pourrait-il produire un tel écart ? Nous allons répartir au hasard 7 postes vacants à Harbor et 13 à Hill parmi les 40 postes de chaque dépôt.",
   modelDetails: "Principe du tirage",
   actualGap: "Mois dernier · tardif moins anticipé",
   lastDraw: "Dernier tirage seul",
@@ -601,7 +607,7 @@ messages.fr = {
   studyOutcome:
     "Le test ajouté révèle un problème. Des volontaires ont échangé des postes entre les groupes. Jo demande comment suivre ces échanges.",
   editLine:
-    "Les Finances reçoivent la note de Jo avec chaque plan. Que signerez-vous à la ligne 3 sur le préavis ?",
+    "Jo joint son rapport du matin à chaque plan pour les Finances. Choisissez une phrase sur le délai pour la ligne 3.",
   claimCause:
     "Un préavis d’une semaine réduit les postes vacants de dix points.",
   claimZero: "Les deux totaux sont à 25 %. Prévenir plus tôt ne change rien.",
@@ -611,8 +617,21 @@ messages.fr = {
     "Les Finances demandent où est passé l’écart de dix points dans chaque dépôt. Les totaux peuvent le masquer.",
   revise: "Modifier la note",
   onFile: "Transmis aux Finances",
+  estimateHelp:
+    "Choisissez le pourcentage le plus proche de votre estimation. Sélectionnez-le à nouveau pour l’effacer.",
+  chooseReport: "Choisissez une réponse pour le rapport de Jo.",
+  chooseReply: "Choisissez la réponse à donner à Jo maintenant.",
+  adjustRates:
+    "Avec + et −, indiquez les départs pour 100 personnes dans chaque équipe.",
+  callBoth:
+    "Appelez les deux postes, puis saisissez le nombre de personnes ci-dessous.",
+  compareDepots:
+    "Passez à la vue « Par dépôt » pour vérifier cette affirmation.",
+  setGaps: "Réglez l’écart de chaque dépôt avec + et −.",
+  choosePlan: "Choisissez un plan à examiner",
+  confirmRequest: "Vous ne pouvez demander qu’une pièce. Confirmer ce choix ?",
   confidence:
-    "Quelle est la probabilité que la majorité des huit aient quitté le travail de nuit surtout à cause du salaire ?",
+    "Quelle est la probabilité qu’au moins cinq des huit personnes aient quitté le service de nuit surtout à cause du salaire trop bas ?",
   confidenceShort: "Salaire comme motif principal",
   bayes: "Un réflexe bayésien",
   payExample:
@@ -621,7 +640,7 @@ messages.fr = {
     "Un entretien mentionne le salaire. Serait-ce surprenant si la majorité était partie pour d’autres raisons ?",
   moveExample:
     "Cinq mutations indiquent où les gens sont allés. Le salaire comme les horaires peuvent les expliquer.",
-  optional: "Facultatif",
+  optional: "Estimation facultative",
   mixQuestion: "Pourquoi ces totaux identiques ?",
   mixNotice:
     "Hill impose d’annoncer la plupart des postes tôt. Plus difficile à pourvoir, ce dépôt fournit 30 des 40 annonces précoces mais seulement 10 des 40 tardives. Cette répartition masque l’écart.",

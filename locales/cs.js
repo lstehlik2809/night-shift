@@ -87,7 +87,7 @@ messages.cs = {
     "Máš službu za tým People Analytics. Brána na nástupiště je zamčená. Ven se dostaneš, až u dveří odevzdáš hlášení o směně.",
   whatSYourFirstInstinct: "Co ti říká první dojem?",
   thisStaysInYourNotebookJo:
-    "Odpověď zůstane v zápisníku. Na konečné doporučení si Jo počká.",
+    "Vyber odpověď a začni pátrat. Teď si ji jen zapíšeš. Co poradíš Jo, rozhodneš později.",
   caseNotebook: "Zápisník k případu",
   mondayNight: "Pondělní noční",
   joNeedsEightPeopleForMonday:
@@ -213,7 +213,7 @@ messages.cs = {
   terminalSimulation: "Terminál / Simulace",
   shuffleModel:
     "Představ si, že předstih nemá vliv a každé místo v daném depu má stejnou šanci zůstat volné. Počty včas a pozdě vypsaných míst se nemění. V depu Harbor zůstává 7 míst volných, v depu Hill 13. V každém depu odečteme podíl u včasných od podílu u pozdních a oba rozdíly zprůměrujeme. +20 a −20 se vyruší. +10 i −10 se počítá.",
-  shuffleAgain: "Znovu promíchat",
+  shuffleAgain: "Ještě 1 pokus",
   run100More: "Dalších 100",
   shuffleInterpretation:
     "Tak velký rozdíl se při náhodném rozdělení objevuje běžně. Procento ukazuje, jak často ho losování vytvoří. Neříká, s jakou pravděpodobností je předstih bez účinku.",
@@ -222,7 +222,7 @@ messages.cs = {
   theGateOpensWhenTheHandover:
     "Brána se otevře po odevzdání hlášení. Pro spojení s dispečinkem prověř aspoň dva podklady.",
   platformGateHandover: "Brána na nástupiště / Předání směny",
-  keyInYourReport: "Zadej hlášení",
+  keyInYourReport: "Zadej čtyřmístný kód hlášení",
   label2340Draft8800: "Návrh z 23:40 · 8800",
   label8NightGaps8Quit00: "8 míst · 8 výpovědí · 00 bez přístupu",
   fileThisAndYouLlMake: "„Pošli to a ten vlak stihneš.“",
@@ -347,8 +347,9 @@ messages.cs = {
   conferenceLine2359: "Společný hovor / 23:59",
   oneObjection: "Poslední hovor",
   replyAndCommit: "Odpovědět a potvrdit",
-  standByTheOriginalBrief: "Trvat na původním návrhu",
-  sendThePlanAndTheTwo: "Odeslat plán a oba záznamy beze změny.",
+  standByTheOriginalBrief: "Podepsat bez odpovědi",
+  sendThePlanAndTheTwo:
+    "Odešleš plán, oba podklady i původní znění hlášení. Otázka zůstane otevřená.",
   noPrediction: "Bez odhadu",
   finalCall: "Rozhodnutí",
   joFiledTheDraftBeforeAll: "Jo odevzdala návrh dřív, než se vše vyjasnilo.",
@@ -458,9 +459,14 @@ messages.cs = {
   fillOne: "Obsadit jedno místo",
   undo: "Vrátit",
   lateGap: "Rozdíl · pozdě − včas",
+  guessPrompt: "Nejdřív si tipni",
   predict:
-    "Vezmeme průměr obou rozdílů. V kolika ze 100 pokusů vyjde včasné nebo pozdní vypsání v průměru lépe aspoň o 10 procentních bodů?",
-  yourGuess: "Tvůj odhad ze 100",
+    "Kolikrát ze 100 pokusů bude průměrný rozdíl za obě depa alespoň 10 procentních bodů? Počítají se oba směry.",
+  chooseRange: "Výběrem rozmezí spustíš 100 pokusů.",
+  outOf100: "{n} ze 100",
+  firstShuffles: "Prvních 100 pokusů",
+  totalShuffles: "Celkem",
+  yourGuess: "Tvůj tip",
   matches: "Pokusy s průměrným rozdílem aspoň 10 bodů v jednom či druhém směru",
   amendBoard: "Nejdřív uprav rozpis směn.",
   amendPhone: "Nejdřív odpověz Jo.",
@@ -544,7 +550,7 @@ messages.cs = {
     "Za posledních 12 měsíců mizelo z rozpisu nočních každý měsíc 6 až 9 jmen. Osm je v běžném rozmezí. Výkaz ale slučuje přesuny a výpovědi.",
   request: "Poslední žádost",
   requestPrompt:
-    "Spisovna stihne do půlnoci poslat jeden podklad. Který ti pomůže při rozhodování? Jo ho může při hovoru použít, pokud se bude týkat otázky.",
+    "Vyber jeden podklad, který má spisovna do půlnoci poslat. Jo ho při hovoru použije, pokud se bude hodit.",
   requestAction: "Vyžádat podklad",
   askExits: "Výstupní rozhovory",
   askHours: "Přesčasy",
@@ -569,7 +575,7 @@ messages.cs = {
   bigShift:
     "Jedno místo ze třiceti změní podíl jen o 3,3 bodu. Rozdíl zůstává.",
   simQuestion:
-    "Mohl tak velký rozdíl vzniknout náhodou? V depu Harbor necháme 7 volných míst a v depu Hill 13. V každém depu je náhodně rozmístíme mezi jeho 40 záskoků.",
+    "Mohl takový rozdíl vzniknout náhodou? V každém depu náhodně rozdělíme volná místa mezi 40 záskoků. V depu Harbor jich je 7, v depu Hill 13.",
   modelDetails: "Jak funguje losování",
   actualGap: "Minulý měsíc · pozdě mínus včas",
   lastDraw: "Jen poslední pokus",
@@ -589,7 +595,7 @@ messages.cs = {
   studyOutcome:
     "Při dodatečném testu si dobrovolníci prohazovali směny mezi skupinami. Jo se ptá, jak tyhle výměny zachytit.",
   editLine:
-    "Finanční oddělení dostane s každým plánem i ranní hlášení od Jo. Jak zformuluješ třetí řádek o předstihu?",
+    "Jo ke každému plánu přikládá ranní hlášení pro finance. Vyber jednu větu o předstihu na třetí řádek.",
   claimCause: "Týdenní předstih sníží podíl neobsazených míst o deset bodů.",
   claimZero: "Celkově je to vždy 25 %. Dřívější oznámení nemá vliv.",
   reviewCause:
@@ -598,8 +604,18 @@ messages.cs = {
     "Finance se ptají, kam se poděl desetibodový rozdíl v obou depech. Shodné součty ho můžou skrýt.",
   revise: "Upravit zprávu",
   onFile: "Odesláno na finance",
+  estimateHelp:
+    "Vyber nejbližší procento. Dalším klepnutím na něj odhad zrušíš.",
+  chooseReport: "Vyber, co má Jo uvést v hlášení.",
+  chooseReply: "Vyber, co teď Jo odpovíš.",
+  adjustRates: "Pomocí + a − nastav u obou směn počet odchodů na 100 lidí.",
+  callBoth: "Zavolej na obě linky a dole zadej počet lidí.",
+  compareDepots: "Přepni na „Podle depa“ a ověř tvrzení.",
+  setGaps: "Pomocí + a − nastav rozdíl pro každé depo.",
+  choosePlan: "Vyber plán k posouzení",
+  confirmRequest: "Můžeš si vyžádat jen jeden podklad. Chceš tenhle?",
   confidence:
-    "Jak pravděpodobné je, že většina z těch osmi odešla z nočních hlavně kvůli nízké mzdě?",
+    "Jaká je podle tebe pravděpodobnost, že aspoň 5 z 8 lidí odešlo z nočních hlavně kvůli nízké mzdě?",
   confidenceShort: "Nízká mzda jako hlavní důvod",
   bayes: "Bayesovské uvažování",
   payExample:
@@ -608,7 +624,7 @@ messages.cs = {
     "V jednom rozhovoru zazněla mzda. Bylo by to překvapivé, i kdyby většina odešla z jiných důvodů?",
   moveExample:
     "Pět přesunů ukazuje, kam lidé odešli. K přesunu je mohla vést mzda i rozvrh směn.",
-  optional: "Nepovinné",
+  optional: "Nepovinný odhad",
   mixQuestion: "Proč tedy celkově vychází shoda?",
   mixNotice:
     "V depu Hill se podle místních pravidel většina míst vypisuje včas, i když se tam záskoky shánějí hůř. Pochází odtud 30 ze 40 včas vypsaných míst, ale jen 10 ze 40 pozdě vypsaných. Tím se rozdíl v součtu skryje.",

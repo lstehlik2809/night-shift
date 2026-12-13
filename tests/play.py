@@ -135,7 +135,9 @@ with sync_playwright() as pw:
     click("plus-harbor", "plus-harbor", "plus-harbor", "plus-hill", "plus-hill",
           "check", "counterfactual", "flip-1", "flip-3")
     check_layout("one-slot change")
-    click("simback", "simulate", "predict-1", "batch")
+    click("simback", "simulate")
+    check_layout("prediction")
+    click("predict-1", "batch")
     expect(page.locator("#draw")).to_contain_text("200")
     assert page.locator(".ticks i").count() == 80
     check_layout("simulation")

@@ -88,7 +88,7 @@ messages.es = {
     "Estás de guardia en People Analytics. La puerta del andén está cerrada. Entrega el informe de turno en la puerta para salir.",
   whatSYourFirstInstinct: "¿Qué te dice la intuición?",
   thisStaysInYourNotebookJo:
-    "Se guarda en tu cuaderno. Jo puede esperar tu decisión final.",
+    "Elige una respuesta para empezar a investigar. Quedará en tu cuaderno. Más tarde decidirás qué aconsejarle a Jo.",
   caseNotebook: "Cuaderno del caso",
   mondayNight: "Lunes por la noche",
   joNeedsEightPeopleForMonday:
@@ -216,7 +216,7 @@ messages.es = {
   terminalSimulation: "Terminal / Simulación",
   shuffleModel:
     "Supón que el aviso no influye y que cada puesto del depósito tiene la misma probabilidad de quedar libre. Se mantiene el número de puestos anunciados con tiempo y el de los anunciados tarde. También se mantienen las vacantes de cada depósito (7 en Harbor y 13 en Hill). En cada depósito resta la tasa temprana de la tardía y luego calcula la media. +20 y −20 se anulan. Cuentan tanto +10 como −10.",
-  shuffleAgain: "Otro reparto",
+  shuffleAgain: "Simular 1 más",
   run100More: "Simular 100 más",
   shuffleInterpretation:
     "Una diferencia así es habitual al repartir al azar. El porcentaje indica con qué frecuencia ocurre en el reparto. No indica la probabilidad de que el aviso no influya.",
@@ -225,7 +225,7 @@ messages.es = {
   theGateOpensWhenTheHandover:
     "La puerta se abre al enviar el informe. Comprueba al menos dos registros para activar la línea.",
   platformGateHandover: "Acceso al andén / Relevo",
-  keyInYourReport: "Introduce el informe",
+  keyInYourReport: "Introduce el código de cuatro cifras del informe",
   label2340Draft8800: "Borrador de las 23:40 · 8800",
   label8NightGaps8Quit00: "8 vacantes · 8 renuncias · 00 sin acceso",
   fileThisAndYouLlMake: "«Envía esto y llegarás a tiempo al tren».",
@@ -352,8 +352,9 @@ messages.es = {
   conferenceLine2359: "Conferencia / 23:59",
   oneObjection: "La última llamada",
   replyAndCommit: "Responder y confirmar",
-  standByTheOriginalBrief: "Mantener la propuesta",
-  sendThePlanAndTheTwo: "Enviar el plan y las dos entradas sin cambios.",
+  standByTheOriginalBrief: "Firmar sin responder",
+  sendThePlanAndTheTwo:
+    "Enviarás el plan, los dos documentos y tu texto original. La pregunta quedará pendiente.",
   noPrediction: "Sin predicción",
   finalCall: "Decisión final",
   joFiledTheDraftBeforeAll:
@@ -466,9 +467,14 @@ messages.es = {
   fillOne: "Cubrir una vacante",
   undo: "Deshacer",
   lateGap: "Brecha · tarde − antes",
+  guessPrompt: "¿Qué dirías tú?",
   predict:
-    "Calcula la media de ambas diferencias. De 100 repartos, ¿en cuántos habrá al menos 10 puntos porcentuales de diferencia media, en cualquier dirección?",
-  yourGuess: "Tu estimación de 100",
+    "De 100 repartos, ¿en cuántos llegará la diferencia media de ambos depósitos a 10 puntos porcentuales o más? Cuentan los dos sentidos.",
+  chooseRange: "Elige un intervalo para simular 100 repartos.",
+  outOf100: "{n} de 100",
+  firstShuffles: "Primeros 100 repartos",
+  totalShuffles: "Total",
+  yourGuess: "Tu estimación",
   matches:
     "Repartos con una diferencia media de al menos 10 puntos en cualquier dirección",
   amendBoard: "Revisa el tablón de Jo antes de cambiar el informe.",
@@ -553,7 +559,7 @@ messages.es = {
     "Ocho está dentro del rango de 6 a 9 del año anterior. Sigue sin demostrarse un aumento de renuncias.",
   request: "Una última consulta",
   requestPrompt:
-    "El archivo puede enviar un documento antes de medianoche. ¿Cuál te ayudaría a decidir? Jo puede citarlo si viene al caso.",
+    "Elige un documento para pedir antes de medianoche. Jo podrá citarlo si viene al caso en la llamada.",
   requestAction: "Pedir este documento",
   askExits: "Entrevistas de salida",
   askHours: "Horas extra",
@@ -579,7 +585,7 @@ messages.es = {
   bigShift:
     "Un puesto de treinta cambia la tasa solo 3,3 puntos. Sigue habiendo diferencia.",
   simQuestion:
-    "¿Podría surgir una diferencia así por azar? Reparte al azar las 7 vacantes de Harbor y las 13 de Hill entre los 40 puestos de cada depósito.",
+    "¿Podría surgir una diferencia así por azar? Vamos a repartir al azar las 7 vacantes de Harbor y las 13 de Hill entre los 40 puestos de cada depósito.",
   modelDetails: "Cómo se simula",
   actualGap: "Mes pasado · tarde menos pronto",
   lastDraw: "Solo el último sorteo",
@@ -599,7 +605,7 @@ messages.es = {
   studyOutcome:
     "En la prueba adicional hubo intercambios de turno entre los dos grupos. Jo pregunta cómo registrarlos.",
   editLine:
-    "Finanzas recibe el informe de Jo con cada plan. ¿Cómo redactarías la tercera línea sobre el aviso?",
+    "Jo adjunta su informe de la mañana a cada plan para Finanzas. Elige una frase sobre el preaviso para la línea 3.",
   claimCause: "Avisar con una semana reduce las vacantes en diez puntos.",
   claimZero: "Ambos totales son del 25 %. Avisar antes no influye.",
   reviewCause:
@@ -608,8 +614,20 @@ messages.es = {
     "Finanzas pregunta por los diez puntos de diferencia en cada depósito. Los totales pueden ocultarlos.",
   revise: "Editar el informe",
   onFile: "Enviado a Finanzas",
+  estimateHelp:
+    "Elige el porcentaje más cercano a tu estimación. Vuelve a elegirlo para borrarla.",
+  chooseReport: "Elige una opción para el informe de Jo.",
+  chooseReply: "Elige qué contestarle a Jo ahora.",
+  adjustRates:
+    "Usa + y − para indicar las salidas por cada 100 personas en cada turno.",
+  callBoth:
+    "Llama a las dos extensiones e introduce abajo el número de personas.",
+  compareDepots: "Cambia a «Por depósito» para comprobar la afirmación.",
+  setGaps: "Ajusta la diferencia de cada depósito con + y −.",
+  choosePlan: "Elige un plan para revisarlo",
+  confirmRequest: "Solo puedes pedir un documento. ¿Quieres pedir este?",
   confidence:
-    "¿Qué probabilidad hay de que la mayoría de los ocho dejara el turno de noche principalmente por el bajo sueldo?",
+    "¿Qué probabilidad hay de que al menos cinco de las ocho personas dejaran el turno de noche principalmente por el sueldo bajo?",
   confidenceShort: "Sueldo como motivo principal",
   bayes: "Pensar en términos bayesianos",
   payExample:
@@ -618,7 +636,7 @@ messages.es = {
     "Una entrevista menciona el sueldo. ¿Sería raro aunque la mayoría se hubiera ido por otras razones?",
   moveExample:
     "Cinco traslados indican adónde fueron. Tanto el salario como los horarios podrían motivarlos.",
-  optional: "Opcional",
+  optional: "Estimación opcional",
   mixQuestion: "¿Por qué empatan los totales?",
   mixNotice:
     "Hill exige anunciar pronto la mayoría de los puestos. Allí cuesta más cubrirlos. Aporta 30 de los 40 avisos tempranos y solo 10 de los 40 tardíos. Esa mezcla oculta la diferencia.",
