@@ -1,4 +1,4 @@
-# Night Shift 3.0
+# Night Shift
 
 [Play Night Shift](https://lstehlik2809.github.io/night-shift/) · [Invite your colleagues](INVITATION.md) · [Research and production notes](MAKING-OF.md)
 
@@ -14,23 +14,17 @@ A free point-and-click escape room. Allow 10–15 minutes for a first playthroug
 
 The main link opens in English. Use the globe in the top right to switch languages on the title screen, in the office or after the game. Close an open panel first. Switching keeps your progress. The URL remembers your choice on reload. **Share game** copies a link in the current language and offers a translated invitation and facilitator guide. You can play in one language and switch to another for the printable case debrief.
 
-## What changed in 3.0
+## Inside the case
 
 Play the same case on a phone or desktop. Tap two records on the **Evidence desk** to see how they fit together. Records can send one extra file before midnight. Pick the one most likely to change your advice. At the gate, compare four uses of a £24,000 fund and choose the sentence you will sign for Finance.
 
 At the start and again before committing, you can estimate how likely it is that low pay was the main reason most of the eight left nights. The debrief puts your estimates side by side. What would you expect to see if the real problem were shift times? A clue can fit both explanations.
 
-At the terminal both depots now show early and late notice side by side. Change one slot in either column. Compare the effect in groups of ten and thirty, then try the separate simulation. Both activities are optional.
+At the terminal both depots show early and late notice side by side. Change one slot in either column. Compare the effect in groups of ten and thirty, then try the separate simulation. Both activities are optional.
 
-## What changed in 2.1
+Select **30 days later** to see how Monday went. The case debrief retraces Jo’s decision with the evidence you found, the wording you signed and the question you faced on the call. **Another possible future** shows how the same decision could play out differently.
 
-Gemini Neon reviewed Night Shift 2.0. In this release you can watch Jo’s morning brief change as you uncover evidence, cross out invalid paperwork and see how a single shift can change a comparison. The people on the final call remember what you asked for earlier. After the train leaves, **Another possible future** lets you revisit the same decision under different circumstances.
-
-Version 2.1 also adds a personal summary of the work you did on the case, a revised simulation and a way to return to the office after the debrief. Both the simulation and the alternate story are optional.
-
-## What changed in 2.0
-
-Claude Opus 5.5 reviewed the original game. Its critique helped shape version 2.0. Players record an initial judgment, reconcile conflicting records, respond to the station director and put their name to a handover. The train journey is only part of the story. Select **30 days later** to see a possible outcome immediately.
+Luděk Stehlík set the brief and used ChatGPT Astra 6.3 as the main model to create the game. Claude Opus 5.5 and Gemini Neon provided reviews during development.
 
 ## Facilitator guide
 
@@ -48,7 +42,7 @@ Compare the handover draft with the evidence. Ask each person which number they 
 
 **After the train leaves**
 
-Select **30 days later**. Compare your first instinct with your final call. Choose **Reopen the case** or **Try another ending** to explore alternatives. Open **Case debrief** to discuss the evidence. Use **Print debrief** for paper or a PDF. Allow another five to ten minutes.
+Select **30 days later**. Compare your first instinct with your final call. Choose **Reopen the case** or **Try another ending** to explore alternatives. Open **Case debrief** to discuss the evidence. Use **Print debrief** for a two-part handout on paper or as a PDF. Allow another five to ten minutes.
 
 - Which assumption did you change your mind about? What changed it?
 - When did the director and the crew need different information?
@@ -61,7 +55,7 @@ For large groups, collect one proposed check from each group. The game has no sc
 
 Use a pointer or touch, or move with Tab and activate with Enter. Escape closes a panel. Gold markers identify objects. Phones show an icon for each one. A flashing exclamation mark signals a follow-up. The keypad accepts number keys. Backspace removes one digit and Delete clears the code. Press Enter after typing the code or choose **File report**. The notebook becomes the **Evidence desk** after two investigations. It keeps your findings and can open each object directly. Use **Hint** for progressively more help. Sound is optional. The animation respects reduced-motion preferences.
 
-Version 3.0 starts a fresh case and leaves older saves untouched. **Restart game** in the menu clears only the current 3.0 case. A shared link has no state in it. On a shared computer, reset before the next player. If browser storage is disabled the current session still works.
+**Restart game** in the menu clears the current case. A shared link has no state in it. On a shared computer, reset before the next player. If browser storage is disabled the current session still works.
 
 **Optional exercise**
 
@@ -75,6 +69,7 @@ The GitHub Pages site serves the root of `main` directly. No build step, depende
 - `game.js` contains the case, scripts, hint ladders, keyboard controls, local saves, canvas rain and Web Audio.
 - `desk.js` handles paired records, the archive, the records request, belief estimates, budgets and wording.
 - `terminal.js` defines the depot data shared by the puzzle and the optional experiments.
+- `debrief.js` connects each finding to the signed decision, the objections on the call and the follow-up.
 - `locales/` contains the English text and four AI-assisted translations. These scripts load with the page. There is no translation service at runtime. Keep message keys and placeholders consistent across languages.
 - `style.css` handles layout, interaction states and the printable debrief.
 - `assets/` contains the scenes, a lightweight social image, custom SVG title and icon, Barlow and IBM Plex Mono with their licenses.

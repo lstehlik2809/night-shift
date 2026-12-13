@@ -1,0 +1,183 @@
+"use strict";
+
+// Follow the business question even if the player visited the objects out of order.
+function chapter(symbol, label, title, body) {
+  return `<section class="chapter"><div class="chapterLabel">${icon(symbol)}${label}</div><h3>${tr(title)}</h3>${body}</section>`;
+}
+function checkedRecords() {
+  const sent = state.dispatch;
+  const ledger = sent.archive
+    ? `<p class="marginNote"><b>${tr("history")}</b> · ${tr("historyNote")}</p>`
+    : "";
+  const archiveAtStart = ledger && !solved("board") && !solved("files");
+  const board = solved("board")
+    ? chapter(
+        "board",
+        clues.board.name,
+        "recapBoard",
+        `
+ <div class="crewFacts">
+ ${[
+   ["dayShift", 4, 20],
+   ["nightShift", 8, 80],
+ ]
+   .map(
+     ([key, lost, total]) =>
+       `<div><span>${tr(key)}</span><b>${lost}/${total} · ${(100 * lost) / total}%</b></div>`,
+   )
+   .join("")}</div>
+ <p>${tr("recapRates")}</p>${ledger}`,
+      )
+    : "";
+  const files = solved("files")
+    ? chapter(
+        "files",
+        clues.files.name,
+        "recapFiles",
+        `
+ <p>${tr("recapClean")}</p><p class="lesson">${tr("recapDefinition")}</p>
+ ${!board ? ledger : ""}${sent.extra === "trend" ? extraNote(sent.extra) : ""}`,
+      )
+    : "";
+  const reply = {
+    survey: "recapSurvey",
+    pay: "recapPay",
+    private: "recapPrivate",
+  }[state.reply];
+  const phone = solved("phone")
+    ? chapter(
+        "phone",
+        clues.phone.name,
+        "recapPhone",
+        `
+ <p>${tr("recapSample")}</p><p>${tr("recapMissing")}</p>
+ ${reply ? `<p class="marginNote">${tr(reply)}</p>` : ""}`,
+      )
+    : "";
+  const terminal = solved("crt")
+    ? chapter(
+        "crt",
+        clues.crt.name,
+        "recapCrt",
+        `
+ <p>${tr("recapSlots")}</p>${table(true, true)}
+ <p>${tr("recapMix")}</p><p class="lesson">${tr("recapCause")}</p>
+ ${sent.extra === "edits" ? extraNote(sent.extra) : ""}
+ <div class="replay"><p>${tr("recapSim")}</p>
+ ${btn("counterfactual", tr("whatIf"), "link")}${btn("simulate", tr("runTheMonthAgain"), "link")}</div>`,
+      )
+    : "";
+  return (archiveAtStart ? ledger : "") + board + files + phone + terminal;
+}
+
+function payHypothesis() {
+  const initial = state.initialConfidence,
+    { extra, confidence: final } = state.dispatch;
+  const both =
+    confidenceLevels.includes(initial) && confidenceLevels.includes(final);
+  const prompt =
+    initial === final ? "recapSame" : initial < final ? "recapUp" : "recapDown";
+  const example =
+    extra === "exits"
+      ? "exitExample"
+      : extra === "pay"
+        ? "payExample"
+        : solved("files")
+          ? "moveExample"
+          : "";
+  return chapter(
+    "hint",
+    tr("bayes"),
+    "recapBelief",
+    `
+ <p>${tr("recapReturn")}</p>${beliefReview(both ? tr("recapGiven") : undefined)}
+ ${both ? `<p class="question">${tr(prompt)}</p>` : ""}
+ ${["exits", "pay"].includes(extra) ? extraNote(extra) : ""}
+ <p>${example ? tr(example) + " " : ""}${tr("recapBayes")}</p>`,
+  );
+}
+
+const pairFindings = {
+  board_files: "recapRoster",
+  board_phone: "recapSurveyPair",
+  board_crt: "recapCover",
+  files_phone: "recapLeavers",
+  files_crt: "recapMoves",
+  phone_crt: "recapTimetable",
+};
+function recommendation() {
+  const { extra, wording, addPilot } = state.dispatch;
+  const plan = decisions[state.ending],
+    shortcut = state.ending === "shortcut";
+  // When an early signature bypassed the related record, keep the requested file here.
+  const remaining =
+    extra === "hours" ||
+    (extra === "trend" && !solved("files")) ||
+    (extra === "edits" && !solved("crt"));
+  const planRecaps = {
+    shortcut: "recapDraft",
+    bonus: "recapBonus",
+    relief: "recapRelief",
+    test: "recapTest",
+    volunteer: "recapVolunteer",
+  };
+  const budget = `<div class="signedBudget"><b>${plan.title}</b>${balance(state.ending, addPilot)}</div>
+ <p>${tr(planRecaps[state.ending])}${addPilot ? " " + tr("recapPilot") : ""}</p>`;
+  const records = shortcut
+    ? ""
+    : `<p class="sentRecords"><b>${tr("evidenceSent")} · ${state.sent.map((k) => clues[k].name).join(" + ")}</b>
+ ${tr(pairFindings[pairId(state.sent)])}</p>
+ <div class="signedDraft"><b>${tr("recapLine")}</b>${signedLine(wording)}</div>`;
+  return chapter(
+    "door",
+    tr("finalCall"),
+    "recapDecide",
+    budget + (remaining ? extraNote(extra) : "") + records,
+  );
+}
+function callReview() {
+  if (state.ending === "shortcut") return "";
+  const [who, question, answer] = objections[state.challenge];
+  return chapter(
+    "phone",
+    tr("conferenceLine2359"),
+    "recapCall",
+    `
+ ${state.privacyFollowUp ? `<p><b>Mara</b> · ${tr("quote").replace("{line}", tr("privacyEcho"))}</p>` : ""}
+ <p><b>${who}</b> · ${tr("quote").replace("{line}", question)}</p>
+ ${state.answered ? `<p><b>${tr("recapReply")}</b> · ${tr("quote").replace("{line}", answerText(answer, state.privacyFollowUp))}</p>` : `<p class="unanswered">${response()}</p>`}`,
+  );
+}
+function outcomeReview() {
+  const plan = decisions[state.ending];
+  return chapter(
+    "time",
+    tr("label30DaysLater"),
+    "recapResult",
+    `
+ <p>${outcomeStory()}</p><p>${tr("recapOutcome")}</p>
+ <p class="lesson"><b>${tr("recapNext")}</b> · ${signedAgainstEvidence() ? tr("auditLesson") : plan.lesson}</p>`,
+  );
+}
+function debrief() {
+  const initial = instincts[state.gut] || tr("noPrediction");
+  show(
+    tr("northlineTeamDebrief"),
+    tr("whatChangedYourMind"),
+    `<div class="recapOpening"><p>${tr("recapLead")}</p>
+ <p><b>${tr("recapStart")}</b> · ${initial}</p></div>
+ <div class="caseTrail">${checkedRecords()}</div>
+ <div class="caseTrail secondSheet">${payHypothesis()}${recommendation()}${callReview()}${outcomeReview()}</div>
+ <section class="workPrompt"><h3>${tr("backAtWork")}</h3><p>${tr("recapWork")}</p></section>
+ ${shiftRecord()}
+ <div class="actions">${primary("share", tr("inviteYourTeam"))}${btn("print", tr("printDebrief"))}</div>`,
+    "debrief",
+  );
+}
+function leaveExperiment() {
+  if (!state.ending) return win("crt");
+  debrief();
+  const control = panel.querySelector(".replay button");
+  control?.focus({ preventScroll: true });
+  control?.scrollIntoView({ block: "center" });
+}

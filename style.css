@@ -1187,13 +1187,6 @@ textarea {
   }
 }
 /* Night Shift 2.0 */
-.version {
-  font-size: 0.76rem;
-  letter-spacing: 0;
-  border: 1px solid #ffbd48b0;
-  color: var(--gold);
-  padding: 3px 5px;
-}
 .location {
   margin: 0;
 }
@@ -1485,9 +1478,6 @@ dialog::backdrop {
   .officeStamp {
     font-size: 0.73rem;
   }
-  .version {
-    font-size: 0.73rem;
-  }
   .ending {
     width: 92vw;
   }
@@ -1534,9 +1524,6 @@ dialog::backdrop {
   }
 }
 @media (max-width: 359px) {
-  .version {
-    display: none;
-  }
   .bar {
     padding: 10px;
     gap: 7px;
@@ -1578,34 +1565,10 @@ dialog::backdrop {
   }
 }
 @media print {
-  .debrief[open] {
-    font-size: 10.5pt;
-    line-height: 1.15;
-  }
-  .debrief h3 {
-    margin: 10pt 0 3pt;
-    font-size: 12pt;
-  }
-  .debrief h2 {
-    font-size: 18pt;
-  }
-  .debrief p,
-  .debrief .compare {
-    margin: 5pt 0;
-    font-size: 10.5pt;
-  }
-  .debrief section {
-    break-inside: avoid;
-  }
-}
-@media print {
   dialog[open] {
     opacity: 1 !important;
     animation: none !important;
     transform: none !important;
-  }
-  .debrief .compare {
-    border-color: #333;
   }
 }
 
@@ -1626,9 +1589,6 @@ dialog::backdrop {
 }
 .office .spot.urgent span {
   font-size: 1.55rem;
-}
-.end.dawn .version {
-  background: var(--ink);
 }
 @media (orientation: portrait) {
   .officeStamp.initial {
@@ -1661,9 +1621,6 @@ dialog::backdrop {
     font-size: 0.77rem;
     gap: 4px;
     letter-spacing: 0.04em;
-  }
-  .office .version {
-    display: none;
   }
   .office .location {
     font-size: 0.75rem;
@@ -1730,20 +1687,12 @@ nav .langpick {
     gap: 6px;
   }
 }
-@media (max-width: 440px) {
-  header .version {
-    display: none;
-  }
-}
 @media (max-width: 364px) {
   .railway {
     display: none;
   }
 }
 @media (orientation: landscape) and (max-width: 940px) {
-  .office .version {
-    display: none;
-  }
   .office .location {
     font-size: 0.8rem;
     gap: 7px;
@@ -2126,24 +2075,6 @@ dialog .badges button[aria-pressed="true"]:disabled {
   #home {
     min-height: 0;
     padding: 0;
-  }
-  .debrief[open],
-  .debrief p,
-  .debrief .compare,
-  .debrief .skillList ul {
-    font-size: 10pt;
-    line-height: 1.12;
-  }
-  .debrief h3 {
-    margin: 7pt 0 3pt;
-  }
-  .skillList ul {
-    grid-template-columns: 1fr 1fr;
-    margin: 4pt 0;
-    gap: 1pt 9pt;
-  }
-  .skillList li {
-    padding-left: 12pt;
   }
 }
 @media screen and (min-width: 800px) {
@@ -2583,28 +2514,6 @@ summary {
     font-size: 0.76rem;
   }
 }
-@media print {
-  .debrief[open],
-  .debrief p,
-  .debrief .compare,
-  .debrief .skillList ul {
-    font-size: 9.5pt;
-    line-height: 1.08;
-  }
-  .debrief .balance,
-  .debrief .attachment,
-  .belief b {
-    color: black;
-    background: none;
-    font-size: 9.5pt;
-    margin: 3pt 0;
-    padding: 0;
-    border: 0;
-  }
-  .debrief p {
-    margin: 3pt 0;
-  }
-}
 .mix {
   width: 100%;
 }
@@ -2660,4 +2569,271 @@ summary {
 }
 .estimate {
   display: inline-block;
+}
+/* The debrief retraces one route from the staffing question to the outcome. */
+.chapterLabel,
+.crewFacts > div,
+.signedBudget {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.chapterLabel {
+  font: 600 0.85rem/1.35 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--aqua);
+}
+.crewFacts > div,
+.signedBudget {
+  justify-content: space-between;
+}
+.crewFacts > div {
+  border-top: 1px solid #47606a;
+}
+.crewFacts b {
+  font: 600 1em var(--mono);
+}
+.sentRecords b,
+.signedDraft > b {
+  display: block;
+  color: var(--aqua);
+}
+@media screen {
+  .debrief {
+    width: min(750px, 95vw);
+    font:
+      500 1.14rem/1.48 Barlow,
+      sans-serif;
+  }
+  .recapOpening {
+    border-bottom: 1px dashed var(--edge);
+    margin: 0 0 24px;
+    padding-bottom: 18px;
+  }
+  .recapOpening b,
+  .debrief .lesson,
+  .workPrompt h3 {
+    color: var(--aqua);
+  }
+  .caseTrail {
+    border-left: 1px solid #47707a;
+    padding-left: 28px;
+    margin-left: 12px;
+  }
+  .chapter {
+    position: relative;
+    padding-bottom: 28px;
+  }
+  .chapter h3,
+  .workPrompt h3 {
+    font-size: 1.43rem;
+    line-height: 1.14;
+    margin: 9px 0 12px;
+  }
+  .chapterLabel svg {
+    position: absolute;
+    left: -45px;
+    width: 33px;
+    height: 33px;
+    border: 1px solid var(--aqua);
+    border-radius: 50%;
+    background: #102e36;
+    padding: 6px;
+    box-shadow: 0 0 0 5px #0b1c25;
+  }
+  .debrief .crewFacts {
+    margin: 8px 0 13px;
+  }
+  .crewFacts > div {
+    padding: 5px 0;
+  }
+  .crewFacts b {
+    color: var(--cream);
+  }
+  .marginNote,
+  .replay {
+    border-left: 2px solid var(--edge);
+    padding-left: 12px;
+    color: #c5d6d6;
+    font-size: 1.045rem;
+  }
+  .debrief .replay p {
+    margin: 0;
+  }
+  .debrief .replay .link {
+    margin: 3px 9px 0 0;
+    padding: 5px 0;
+    text-align: left;
+  }
+  .debrief table {
+    font-size: 0.96rem;
+    line-height: 1.4;
+    margin: 12px 0 16px;
+  }
+  .debrief table caption {
+    text-align: left;
+    color: var(--aqua);
+    margin-bottom: 5px;
+  }
+  .debrief table td,
+  .debrief table th {
+    padding: 6px 3px;
+  }
+  .debrief tbody tr:first-child {
+    background: #193644;
+  }
+  .debrief .belief {
+    margin: 8px 0;
+    font-size: 1.1rem;
+  }
+  .signedBudget {
+    border-block: 1px dashed var(--edge);
+    padding: 10px 0;
+    margin: 6px 0 10px;
+  }
+  .signedBudget .balance {
+    margin: 0;
+  }
+  .sentRecords b,
+  .signedDraft > b {
+    margin-bottom: 4px;
+  }
+  .debrief .attachment {
+    margin: 5px 0 12px;
+  }
+  .workPrompt {
+    border-block: 1px solid #917653;
+    color: #36271f;
+    background: #ffeac4;
+    padding: 16px 21px;
+    box-shadow: 0 4px #a57952;
+  }
+  .workPrompt h3 {
+    margin-top: 0;
+    color: #69381c;
+  }
+  .skillList {
+    margin-top: 16px;
+  }
+  .debrief .top {
+    font-size: 1rem;
+  }
+}
+@media screen and (max-width: 540px) {
+  .debrief {
+    font-size: 1.07rem;
+    line-height: 1.42;
+  }
+  .chapter h3 {
+    font-size: 1.31rem;
+  }
+  .caseTrail {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .chapter {
+    padding-bottom: 22px;
+  }
+  .chapterLabel {
+    gap: 9px;
+    font-size: 0.79rem;
+    flex-wrap: nowrap;
+  }
+  .chapterLabel svg {
+    position: static;
+    width: 27px;
+    height: 27px;
+    padding: 4px;
+    box-shadow: none;
+  }
+  .debrief table {
+    font-size: clamp(0.71rem, 3.35vw, 0.92rem);
+  }
+  .debrief table td {
+    white-space: nowrap;
+  }
+  .debrief .crewFacts {
+    font-size: 1rem;
+  }
+  .debrief .crewFacts b {
+    font-size: 0.9rem;
+  }
+  .debrief .belief {
+    font-size: 1.03rem;
+  }
+  .workPrompt {
+    padding: 14px;
+  }
+}
+@media print {
+  .debrief[open] {
+    font:
+      500 10.5pt/1.2 Barlow,
+      sans-serif;
+  }
+  .debrief .below,
+  .debrief .replay,
+  .debrief .skillList,
+  .chapterLabel svg {
+    display: none !important;
+  }
+  .debrief h2 {
+    margin: 3pt 0 7pt;
+    font-size: 19pt;
+  }
+  .debrief p,
+  .debrief .attachment {
+    margin: 4pt 0;
+    padding: 0;
+    border: 0;
+  }
+  .debrief .top {
+    border-bottom: 1px solid;
+    padding: 0 0 5pt;
+    margin: 0;
+  }
+  .chapterLabel {
+    font-size: 9pt;
+    border-top: 1px solid #777;
+    padding-top: 4pt;
+  }
+  .debrief h3 {
+    font-size: 13pt;
+    margin: 2pt 0 4pt;
+  }
+  .debrief .chapter,
+  .workPrompt {
+    margin: 0 0 7pt;
+    break-inside: avoid;
+  }
+  .debrief .recapOpening {
+    margin-bottom: 10pt;
+  }
+  .debrief .secondSheet {
+    break-before: page;
+  }
+  .debrief .balance,
+  .debrief .belief,
+  .debrief table,
+  .debrief .crewFacts {
+    font-size: 10pt;
+    margin: 3pt 0;
+  }
+  .debrief th,
+  .debrief td,
+  .debrief caption {
+    padding: 2pt;
+  }
+  .debrief .marginNote,
+  .debrief .attachment {
+    padding-left: 8pt;
+    border-left: 1.5pt solid;
+  }
+  .debrief .workPrompt {
+    border: 1px solid;
+    padding: 6pt 9pt;
+  }
 }

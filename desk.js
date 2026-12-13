@@ -121,7 +121,7 @@ function setConfidence(stage, value) {
     );
   save();
 }
-function beliefReview(full = false) {
+function beliefReview(label = tr("confidenceShort")) {
   const a = state.initialConfidence,
     b = state.dispatch.confidence;
   const before = confidenceLevels.includes(a);
@@ -133,16 +133,7 @@ function beliefReview(full = false) {
       : before
         ? `23:40 · ${a}%`
         : `${tr("finalCall")} · ${b}%`;
-  const example =
-    state.dispatch.extra === "pay"
-      ? "payExample"
-      : state.dispatch.extra === "exits"
-        ? "exitExample"
-        : solved("files")
-          ? "moveExample"
-          : "";
-  return `<div class="belief"><b>${tr("confidenceShort")} · <span class="estimate">${estimates}</span></b>
- ${full ? `<h3>${tr("bayes")}</h3><p>${tr("ratesNote")} ${example ? tr(example) : ""}</p><p class="question">${tr("confidenceNote")}</p>` : ""}</div>`;
+  return `<div class="belief"><b>${label} · <span class="estimate">${estimates}</span></b></div>`;
 }
 
 const fund = 24000;
@@ -219,10 +210,4 @@ function signedLine(k) {
   const note =
     k === "balanced" ? "" : tr(k === "cause" ? "reviewCause" : "reviewZero");
   return `<p class="attachment">${tr("quote").replace("{line}", tr(wordings[k]))}${note ? "<br><b>" + note + "</b>" : ""}</p>`;
-}
-function dispatchReport() {
-  const sent = state.dispatch;
-  return `<h3>${tr("onFile")}</h3>${balance(state.ending, sent.addPilot)}${signedLine(sent.wording)}
- ${extraNote(sent.extra)}${sent.archive ? "<p>" + tr("historyNote") + "</p>" : ""}
- `;
 }

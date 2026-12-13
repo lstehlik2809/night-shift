@@ -44,12 +44,14 @@ with sync_playwright() as pw:
             }""", steps))
 
         play("about")
+        assert all(version not in page.locator("dialog").inner_text() for version in ["3.0", "2.1", "2.0"])
         for model in ["Claude Opus 5.5", "ChatGPT Astra 6.3", "Gemini Neon"]:
             assert model in page.locator("dialog").inner_text()
         play("close", "how", "close", "share", "guide", "share", "invite")
         assert page.locator("#url").input_value() == LIVE + suffix
         page.wait_for_function('document.querySelector("#feedback").innerText.length > 0')
         invite = page.evaluate("navigator.clipboard.readText()")
+        assert "Night Shift 3.0" not in invite
         assert invite == page.locator("#invite").text_content() + "\n" + LIVE + suffix
         play("close", "start", "before-70", "gut-wait", "ledger", "close", "board", "reveal",
              *(["plus-day"] * 4), "plus-night", "plus-night", "check", "close")
@@ -84,10 +86,15 @@ with sync_playwright() as pw:
         assert page.evaluate("$('#end').innerText.includes(tr('studyOutcome'))")
         play("decide", "plan-bonus", "close", "debrief")
         assert page.evaluate("panel.innerText.includes(money(5000))")
-        assert page.evaluate("panel.innerText.includes(tr('bayes'))")
+        assert page.evaluate("panel.textContent.includes(tr('bayes'))")
         assert page.evaluate("panel.innerText.includes('70% → 30%')")
         assert page.evaluate("panel.innerText.includes(tr('trueNotice'))")
         assert page.evaluate("state.dispatch.extra") == selected
+        assert page.evaluate("panel.innerText.includes(tr('recapDown'))")
+        assert page.evaluate("panel.innerText.includes(tr('recapLeavers'))")
+        assert page.locator(".chapter tbody tr").count() == 3
+        play("counterfactual", "simback")
+        assert page.locator(".replay button").first.evaluate("button => button === document.activeElement")
         play("close", "decide")
         assert not page.locator('[data-do="records-decide"]').count()
         play("plan-relief", "pin-phone", "pin-files", "word-balanced",
@@ -98,9 +105,9 @@ with sync_playwright() as pw:
         if os.getenv("CHECK_PDF"):
             pdf = page.pdf(format="A4", margin=dict.fromkeys(["top", "bottom", "left", "right"], "10mm"))
             content = subprocess.check_output(["pdftotext", "-", "-"], input=pdf).decode()
-            assert page.evaluate("messages[lang].backAtWork") in content
-            if content.count("\x0c") != 1:
-                errors.append("PDF too long")
+            assert page.evaluate("messages[lang].backAtWork") in content.split("\x0c")[1]
+            if content.count("\x0c") != 2:
+                errors.append("Unexpected PDF length")
         play("close")
         picker.select_option("en")
         assert page.locator("#end h1").text_content() == "The pencil marks matter."

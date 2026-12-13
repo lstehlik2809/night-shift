@@ -16,8 +16,6 @@ messages.cs = {
   theBiggerCrew: "Početnější směna",
   thisMonth4Of20Day:
     "Tento měsíc odešli z denní směny 4 lidé z 20 (20 %) a z noční 8 z 80 (10 %). Z jednoho měsíce nepoznáme, jestli je to obvyklé.",
-  whatWouldWeSeeAcrossA:
-    "Co bychom zjistili z rozpisů nočních směn za celý rok?",
   eightNightPostsAreOpenFour:
     "Na noční chybí osm lidí. Z denní směny odešli čtyři.",
   wouldTheSameNumberOfMissing:
@@ -29,8 +27,6 @@ messages.cs = {
   fivePeopleAreStillHere: "Pět jich tu pořád pracuje",
   ofEightMissingNamesFiveTransferred:
     "Z osmi lidí jich pět přešlo jinam v rámci firmy a tři dali výpověď. Důvody neznáme. Počet výpovědí na denní směně chybí.",
-  whoCountsAsALossTo:
-    "Kdo chybí vedoucímu směny, ale pořád je na výplatní listině firmy?",
   fiveTransferredThreeResignedNoOne:
     "Pět přesunů, tři výpovědi. Důvody nikdo nezapsal.",
   useTheStampOnEachSlip:
@@ -43,8 +39,6 @@ messages.cs = {
   onlyTheLateCrewHadA: "Slovo dostali jen ti, kdo končí později",
   nineOfTenRepliesWerePositive:
     "Devět z deseti odpovědí bylo kladných. Ze 72 lidí na noční se 60 ke kiosku nedostalo. Další dva mohli odpovědět, ale neudělali to. Chybí i všichni, kdo odešli.",
-  whoCanTAnswerOurQuestions:
-    "Kdo nemůže v práci odpovědět? Jak se na jeho názor bezpečně zeptat?",
   theKioskExcluded60PeopleMara:
     "Ke kiosku se nedostalo 60 lidí. Maře dvakrát změnili směnu.",
   callBothExtensionsListenForTimes:
@@ -57,8 +51,6 @@ messages.cs = {
   twoIdenticalTotals: "Dva stejné výsledky",
   bothNoticeGroupsHad25Unfilled:
     "Při obou lhůtách zůstalo celkem 25 % míst neobsazených. V každém depu byl při včasném vypsání podíl o 10 bodů nižší. U deseti míst může rozdíl smazat jediné místo. Možná se rozpis zveřejňuje dřív, když je obsazení jisté.",
-  whatWouldMakeItEasierBoth:
-    "Co by mohlo usnadnit jak dřívější vypsání, tak obsazení směn?",
   theGapInsideEachDepotWas:
     "V každém depu byl rozdíl 10 bodů. Příčinu neznáme.",
   whatSBehindTheTwoTotals: "Co se skrývá za součty? Zkus jiné zobrazení.",
@@ -356,7 +348,6 @@ messages.cs = {
   noPrediction: "Bez odhadu",
   finalCall: "Rozhodnutí",
   joFiledTheDraftBeforeAll: "Jo odevzdala návrh dřív, než se vše vyjasnilo.",
-  responded: "Tvoje odpověď ({who}) · „{answer}“",
   unanswered:
     "Nezodpovězená otázka ({who}). Finanční oddělení pozastavuje prodloužení.",
   label30DaysLater0530: "O 30 dní později / 05:30",
@@ -377,12 +368,10 @@ messages.cs = {
   northlineTeamDebrief: "Northline / Rozbor případu",
   whatChangedYourMind: "Co změnilo tvůj názor?",
   backAtWork: "Zpátky v práci",
-  whichNumberWouldYourTeamCheck:
-    "Který údaj by váš tým před utracením peněz ověřil? Kdo to udělá? Konec je jedna smyšlená možnost. Neříká, co by se stalo při jiném rozhodnutí.",
   inviteYourTeam: "Pozvat tým",
   printDebrief: "Vytisknout rozbor",
   eightNamesHaveVanishedFromA:
-    "Z noční směny zmizelo osm jmen. Schválíš příplatek? Vyzkoušej Night Shift 3.0, bezplatnou únikovku o People Analytics. Zabere 10–15 minut. Nepotřebuješ účet ani znalost statistiky. Přines své doporučení na příští týmovou poradu.",
+    "Z noční směny zmizelo osm jmen. Schválíš příplatek? Vyzkoušej Night Shift, bezplatnou únikovku o People Analytics. Zabere 10–15 minut. Nepotřebuješ účet ani znalost statistiky. Přines své doporučení na příští týmovou poradu.",
   shareNightShift: "Sdílet Night Shift",
   shareText:
     "Pošli hru ostatním nebo sdílej obrazovku. Odkaz zachová jazyk. Postup, rozhodnutí ani odpovědi se nesdílejí.",
@@ -403,14 +392,7 @@ messages.cs = {
     "Hodiny se posunou jen s každým objevem. Když se zasekneš, použij Nápovědu. Okno zavřeš klávesou Esc nebo křížkem. Pokud to prohlížeč umožní, postup se ukládá na tomto zařízení.",
   gotIt: "Rozumím",
   behindTheGame: "O hře",
-  makingNightShift20: "Jak vznikla hra Night Shift 3.0",
-  aboutFirst:
-    "Jak postupuje tým People Analytics, když už má vedení na čísla vlastní názor? Luděk Stehlík navrhl, aby si to kolegové vyzkoušeli ve hře.",
-  production: "Lidský námět, tvorba s pomocí AI",
-  made: "Luděk zvolil pro experiment ChatGPT Astra 6.3, určil zadání a publikum. Programovací asistent OpenAI prozkoumal veřejné příklady, navrhl fiktivní příběh ze železnice, napsal dialogy i kód a hru otestoval. Ilustrace stanice, kanceláře, vlaku a svítání vznikly generováním obrázků v OpenAI. Název a ovládací prvky tvoří vektorová grafika. Déšť a zvuky vytváří prohlížeč.",
-  review: "Nezávislá recenze",
-  reviewBody:
-    "Původní verzi Night Shift recenzoval Claude Opus 5.5. Z jeho podnětů vznikla ve verzi 2.0 červená osmička, další hovor s Jo a možnost zjistit, kam vede ukvapené rozhodnutí.",
+  makingNightShift: "Jak vznikla hra Night Shift",
   under: "Jak hra funguje",
   privacy:
     "Data, lidé i výsledky jsou smyšlené. Volby a důsledky mají předem napsaný scénář. Simulace losuje čísla přímo v prohlížeči. Hra nepoužívá živou AI, účty ani sledovací skripty a neodesílá herní údaje. Rozhodnutí zůstávají v prohlížeči. Soubory poskytuje GitHub Pages a může zaznamenávat požadavky.",
@@ -436,8 +418,6 @@ messages.cs = {
   pts: "p. b.",
   langGuide: "Jazyk hry",
   quote: "„{line}“",
-  translations:
-    "AI asistent přeložil anglický scénář do francouzštiny, němčiny, španělštiny a češtiny. Všech pět verzí je součástí hry.",
   facilitatorGuide: "Návod pro moderátory",
   beforePlay: "Před hrou",
   setup:
@@ -448,7 +428,6 @@ messages.cs = {
     "Porovnejte návrh hlášení se zápisníkem. Pod která čísla byste se podepsali? Dejte jednomu člověku 30 sekund na obhajobu návrhu pomocí dvou důkazů. Zástupce směny může vznést námitku.",
   afterPlay:
     "Porovnejte první hlasování s konečným rozhodnutím. Co změnilo váš názor? Rozbor případu můžete vytisknout nebo uložit jako PDF. Vyberte jeden ukazatel, který používáte v práci. Kdo ho prověří a kdy? Osobní údaje zaměstnanců do debaty nepatří.",
-  neon: "Verzi Night Shift 2.0 recenzoval Gemini Neon. Jeho připomínky se ve verzi 2.1 promítly do ranního hlášení, třídění dokumentů a alternativních konců.",
   morning: "Ranní hlášení od Jo",
   draft: "Koncept",
   claimLoss: "Na noční padlo 8 výpovědí. Dvakrát víc než na denní.",
@@ -556,7 +535,7 @@ messages.cs = {
   historyText:
     "Průměrně 7,4 měsíčně. Tento měsíc 8. Výkaz míchá přesuny s výpověďmi. Je to výkyv, nebo potíže s obsazením směn trvají už déle?",
   historyNote:
-    "Osm je v rozmezí 6 až 9 za minulý rok. Nárůst výpovědí pořád nemáme doložený.",
+    "Za posledních 12 měsíců mizelo z rozpisu nočních každý měsíc 6 až 9 jmen. Osm je v běžném rozmezí. Výkaz ale slučuje přesuny a výpovědi.",
   request: "Poslední žádost",
   requestPrompt:
     "Spisovna zavírá o půlnoci. Stihnou poslat jediný podklad. Který by mohl změnit tvé doporučení?",
@@ -615,10 +594,7 @@ messages.cs = {
   confidence:
     "Jak pravděpodobné je, že většina z těch osmi odešla z nočních hlavně kvůli nízké mzdě?",
   confidenceShort: "Nízká mzda jako hlavní důvod",
-  confidenceNote:
-    "Která stopa by byla pravděpodobnější, kdyby lidem vadila mzda, než kdyby jim vadily časy směn? Té dej větší váhu. Když stopa sedí na obě vysvětlení stejně, svůj odhad měnit nemusíš.",
   bayes: "Bayesovské uvažování",
-  ratesNote: "Tvoje vlastní odhady před výsledkem. Hra je nepočítá za tebe.",
   payExample:
     "Vyšší nabídky jinde stojí za pozornost. O přáních těch osmi lidí ale říkají málo.",
   exitExample:
@@ -630,4 +606,80 @@ messages.cs = {
   mixNotice:
     "V depu Hill zůstává víc volných míst. Pochází odtud 30 ze 40 včas oznámených míst, ale jen 10 ze 40 pozdě oznámených. Tím se rozdíl skryje.",
   deskTip: "Porovnat dva podklady",
+  made: "Luděk Stehlík vymyslel zadání a jako hlavní model pro tvorbu hry použil ChatGPT Astra 6.3. K nezávislým recenzím během vývoje využil Claude Opus 5.5 a Gemini Neon.",
+  recapLead:
+    "Ve 23:40 Jo zakroužkovala osmičku a navrhla příplatek za noční. Na pondělí potřebovala osm lidí. Než za příplatek utratí celý rozpočet, chce ale vědět, proč těch osm jmen z rozpisu zmizelo.",
+  recapStart: "Tvoje první reakce",
+  recapBoard: "Která směna přišla o větší část týmu?",
+  recapRates:
+    "Z noční zmizelo dvakrát víc jmen, jenže tým byl čtyřikrát větší. Na noční tak odešel každý desátý, na denní každý pátý. Pro plánování záskoků potřebuje Jo počty. Pro srovnání různě velkých týmů potřebuje podíly.",
+  recapPilot: "Součástí plánu byl i test dřívějšího rozpisu.",
+  recapFiles: "Kolik lidí skutečně odešlo z Northline?",
+  recapClean:
+    "Jméno může z rozpisu zmizet i při přesunu do jiného depa. Stačilo započítat kopii dvakrát nebo uznat zrušený přesun a výsledek by byl jiný. Po spárování platných dokladů s čísly průkazů zbylo pět přesunů a tři výpovědi.",
+  recapDefinition:
+    "Jo na pondělí pořád chybí osm lidí. Z firmy přitom odešli jen tři z 80. U čtyř odchodů z denní směny nevíme, kolik lidí dalo výpověď. Která směna má vyšší podíl výpovědí, tedy zatím říct nejde.",
+  recapPhone: "Vysvětlil odchody průzkum?",
+  recapSample:
+    "Podle Jo bylo s rozpisem spokojeno 90 % lidí. Ve skutečnosti šlo o devět z deseti odpovědí. Odpovídat se dalo jen při odchodu z práce. Ze 72 lidí, kteří na noční zůstali, jich 60 končilo v 05:30, půl hodiny před otevřením kiosku.",
+  recapMissing:
+    "Další dva lidé mohli odpovědět, ale neudělali to. Těch osm, kteří z noční odešli, průzkum vůbec neoslovil. Těm má smysl nabídnout důvěrný rozhovor.",
+  recapSurvey:
+    "Po informaci o počtu odpovědí Jo údaj o 90 % stáhla. Mara chce, aby obě směny mohly odpovídat v pracovní době.",
+  recapPrivate:
+    "Žádost o jméno nespokojeného člověka ohrozila slib důvěrnosti. Sol ji odmítl. Kdo by příště odpověděl upřímně, kdyby se bál, že se na něj přijde?",
+  recapPay:
+    "Na návrh prověřit mzdy se finanční oddělení zeptalo, co ho v průzkumu podporuje. Na mzdu se nikdo neptal. Tohle vysvětlení tedy musíme ověřit jinak.",
+  recapCrt: "Pomohlo by vypisovat směny dřív?",
+  recapSlots:
+    "Dispečink sledoval 80 míst pro záskoky. Teď počítáme místa, takže můžeme zkoumat, jak snadno se shání náhrada. Důvod odchodu konkrétního člověka z toho nevyčteme. Včas znamená aspoň týden před směnou.",
+  recapCause:
+    "V obou depech zůstalo při pozdním vypsání o deset procentních bodů víc míst volných. Jenže kdo má záskok jistý, může rozpis vyvěsit dřív. A jediné místo z deseti může rozdíl smazat. Dřívější rozpis stojí za vyzkoušení. Slibovat zlepšení o deset bodů by bylo předčasné.",
+  recapSim:
+    "Změň jedno místo a porovnej, jak záleží na velikosti skupiny. Pak zkus simulovat měsíce, ve kterých předstih nemá žádný vliv. Jak často se i tak objeví oba rozdíly?",
+  recapBelief: "Co svědčilo pro nízkou mzdu?",
+  recapUp:
+    "Tvůj odhad stoupl. Která stopa mluvila víc pro nízkou mzdu než pro jiná vysvětlení?",
+  recapDown:
+    "Tvůj odhad klesl. Jak by podle tebe vypadala data, kdyby hlavní příčinou opravdu byla mzda?",
+  recapSame: "Tvůj odhad se nezměnil. Jaká nová informace by s ním pohnula?",
+  recapBayes:
+    "Větší váhu má stopa, která by při jednom vysvětlení byla mnohem pravděpodobnější než při jiném. Pokud je stejně pravděpodobná při nízké mzdě i nevhodném rozvrhu, sama o sobě není důvodem měnit odhad.",
+  recapDecide: "Na co podle tebe měla Jo dát peníze?",
+  recapDraft:
+    "Podpis návrhu uvolnil celý rozpočet na příplatky. Jo v návrhu započítala všech osm chybějících jmen jako výpovědi. Pořád jí ale zbývalo obsadit osm míst.",
+  recapLine: "Tvoje zpráva pro finanční oddělení o termínu vypsání směn",
+  recapCall: "Co se vyjasnilo v posledním hovoru?",
+  recapReply: "Tvoje odpověď",
+  recapResult: "Co se dá z výsledku vyvodit?",
+  recapOutcome:
+    "Takhle mohl měsíc dopadnout. Jak by stejný tým ve stejném měsíci uspěl s jiným plánem, nevíme. Zkus proto své rozhodnutí posoudit podle toho, co bylo známo v době hovoru s Jo.",
+  recapNext: "Další krok",
+  recapWork:
+    "Vybav si číslo, podle kterého se teď máte v práci rozhodnout. K jakému rozhodnutí se hodí? Kdo v něm chybí? Zapiš si jednu věc, jejíž ověření by mohlo změnit tvé doporučení, kdo ji ověří a dokdy.",
+  recapRoster:
+    "Dohromady vysvětlují, proč Jo chybělo osm lidí, i když z firmy odešli jen tři.",
+  recapSurveyPair:
+    "Z původních 80 lidí odpovědělo deset. Průzkum neříká, co si mysleli ti, kteří odešli.",
+  recapCover:
+    "Jeden podklad počítá chybějící lidi, druhý volná místa. Konkrétní odchod s konkrétním volným místem spojit neumíme.",
+  recapLeavers:
+    "Ze složek víme, kdo přešel jinam a kdo dal výpověď. Nikdo z nich v průzkumu neodpovídal, takže jejich důvody neznáme.",
+  recapMoves:
+    "Na dokladech o přesunech chybí důvody a v terminálu jména. Žádný přesun tak nemůžeme připsat pozdnímu oznámení.",
+  recapTimetable:
+    "Maře dvakrát změnili směnu. Terminál zachytil jen první zveřejnění. Při testu je proto potřeba sledovat i to, kdy se lidé dozvěděli o poslední změně.",
+  recapReturn:
+    "Vraťme se k příplatku, který chtěla Jo schválit. Stál na jednom předpokladu. Jak pravděpodobné bylo, že většina z těch osmi odešla z nočních hlavně kvůli nízké mzdě?",
+  recapBonus:
+    "Celý rozpočet padl na tři měsíce příplatků pro 72 lidí, kteří na noční zůstali. Může to ovlivnit jejich příští rozhodování, jestli zůstat. Osm lidí na pondělí ale muselo sehnat provozní oddělení.",
+  recapRelief:
+    "Obě rozhodnutí se tu podařilo oddělit. Osm objednaných záskoků řešilo pondělí. Test v obou depech a rozhovory s lidmi, kteří odešli, měly Jo pomoct rozhodnout, co změnit dlouhodobě.",
+  recapTest:
+    "Peníze šly na test dřívějšího zveřejňování rozpisů v obou depech. Ten může pomoct s příštími rozpisy. Na pondělí ale dispečink pořád musel sehnat všech osm lidí z obvyklého seznamu náhradníků.",
+  recapVolunteer:
+    "Příplatek za pondělí a záskoky na zbylá místa daly Jo čas zjistit důvody odchodů před rozhodnutím o pravidelném příplatku. Hned ale bylo potřeba ověřit, jestli si lidé, kteří se hlásí opakovaně, stihli odpočinout.",
+  recapMix:
+    "V součtu zůstalo v obou skupinách volné každé čtvrté místo. Po rozdělení podle dep se objevil rozdíl. V depu Hill se záskoky sháněly hůř. Pocházelo odtud 30 ze 40 včas vypsaných míst, ale jen 10 ze 40 pozdě vypsaných. Tím se rozdíl v součtu skryl.",
+  recapGiven: "Před pátráním a těsně před podpisem",
 };

@@ -17,7 +17,6 @@ messages.es = {
   theBiggerCrew: "El equipo más numeroso",
   thisMonth4Of20Day:
     "Este mes salieron del turno de día 4 de 20 personas (20 %) y del de noche 8 de 80 (10 %). Un mes no basta para saber si es habitual.",
-  whatWouldWeSeeAcrossA: "¿Qué veríamos al revisar un año de turnos nocturnos?",
   eightNightPostsAreOpenFour:
     "Hay ocho vacantes de noche. Cuatro personas salieron del turno de día.",
   wouldTheSameNumberOfMissing:
@@ -29,8 +28,6 @@ messages.es = {
   fivePeopleAreStillHere: "Cinco siguen aquí",
   ofEightMissingNamesFiveTransferred:
     "De las ocho personas, cinco cambiaron de puesto y tres renunciaron. No sabemos por qué. Falta el número de renuncias del turno de día.",
-  whoCountsAsALossTo:
-    "¿A quién pierde el supervisor aunque siga en la nómina de la empresa?",
   fiveTransferredThreeResignedNoOne:
     "Cinco traslados y tres renuncias. No constan los motivos.",
   useTheStampOnEachSlip:
@@ -43,8 +40,6 @@ messages.es = {
   onlyTheLateCrewHadA: "Solo pudieron opinar quienes salían más tarde",
   nineOfTenRepliesWerePositive:
     "Nueve de diez respuestas fueron positivas. De las 72 personas que quedaban, 60 no pudieron usar el quiosco. Dos pudieron y no respondieron. Tampoco se encuestó a quienes se fueron.",
-  whoCanTAnswerOurQuestions:
-    "¿Quién no puede responder en el trabajo? ¿Cómo recabar su opinión sin exponer a nadie?",
   theKioskExcluded60PeopleMara:
     "60 personas sin acceso al quiosco. A Mara le cambiaron el turno dos veces.",
   callBothExtensionsListenForTimes:
@@ -57,8 +52,6 @@ messages.es = {
   twoIdenticalTotals: "Dos totales idénticos",
   bothNoticeGroupsHad25Unfilled:
     "Con ambos plazos quedó vacante el 25 %. En cada depósito la tasa fue 10 puntos menor con aviso temprano. Una plaza de diez puede borrar la diferencia. Saber de antemano con quién contar también podría explicarla.",
-  whatWouldMakeItEasierBoth:
-    "¿Qué podría facilitar tanto publicar antes como cubrir las plazas?",
   theGapInsideEachDepotWas:
     "Diferencia de 10 puntos en cada depósito. Se desconoce la causa.",
   whatSBehindTheTwoTotals: "¿Qué ocultan los totales? Prueba otra vista.",
@@ -360,7 +353,6 @@ messages.es = {
   finalCall: "Decisión final",
   joFiledTheDraftBeforeAll:
     "Jo envió el borrador antes de resolver todas las dudas.",
-  responded: "Tu respuesta ({who}) · «{answer}»",
   unanswered: "Pregunta pendiente ({who}). Finanzas suspende la renovación.",
   label30DaysLater0530: "30 días después / 05:30",
   label0001Platform4: "00:01 / Andén 4",
@@ -380,12 +372,10 @@ messages.es = {
   northlineTeamDebrief: "Northline / Resumen del caso",
   whatChangedYourMind: "¿Qué te hizo cambiar de opinión?",
   backAtWork: "De vuelta al trabajo",
-  whichNumberWouldYourTeamCheck:
-    "¿Qué cifra comprobaría tu equipo antes de gastar dinero? ¿Quién lo haría? El final es una posibilidad ficticia. No sabemos qué habría ocurrido con otro plan.",
   inviteYourTeam: "Invitar al equipo",
   printDebrief: "Imprimir resumen",
   eightNamesHaveVanishedFromA:
-    "Faltan ocho nombres en el turno de noche. ¿Aprobarías un plus? Prueba Night Shift 3.0, un escape room gratuito de People Analytics. Reserva de 10 a 15 minutos. No hace falta registrarse ni saber estadística. Trae tu recomendación a la próxima reunión.",
+    "Faltan ocho nombres en el turno de noche. ¿Aprobarías un plus? Prueba Night Shift, un escape room gratuito de People Analytics. Reserva de 10 a 15 minutos. No hace falta registrarse ni saber estadística. Trae tu recomendación a la próxima reunión.",
   shareNightShift: "Compartir Night Shift",
   shareText:
     "Envía el juego o comparte pantalla. El enlace conserva el idioma, sin incluir tu progreso, tus decisiones ni tus respuestas.",
@@ -406,14 +396,7 @@ messages.es = {
     "El reloj avanza con cada hallazgo. Pulsa Ayuda para ver pistas y Esc o × para cerrar. El progreso se guarda en este dispositivo si el navegador lo permite.",
   gotIt: "Entendido",
   behindTheGame: "Sobre el juego",
-  makingNightShift20: "Cómo se creó Night Shift 3.0",
-  aboutFirst:
-    "¿Qué hace un equipo de People Analytics cuando la dirección ya ha decidido qué significan los datos? Luděk Stehlík propuso explorarlo jugando entre colegas.",
-  production: "Idea humana, producción con IA",
-  made: "Luděk eligió ChatGPT Astra 6.3 para el experimento y definió el encargo y el público. El asistente de programación de OpenAI investigó ejemplos públicos, diseñó este caso ferroviario ficticio, escribió diálogos y código y ejecutó pruebas. Las escenas de la estación, la oficina, el tren y el amanecer se generaron con OpenAI. El título y los controles son vectoriales. El navegador genera la lluvia y los sonidos.",
-  review: "Revisión independiente",
-  reviewBody:
-    "Claude Opus 5.5 revisó la primera versión de Night Shift. Sus comentarios inspiraron el ocho rojo, la llamada de Jo y las consecuencias de una decisión precipitada en la versión 2.0.",
+  makingNightShift: "Cómo se creó Night Shift",
   under: "Cómo funciona",
   privacy:
     "Datos, personas y resultados son ficticios. Las decisiones y consecuencias siguen un guion. La simulación genera números en el navegador. No hay IA en directo, cuentas, seguimiento ni envío de datos del juego. Las decisiones se guardan en el navegador. GitHub Pages sirve los archivos y puede registrar las solicitudes.",
@@ -440,8 +423,6 @@ messages.es = {
   pts: "pp",
   langGuide: "Idioma del juego",
   quote: "«{line}»",
-  translations:
-    "Un asistente de IA tradujo el guion en inglés al francés, alemán, español y checo. El juego incluye las cinco versiones.",
   facilitatorGuide: "Guía de facilitación",
   beforePlay: "Antes de jugar",
   setup:
@@ -451,8 +432,7 @@ messages.es = {
   atGate:
     "Comparad el borrador con las notas. ¿Qué cifras firmaríais? Dad a una persona 30 segundos para defender un plan con dos pruebas. Quien representa al equipo puede plantear una objeción.",
   afterPlay:
-    "Comparad la votación inicial con la decisión final. ¿Qué os hizo cambiar de opinión? Abrid el debate en equipo para imprimirlo o guardarlo en PDF. Elegid una cifra del trabajo y acordad quién la comprobará y cuándo. Evitad compartir datos personales.",
-  neon: "Gemini Neon revisó Night Shift 2.0. Sus sugerencias inspiraron el informe de la mañana, la revisión de documentos y los desenlaces alternativos de la versión 2.1.",
+    "Comparad la votación inicial con la decisión final. ¿Qué os hizo cambiar de opinión? Abrid el resumen del caso para imprimirlo o guardarlo en PDF. Elegid una cifra del trabajo y acordad quién la comprobará y cuándo. Evitad compartir datos personales.",
   morning: "Informe matinal de Jo",
   draft: "Borrador",
   claimLoss: "8 renuncias de noche. El doble que de día.",
@@ -623,10 +603,7 @@ messages.es = {
   confidence:
     "¿Qué probabilidad hay de que la mayoría de los ocho dejara el turno de noche principalmente por el bajo sueldo?",
   confidenceShort: "Sueldo como motivo principal",
-  confidenceNote:
-    "¿Qué pista sería más probable si el problema fuera el sueldo que si fueran los horarios? Dale más peso. Una pista igual de probable en ambos casos no tiene por qué cambiar tu estimación.",
   bayes: "Pensar en términos bayesianos",
-  ratesNote: "Tus estimaciones antes del desenlace, sin cálculo automático.",
   payExample:
     "Las ofertas más altas merecen atención. Dicen poco sobre lo que querían esas ocho personas.",
   exitExample:
@@ -638,4 +615,81 @@ messages.es = {
   mixNotice:
     "Hill tiene más vacantes y aporta 30 de los 40 puestos anunciados pronto, pero solo 10 de los 40 anunciados tarde. Esa mezcla oculta la diferencia.",
   deskTip: "Comparar dos documentos",
+  made: "Luděk Stehlík planteó el proyecto y utilizó ChatGPT Astra 6.3 como modelo principal para crear el juego. Claude Opus 5.5 y Gemini Neon se usaron para revisar el juego durante su desarrollo.",
+  recapLead:
+    "A las 23:40, Jo marcó un ocho y pidió una prima de noche. Necesitaba ocho personas para el lunes. Para saber si la prima ayudaría, también había que averiguar por qué habían desaparecido esos nombres.",
+  recapStart: "Tu primera impresión",
+  recapBoard: "¿Qué equipo perdió una mayor proporción de su gente?",
+  recapRates:
+    "De noche desaparecieron el doble de nombres, pero el equipo era cuatro veces mayor. Se fue una de cada diez personas de noche y una de cada cinco de día. Jo necesita cifras absolutas para cubrir puestos y proporciones para comparar equipos.",
+  recapPilot: "También financiaste una prueba de aviso anticipado.",
+  recapFiles: "¿Cuántas personas dejaron realmente Northline?",
+  recapClean:
+    "Un nombre podía faltar por traslado o por renuncia. Contar una copia dos veces o aceptar un traslado anulado habría alterado el resultado. Al cruzar los documentos válidos con las identificaciones quedaron cinco traslados y tres renuncias.",
+  recapDefinition:
+    "Jo sigue necesitando ocho personas. Nóminas cuenta tres renuncias entre 80. No sabemos cuántas de las cuatro salidas del turno de día fueron renuncias, así que no podemos comparar las tasas de renuncia.",
+  recapPhone: "¿Podía la encuesta explicar las salidas?",
+  recapSample:
+    "Jo había oído que el 90 % estaba conforme con los horarios. Eran nueve de diez respuestas. Solo se podía responder al fichar la salida. De las 72 personas que seguían de noche, 60 terminaban a las 05:30, media hora antes de que abriera el quiosco.",
+  recapMissing:
+    "Otras dos personas podían responder y no lo hicieron. A las ocho que dejaron la noche nadie les preguntó. Para conocer sus motivos, ofréceles una conversación confidencial.",
+  recapSurvey:
+    "Le diste a Jo el número de respuestas y retiró el 90 %. Mara pide tiempo para responder durante ambos turnos.",
+  recapPrivate:
+    "Pedir el nombre de la persona descontenta puso en riesgo la confidencialidad prometida. Sol se negó. ¿Quién respondería la próxima vez si temiera ser identificado?",
+  recapPay:
+    "Propusiste revisar los sueldos. Finanzas preguntó qué dato lo justificaba. La encuesta no preguntaba por el sueldo. La hipótesis sigue por comprobar.",
+  recapCrt: "¿Ayudaría avisar antes a cubrir los turnos?",
+  recapSlots:
+    "Operaciones registró 80 puestos de sustitución. Estos datos muestran la dificultad para cubrirlos. No explican por qué se fue una persona. Avisar pronto significa hacerlo con al menos una semana de antelación.",
+  recapCause:
+    "En cada depósito, con aviso tardío hubo diez puntos porcentuales más de vacantes. Pero quien ya tiene personal puede publicar antes. Y basta un puesto de diez para borrar la brecha. Conviene probar el cambio antes de prometer esos diez puntos.",
+  recapSim:
+    "Cambia un puesto para ver cuánto importa el tamaño del grupo. Luego simula meses en los que el aviso no influye. ¿Con qué frecuencia aparecen ambas diferencias?",
+  recapBelief: "¿Qué indicios apuntaban al sueldo?",
+  recapUp:
+    "Tu estimación subió. ¿Qué pista hizo que el sueldo pareciera más probable que las alternativas?",
+  recapDown:
+    "Tu estimación bajó. ¿Qué habrías esperado ver si el sueldo fuera la razón principal?",
+  recapSame:
+    "Mantuviste la estimación. ¿Qué dato nuevo te haría cambiar de opinión?",
+  recapBayes:
+    "Da más peso a una pista si es mucho más probable con una explicación que con otra. Si es igual de probable con un problema de sueldo que de horarios, hay pocos motivos para cambiar la estimación.",
+  recapDecide: "¿Qué le recomendaste financiar a Jo?",
+  recapDraft:
+    "Tu firma destinó todo el fondo a las primas. El borrador contó los ocho nombres ausentes como renuncias. Jo aún tenía ocho puestos por cubrir.",
+  recapLine: "Tu conclusión sobre el aviso para Finanzas",
+  recapCall: "¿Qué se aclaró en la última llamada?",
+  recapReply: "Tu respuesta",
+  recapResult: "¿Qué se puede aprender del resultado?",
+  recapOutcome:
+    "Este es un mes posible. No vimos cómo le habría ido al mismo equipo ese mes con otro plan. Valora tu decisión con lo que sabías cuando llamó Jo.",
+  recapNext: "Próximo paso",
+  recapWork:
+    "Piensa en una cifra que te hayan pedido usar para actuar. ¿Qué decisión respalda? ¿A quién deja fuera? Anota una comprobación que podría cambiar tu consejo, quién la hará y para cuándo.",
+  recapRoster:
+    "Juntos explican por qué Jo necesitaba ocho personas aunque solo tres dejaran la empresa.",
+  recapSurveyPair:
+    "De las 80 personas iniciales solo respondieron diez. La encuesta no recoge la opinión de quienes se fueron.",
+  recapCover:
+    "Una fuente cuenta personas que dejaron el turno y la otra puestos vacantes. Nada vincula una salida concreta a una vacante.",
+  recapLeavers:
+    "Los expedientes muestran quién se trasladó o renunció. Nadie de ese grupo participó en la encuesta, así que desconocemos sus motivos.",
+  recapMoves:
+    "Los documentos registran traslados sin motivos y el terminal muestra fechas sin nombres. No se puede atribuir un traslado al aviso tardío.",
+  recapTimetable:
+    "El turno de Mara cambió dos veces. El terminal solo registró la primera publicación. La prueba debería incluir el último cambio comunicado.",
+  recapReturn:
+    "Volvamos a la prima que quería aprobar Jo. La propuesta partía de una hipótesis sobre las ocho personas que dejaron el turno de noche. ¿Qué probabilidad había de que la mayoría se fuera sobre todo por el sueldo?",
+  recapBonus:
+    "Dedicaste todo el fondo a tres meses de primas para las 72 personas que seguían de noche. Eso podría influir en su decisión de quedarse. Operaciones aún tenía que encontrar a ocho personas para el lunes.",
+  recapRelief:
+    "Separaste las dos decisiones. Reservaste ocho sustituciones para el lunes. Una prueba en ambos depósitos y conversaciones con quienes se fueron ayudarían a Jo a decidir qué cambiar a largo plazo.",
+  recapTest:
+    "Financiaste una prueba de aviso anticipado en ambos depósitos. Podría orientar futuros horarios. Para el lunes aún había que encontrar a ocho personas en la lista habitual.",
+  recapVolunteer:
+    "Ofreciste una prima para el lunes y personal de refuerzo para los huecos. Así ganaste tiempo para preguntar por las salidas antes de comprometer una prima periódica. El riesgo inmediato era el cansancio de los voluntarios habituales.",
+  recapMix:
+    "En ambos grupos quedó vacante uno de cada cuatro puestos. Al separar los depósitos aparece una diferencia. Hill, donde costaba más cubrir puestos, aportó 30 de los 40 avisos tempranos y solo 10 de los 40 tardíos. Esa mezcla ocultaba la diferencia.",
+  recapGiven: "Tu estimación antes de investigar y antes de firmar",
 };

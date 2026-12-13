@@ -10,32 +10,24 @@
 
 The first two examples suggest that the discussion after the game can matter as much as solving a puzzle. That is a design inference. The public descriptions do not establish which individual puzzles their facilitators use or whether a game improves decisions at work.
 
-## What we made
+## Who made the game
 
-Luděk Stehlík proposed a free, shareable way for people to experience People Analytics, set the audience and technical constraints, and suggested his [Manager Agent](https://github.com/lstehlik2809/manager-agent) as an example of scripted decisions with consequences. He asked for an English-language computer game that stakeholders can play together.
+Luděk Stehlík set the brief and used ChatGPT Astra 6.3 as the main model to create Night Shift. Claude Opus 5.5 and Gemini Neon provided reviews during development.
 
-Luděk selected ChatGPT Astra 6.3 for this experiment. OpenAI’s coding assistant researched the format, devised the railway setting, wrote the fictional data, responses and endings, implemented the game and ran browser tests. OpenAI image generation produced the station, two office compositions and train interior. The title, symbols, weather animation and sound synthesis are implemented locally. The fonts are [Barlow](https://fonts.google.com/specimen/Barlow) and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono).
+Luděk wanted colleagues to experience a People Analytics decision in a short game they could play on a phone. His [Manager Agent](https://github.com/lstehlik2809/manager-agent) was a reference for how scripted choices could lead to different outcomes. OpenAI image generation produced the railway scenes. The game uses original SVG artwork, browser animation, synthesized audio and the [Barlow](https://fonts.google.com/specimen/Barlow) and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono) fonts.
 
-The office, case, dialogue, numbers, puzzles and code are original to this project. The references above informed the learning goals and general format. There is no affiliation with the providers. No private game materials were used. This is a demonstration of reasoning with synthetic evidence. The outcomes are scripted possibilities, with no claims about real-world intervention effects.
-
-## What changed after review
-
-Claude Opus 5.5 reviewed the original Night Shift (commit `cc50dd4`). Its central criticism was that too much of the reasoning was supplied to the player. It also pointed out that a pilot alone leaves Monday’s crew short. The review informed version 2.0. It predates the new build.
-
-Luděk selected the direction for the revision. The coding assistant implemented and tested the revised game. OpenAI image generation added the dawn platform scene. Mid-game calls, marked transfer slips, the amended roster, the handover keypad, the evidence you send and the 30-day follow-up all grew out of the review. The untimed format remains so groups can pause to disagree.
-
-Gemini Neon reviewed the multilingual Night Shift 2.0 (commit `1fa9ccf`). It identified inconsistent objections, misleading hints, missing answers after reloading solved records, and problems with localization and small screens. The review inspired several features in 2.1, including the changing morning brief, interactive transfer slips, the one-slot experiment and a second possible future for the same decision. Luděk chose the changes to pursue. OpenAI’s coding assistant checked the review against the source, implemented the changes in five languages and ran browser tests.
+The office, dialogue, fictional data, puzzles and code are original to this project. The references above informed the learning goals and general format. There is no affiliation with the providers. No private game materials were used.
 
 ## Technical choices and privacy
 
-For 3.0, Luděk asked to keep one case playable solo on a phone. His playthrough exposed a confusing diagonal comparison in the terminal. Both depots now keep both notice periods visible. His question about Bayesian thinking led to two optional probability estimates. OpenAI’s coding assistant implemented these changes alongside the desk, budget, archive and executive wording in five languages. The two reviews above covered earlier releases. The new clock face and evidence desk use original SVG and CSS.
-
-Everything runs in a static page. The browser saves your initial choice, solved puzzles, calls, hints, report status, selected evidence and ending under `northline.night.v3` when local storage is available. This includes any estimates, extra file, spending choices and signed wording. Version 3.0 starts fresh and leaves older saves untouched. The extra experiments do not change the evidence. Language selection travels in the URL. The notebook keeps your findings even when you reopen the case after a hasty departure. The game has no analytics scripts, form submissions, model calls or backend. GitHub Pages receives ordinary requests for static files and [logs visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Sharing uses your device’s clipboard or share sheet. No answers travel in the link.
+Everything runs in a static page. The browser saves your initial choice, solved puzzles, calls, hints, report status, selected evidence and ending under `northline.night.v3` when local storage is available. This includes any estimates, extra file, spending choices and signed wording. The extra experiments do not change the evidence. Language selection travels in the URL. The notebook keeps your findings even when you reopen the case after a hasty departure. The game has no analytics scripts, form submissions, model calls or backend. GitHub Pages receives ordinary requests for static files and [logs visitor IP addresses for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). Sharing uses your device’s clipboard or share sheet. No answers travel in the link.
 
 ## Facilitator notes with spoilers
 
 <details>
 <summary>Open the evidence, code and interpretation</summary>
+
+The case debrief follows the questions behind Jo’s decision, regardless of the order in which you explored the office. It uses the records you checked and the recommendation you actually signed. In print the first sheet covers the investigation. The second connects your assumptions and the final call to one possible outcome.
 
 **Roster board**
 

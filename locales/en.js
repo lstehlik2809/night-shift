@@ -17,7 +17,6 @@ messages.en = {
   theBiggerCrew: "The bigger crew",
   thisMonth4Of20Day:
     "This month 4 of 20 day workers (20%) and 8 of 80 night workers (10%) left their rosters. One month can’t tell us whether this is typical.",
-  whatWouldWeSeeAcrossA: "What would we see across a year of night rosters?",
   eightNightPostsAreOpenFour:
     "Eight night posts are open. Four people left the day roster.",
   wouldTheSameNumberOfMissing:
@@ -29,8 +28,6 @@ messages.en = {
   fivePeopleAreStillHere: "Five people are still here",
   ofEightMissingNamesFiveTransferred:
     "Of eight missing names, five transferred and three resigned. We don’t know why they left. The day crew’s resignation count is missing.",
-  whoCountsAsALossTo:
-    "Who counts as a loss to a supervisor but stays on the company payroll?",
   fiveTransferredThreeResignedNoOne:
     "Five transferred. Three resigned. No one recorded why.",
   useTheStampOnEachSlip:
@@ -42,8 +39,6 @@ messages.en = {
   onlyTheLateCrewHadA: "Only the late crew had a say",
   nineOfTenRepliesWerePositive:
     "Nine of ten replies were positive. Sixty of 72 remaining workers couldn’t use the kiosk. Two could but didn’t. The survey also missed everyone who left.",
-  whoCanTAnswerOurQuestions:
-    "Who can’t answer our questions at work? How could we safely reach them?",
   theKioskExcluded60PeopleMara:
     "The kiosk excluded 60 people. Mara’s shift changed twice.",
   callBothExtensionsListenForTimes:
@@ -56,8 +51,6 @@ messages.en = {
   twoIdenticalTotals: "Two identical totals",
   bothNoticeGroupsHad25Unfilled:
     "Both notice groups had 25% unfilled. Within each depot the early rate was 10 points lower. One slot in a group of ten can erase that gap. Staffing certainty could also explain it.",
-  whatWouldMakeItEasierBoth:
-    "What would make it easier both to publish early and to fill shifts?",
   theGapInsideEachDepotWas:
     "The gap inside each depot was 10 points. We don’t know the cause.",
   whatSBehindTheTwoTotals:
@@ -360,7 +353,6 @@ messages.en = {
   finalCall: "Final call",
   joFiledTheDraftBeforeAll:
     "Jo filed the draft before all the questions were settled.",
-  responded: "{who} heard your reply “{answer}”",
   unanswered:
     "{who} flags the unanswered question in the minutes. Finance puts renewal on hold.",
   label30DaysLater0530: "30 days later  /  05:30",
@@ -381,12 +373,10 @@ messages.en = {
   northlineTeamDebrief: "Northline  /  Case debrief",
   whatChangedYourMind: "What changed your mind?",
   backAtWork: "Back at work",
-  whichNumberWouldYourTeamCheck:
-    "Which number would your team check before spending money? Who will check it? The ending is one fictional possibility. It can’t tell us what would have happened under another plan.",
   inviteYourTeam: "Invite your team",
   printDebrief: "Print debrief",
   eightNamesHaveVanishedFromA:
-    "Eight names have vanished from a railway roster. Would you approve a night bonus? Try Night Shift 3.0, a free People Analytics escape room. Allow 10–15 minutes. No sign-in or stats background needed. Bring your recommendation to our next team discussion.",
+    "Eight names have vanished from a railway roster. Would you approve a night bonus? Try Night Shift, a free People Analytics escape room. Allow 10–15 minutes. No sign-in or stats background needed. Bring your recommendation to our next team discussion.",
   shareNightShift: "Share Night Shift",
   shareText:
     "Send the game or play together on one screen. The link leaves out your progress, decisions and answers.",
@@ -407,14 +397,7 @@ messages.en = {
     "Only discoveries advance the clock. Use Hint for more help, and Esc or × to close a panel. Progress stays on this device when browser storage is available.",
   gotIt: "Got it",
   behindTheGame: "Behind the game",
-  makingNightShift20: "Making Night Shift 3.0",
-  aboutFirst:
-    "What does a People Analytics team do when a manager has already decided what the numbers mean? Luděk Stehlík proposed a playable way to explore that question with colleagues.",
-  production: "Human direction, AI-assisted production",
-  made: "Luděk chose ChatGPT Astra 6.3 for the experiment and set the brief and audience. OpenAI’s coding assistant researched public examples, designed this fictional railway case, wrote the dialogue and code, and ran tests. OpenAI image generation produced the station, office, carriage and dawn scenes. The title and controls use vector graphics. The browser synthesizes rain and sound effects.",
-  review: "Independent review",
-  reviewBody:
-    "Claude Opus 5.5 reviewed the original Night Shift. Its feedback shaped version 2.0, including the red eight, Jo’s follow-up call and the chance to see where a hasty decision leads.",
+  makingNightShift: "Making Night Shift",
   under: "Under the hood",
   privacy:
     "The data, people and outcomes are fictional. The choices and consequences are scripted. The optional simulation draws new numbers in your browser. No live AI, accounts, tracking scripts or player data submissions. Your first instinct, evidence and decisions stay in browser storage. GitHub Pages serves the files and may log requests.",
@@ -441,8 +424,6 @@ messages.en = {
   pts: "pts",
   langGuide: "Game language",
   quote: "“{line}”",
-  translations:
-    "An AI assistant translated the English script into French, German, Spanish and Czech. All five scripts ship with the game.",
   facilitatorGuide: "Facilitator guide",
   beforePlay: "Before you play",
   setup:
@@ -453,7 +434,6 @@ messages.en = {
     "Compare the draft with your notes. Which figures would you sign? Give one person 30 seconds to defend a plan using two pieces of evidence. Let the crew representative challenge it.",
   afterPlay:
     "Compare your first vote with the final decision. What changed your mind? Open the case debrief to print or save a PDF. Pick one number you use at work and agree who will check it and when. Leave personal employee information out of the discussion.",
-  neon: "Gemini Neon reviewed Night Shift 2.0. Its feedback shaped the morning brief, the paperwork puzzle and the alternative futures in 2.1.",
   morning: "Jo’s morning brief",
   draft: "Draft",
   claimLoss: "8 night workers resigned. Twice as many as on days.",
@@ -622,10 +602,7 @@ messages.en = {
   confidence:
     "How likely is it that low pay was the main reason most of the eight left nights?",
   confidenceShort: "Low pay as the main reason",
-  confidenceNote:
-    "Which clue would be more likely if pay were the issue than if shift times were? Give that clue more weight. A clue that fits both stories equally well needn’t change your estimate.",
   bayes: "A Bayesian habit",
-  ratesNote: "Your estimates before the outcome, not a calculated result.",
   payExample:
     "Higher offers elsewhere make pay worth checking. They still tell us little about what the eight people wanted.",
   exitExample:
@@ -637,4 +614,81 @@ messages.en = {
   mixNotice:
     "Hill has more gaps and supplies 30 of the 40 early slots, but just 10 of the 40 late ones. That mix hides the difference.",
   deskTip: "Compare two records",
+  made: "Luděk Stehlík designed the brief and used ChatGPT Astra 6.3 as the main model to create the game. Claude Opus 5.5 and Gemini Neon reviewed the game during development.",
+  recapLead:
+    "At 23:40 Jo circled the number eight and asked for a night bonus. She needed eight people for Monday. To decide whether a bonus would help, you also needed to know why those names had disappeared.",
+  recapStart: "Your first instinct",
+  recapBoard: "Which crew lost a larger share of its people?",
+  recapRates:
+    "Twice as many names disappeared from nights, but the night crew was four times as large. One in ten left nights compared with one in five on days. Jo needs counts to arrange cover and rates to compare crews of different sizes.",
+  recapPilot: "You also funded a trial of earlier schedules.",
+  recapFiles: "How many actually left Northline?",
+  recapClean:
+    "A missing name could mean a transfer or a resignation. Counting the copy twice or accepting a cancelled move would change the answer. Matching valid slips to badge numbers left five transfers and three resignations.",
+  recapDefinition:
+    "Jo still needs eight people. Payroll counts three resignations out of 80. We don’t know how many of the four day departures were resignations, so we can’t rank the crews on that measure.",
+  recapPhone: "Could the survey explain the departures?",
+  recapSample:
+    "Jo had heard that 90% liked their schedules. That was nine of ten replies. People could answer only at clock-out. Sixty of the 72 remaining workers finished at 05:30, half an hour before the kiosk opened.",
+  recapMissing:
+    "Two more could answer but didn’t. The eight who left nights were never asked. To understand their reasons, invite them to speak in confidence.",
+  recapSurvey:
+    "You gave Jo the response count. She dropped the 90% claim. Mara wants both shifts to have time to answer at work.",
+  recapPrivate:
+    "Your request for the unhappy worker’s name put the promise of confidentiality at risk. Sol refused. Would the next survey reach more people if they feared being identified?",
+  recapPay:
+    "You suggested looking at pay. Finance asked how the survey supported that idea. It never asked about pay, so that explanation still needs a test.",
+  recapCrt: "Would earlier notice help fill shifts?",
+  recapSlots:
+    "Dispatch tracked 80 relief slots. Here the unit is a slot, so these figures tell us about finding cover. They can’t tell us why a particular worker left. Early means at least a week’s notice.",
+  recapCause:
+    "Within each depot, late postings had ten percentage points more vacancies. But a supervisor who already has cover may post earlier. And one slot in ten can erase the gap. That makes earlier notice worth testing before using ten points in a forecast.",
+  recapSim:
+    "Change one slot to see how much the group size matters. Then replay months in which notice has no effect. How often do both gaps still appear?",
+  recapBelief: "How strong was the case for pay?",
+  recapUp:
+    "Your estimate rose. Which clue made low pay more plausible than the alternatives?",
+  recapDown:
+    "Your estimate fell. What would you have expected to see if pay really were the main reason?",
+  recapSame:
+    "You kept the same estimate. What new evidence would make you reconsider?",
+  recapBayes:
+    "Give a clue more weight when you’d be much more likely to see it under one explanation than another. A clue that fits pay and shift times equally well gives you little reason to move your estimate.",
+  recapDecide: "What did you ask Jo to fund?",
+  recapDraft:
+    "Your signature released the whole fund for bonuses. The draft treated all eight missing names as resignations. Jo still had eight shifts to cover.",
+  recapLine: "Your statement to Finance about earlier notice",
+  recapCall: "What did the final call settle?",
+  recapReply: "Your reply",
+  recapResult: "What can you learn from the outcome?",
+  recapOutcome:
+    "This is one possible month. We never saw the same crew live through that month under a different plan. Judge the decision by what you knew when Jo called.",
+  recapNext: "What to do next",
+  recapWork:
+    "Think of a number someone has asked you to act on. What decision does it support? Who is missing from it? Write down one check that could change your advice, who will do it and by when.",
+  recapRoster:
+    "Together they explain why Jo needed eight people even though only three left the company.",
+  recapSurveyPair:
+    "Of the original 80, only ten replied. The survey can’t speak for those who left.",
+  recapCover:
+    "One counts people missing from the roster, the other counts open shifts. The records don’t link a specific departure to a vacancy.",
+  recapLeavers:
+    "The files show who moved or quit. None of those people took the survey, so it can’t explain their reasons.",
+  recapMoves:
+    "The slips record transfers without reasons. The terminal has posting dates without names. Neither links a transfer to short notice.",
+  recapTimetable:
+    "Mara’s shift changed twice. The terminal recorded only the first posting. A trial should also track the last change a worker received.",
+  recapReturn:
+    "Remember the bonus Jo wanted to approve? It rested on a hunch about the eight people who left nights. How likely was it that low pay was the main reason for most of them?",
+  recapBonus:
+    "You put the whole fund toward three months of bonuses for the 72 who stayed. That could influence their next decision to stay or go. It left Operations to find eight people for Monday.",
+  recapRelief:
+    "You separated the two decisions. Eight relief bookings covered Monday. A trial at both depots and conversations with people who left would help Jo decide what to change longer term.",
+  recapTest:
+    "You funded a trial of earlier schedules at both depots. That could guide future rosters. For Monday, Dispatch still had to find all eight people on the usual call list.",
+  recapVolunteer:
+    "You offered a premium for Monday and arranged relief staff for any gaps. That bought time to ask why people left before promising a recurring bonus. The immediate risk was fatigue among regular volunteers.",
+  recapMix:
+    "Overall, one in four slots stayed open in both groups. Look at each depot separately and a gap appears. Hill was harder to staff and accounted for 30 of the 40 early slots but just 10 of the 40 late ones. That mix hid the gap.",
+  recapGiven: "Your estimate before the investigation and just before signing",
 };

@@ -60,7 +60,6 @@ function loadText() {
       h: 37,
       title: tr("theBiggerCrew"),
       summary: tr("thisMonth4Of20Day"),
-      ask: tr("whatWouldWeSeeAcrossA"),
       short: tr("eightNightPostsAreOpenFour"),
       hints: [
         tr("wouldTheSameNumberOfMissing"),
@@ -76,7 +75,6 @@ function loadText() {
       h: 35,
       title: tr("fivePeopleAreStillHere"),
       summary: tr("ofEightMissingNamesFiveTransferred"),
-      ask: tr("whoCountsAsALossTo"),
       short: tr("fiveTransferredThreeResignedNoOne"),
       hints: [
         tr("useTheStampOnEachSlip"),
@@ -92,7 +90,6 @@ function loadText() {
       h: 15,
       title: tr("onlyTheLateCrewHadA"),
       summary: tr("nineOfTenRepliesWerePositive"),
-      ask: tr("whoCanTAnswerOurQuestions"),
       short: tr("theKioskExcluded60PeopleMara"),
       hints: [
         tr("callBothExtensionsListenForTimes"),
@@ -108,7 +105,6 @@ function loadText() {
       h: 20,
       title: tr("twoIdenticalTotals"),
       summary: tr("bothNoticeGroupsHad25Unfilled"),
-      ask: tr("whatWouldMakeItEasierBoth"),
       short: tr("theGapInsideEachDepotWas"),
       hints: [
         tr("whatSBehindTheTwoTotals"),
@@ -417,6 +413,7 @@ function updateScrollCue() {
   );
 }
 panel.addEventListener("scroll", updateScrollCue);
+panel.addEventListener("toggle", updateScrollCue, true);
 new ResizeObserver(updateScrollCue).observe(panel);
 new MutationObserver(updateScrollCue).observe(panel, {
   childList: true,
@@ -896,7 +893,9 @@ const valueLabel = (k, points) =>
   (points && memo[k] > 0 ? "+" : "") +
   (memo[k] || 0) +
   (points ? " " + tr("pts") : "");
-function table(by) {
+function table(by, recap = false) {
+  const total = [tr("all"), 10, 40, 10, 40];
+  const rows = recap ? [total, ...depotRows] : by ? depotRows : [total];
   return (
     "<table><caption>" +
     tr("unfilledAdvertisedReliefSlots") +
@@ -907,7 +906,7 @@ function table(by) {
     "</th><th>" +
     tr("late") +
     "</th></tr></thead><tbody>" +
-    (by ? depotRows : [[tr("all"), 10, 40, 10, 40]])
+    rows
       .map(
         ([depot, a, b, c, d]) =>
           "<tr><th>" +
@@ -1415,13 +1414,8 @@ function comparison() {
   );
 }
 function response() {
-  if (state.ending === "shortcut") return tr("joFiledTheDraftBeforeAll");
-  const [who, , answer] = objections[state.challenge];
-  return state.answered
-    ? tr("responded")
-        .replace("{who}", who)
-        .replace("{answer}", answerText(answer, !!state.privacyFollowUp))
-    : tr("unanswered").replace("{who}", who);
+  const [who] = objections[state.challenge];
+  return tr("unanswered").replace("{who}", who);
 }
 function signedAgainstEvidence() {
   return state.ending === "shortcut" && solved("files");
@@ -1441,15 +1435,25 @@ function future() {
       btn("debrief", tr("teamDebrief")),
   );
 }
+function outcomeStory() {
+  const story = signedAgainstEvidence()
+    ? tr("auditStory")
+    : decisions[state.ending].story;
+  return [
+    story,
+    state.dispatch.addPilot ? tr("studyOutcome") : "",
+    state.privacyFollowUp
+      ? tr(state.answered ? "trustOpen" : "trustClosed")
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
 function ending() {
   const d = decisions[state.ending],
     later = state.epilogue;
   const missed = state.ending === "test";
   const trialCallback = missed && state.answered && state.challenge === "trial";
-  const story = signedAgainstEvidence() ? tr("auditStory") : d.story;
-  const trust = state.privacyFollowUp
-    ? tr(state.answered ? "trustOpen" : "trustClosed")
-    : "";
   $("#stage").className =
     "end " + (later ? "dawn" : missed ? "missed" : "aboard");
   const tag = later
@@ -1471,13 +1475,7 @@ function ending() {
       ? comparison() + beliefReview()
       : '<p class="label">' + d.title + "</p>") +
     "<p>" +
-    (later
-      ? story +
-        (state.dispatch.addPilot ? " " + tr("studyOutcome") : "") +
-        (trust ? " " + trust : "")
-      : trialCallback
-        ? tr("trialCallback")
-        : d.moment) +
+    (later ? outcomeStory() : trialCallback ? tr("trialCallback") : d.moment) +
     "</p>" +
     balance(state.ending, state.dispatch.addPilot) +
     (later && state.dispatch.wording && state.dispatch.wording !== "balanced"
@@ -1520,65 +1518,11 @@ function shiftRecord() {
   const done = state.found.map((k) => skills[k]);
   if (state.corrected) done.push("didCorrect");
   if (state.answered) done.push("didDefend");
-  return `<section class="skillList"><h3>${tr("yourShift")}</h3><ul>${done.map((key) => "<li>" + tr(key) + "</li>").join("")}</ul></section>`;
+  return `<details class="skillList"><summary>${tr("yourShift")}</summary><ul>${done.map((key) => "<li>" + tr(key) + "</li>").join("")}</ul></details>`;
 }
-function debrief() {
-  const d = decisions[state.ending];
-  const record =
-    state.ending === "shortcut"
-      ? ""
-      : "<p><b>" +
-        tr("evidenceSent") +
-        "</b> · " +
-        state.sent.map((k) => clues[k].name).join(" " + tr("and") + " ") +
-        ". " +
-        response() +
-        "</p>";
-  show(
-    tr("northlineTeamDebrief"),
-    tr("whatChangedYourMind"),
-    comparison() +
-      "<p>" +
-      (signedAgainstEvidence() ? tr("auditLesson") : d.lesson) +
-      "</p>" +
-      record +
-      beliefReview(true) +
-      dispatchReport() +
-      shiftRecord() +
-      (state.reply ? "<p>" + replies[state.reply].response + "</p>" : "") +
-      Object.entries(clues)
-        .filter(([k]) => solved(k))
-        .map(
-          ([k, c]) =>
-            "<section><h3>" +
-            c.title +
-            "</h3><p>" +
-            c.summary +
-            '</p><p class="question">' +
-            c.ask +
-            "</p>" +
-            (k === "crt"
-              ? btn("counterfactual", tr("whatIf"), "link") +
-                btn("simulate", tr("runTheMonthAgain"), "link")
-              : "") +
-            "</section>",
-        )
-        .join("") +
-      "<h3>" +
-      tr("backAtWork") +
-      "</h3><p>" +
-      tr("whichNumberWouldYourTeamCheck") +
-      '</p><div class="actions">' +
-      primary("share", tr("inviteYourTeam")) +
-      btn("print", tr("printDebrief")) +
-      "</div>",
-    "debrief",
-  );
-}
-
 function facilitatorGuide() {
   show(
-    "Night Shift 3.0",
+    "Night Shift",
     tr("facilitatorGuide"),
     [
       ["beforePlay", "setup"],
@@ -1630,13 +1574,11 @@ function how() {
 function about() {
   show(
     tr("behindTheGame"),
-    tr("makingNightShift20"),
-    `<p>${tr("aboutFirst")}</p>
- <h3>${tr("production")}</h3><p>${tr("made")} ${tr("translations")}</p>
- <h3>${tr("review")}</h3><p>${tr("reviewBody")}</p><p>${tr("neon")}</p>
- <h3>${tr("under")}</h3><p>${tr("privacy")}</p>
+    tr("makingNightShift"),
+    `<p>${tr("made")}</p>
+ <details><summary>${tr("under")}</summary><p>${tr("privacy")}</p>
  <p>${tr("sources")} <a href="https://www.mannheim-business-school.com/en/mba-master-and-courses/open-certificate-courses/people-analytics/people-analytics-escape-room/" target="_blank" rel="noopener">Mannheim Business School</a> ${tr("and")} <a href="https://frisseblikken.com/case/analysis-paralysis/" target="_blank" rel="noopener">Frisse Blikken</a>. ${tr("original")}</p>
- <p><a href="${repo}" target="_blank" rel="noopener">${tr("sourceLink")}</a> · ${tr("fonts")}</p>` +
+ <p><a href="${repo}" target="_blank" rel="noopener">${tr("sourceLink")}</a> · ${tr("fonts")}</p></details>` +
       btn("close", tr("close")),
   );
 }
@@ -1657,7 +1599,7 @@ const actions = {
   simulate,
   again: () => draw(1),
   batch: () => draw(100),
-  simback: () => (state.ending ? debrief() : win("crt")),
+  simback: leaveExperiment,
   solution: () => warn(tr("eightGapsThreeResignationsSixtyExcluded")),
   defend,
   edit: () => makeCase(state.plan),
@@ -1835,7 +1777,7 @@ function updateLabels() {
     el(k).innerHTML = icon(k) + t;
   $("#duration").innerHTML =
     icon("time") + (lang === "de" ? "10–15 Min." : "10–15 min");
-  document.title = "Night Shift 3.0 · " + tr("tagline");
+  document.title = "Night Shift · " + tr("tagline");
   $(".brand").title = tr("homeTitle");
   $("nav").setAttribute("aria-label", tr("controls"));
   $("#language").setAttribute("aria-label", tr("langGuide"));

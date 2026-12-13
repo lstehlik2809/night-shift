@@ -36,7 +36,11 @@ with sync_playwright() as pw:
     page.keyboard.press("Enter")
     play("shortcut", "later")
     assert page.locator(".ending h1").text_content() == "Five familiar faces."
-    play("resume", "files", "slip-1", "check")
+    play("debrief")
+    assert page.locator(".chapter").count() == 5
+    assert page.evaluate("panel.textContent.includes(tr('recapDraft'))")
+    assert not page.locator(".signedDraft, .replay, .sentRecords, .belief").count()
+    play("close", "resume", "files", "slip-1", "check")
     assert "copy" in page.locator("#warning").text_content()
     play("slip-6", "badge-18", "badge-39", "badge-58", "check", "close", "board",
          "correct-open", "close", "crt", "split", "plus-harbor", "plus-harbor",
@@ -134,6 +138,11 @@ with sync_playwright() as pw:
             check(panel.innerText.includes(tr('futureQuestion')),plan);
             click('debrief');
             check(!/undefined|\\{who\\}|\\{answer\\}/.test(panel.innerText),plan+pair);
+            const [,question,answer] = objections[challenge];
+            check(panel.textContent.includes(question),'missing question');
+            check(panel.textContent.includes(answer)===(reply==='send'),'reply mismatch');
+            check(panel.textContent.includes(tr(pairFindings[pairId(keys)])),'pair finding');
+            check(panel.textContent.includes(outcomeStory()),'outcome');
             check(panel.querySelectorAll('.skillList li').length===(reply==='send'?6:5),'skills');
             click('close');
             count++;

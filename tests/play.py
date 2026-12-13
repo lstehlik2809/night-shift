@@ -52,7 +52,7 @@ with sync_playwright() as pw:
                                                    left="10mm", right="10mm"))
             content = subprocess.check_output(["pdftotext", "-", "-"], input=pdf)
             assert b"Back at work" in content and b"What changed your mind?" in content
-            assert content.count(b"\x0c") == 1
+            assert content.count(b"\x0c") == 2
             Path(os.environ["CHECK_PDF"]).write_bytes(pdf)
 
     def office_image():
@@ -86,7 +86,7 @@ with sync_playwright() as pw:
         click("reply-"+response, "close")
         assert state()["reply"] == response
 
-    expect(page).to_have_title("Night Shift 3.0 · A People Analytics Escape Room")
+    expect(page).to_have_title("Night Shift · A People Analytics Escape Room")
     expect(page.locator("h1 img")).to_have_attribute("alt", "Night Shift")
     check_layout("home")
     screen(390, 844)
