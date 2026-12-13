@@ -642,7 +642,7 @@ messages.fr = {
     "Le jour a perdu 20 % de son équipe, la nuit 10 %. La soustraction donne un écart de 10 points de pourcentage. La division montre que la proportion est deux fois plus élevée le jour. Précisez toujours la base de comparaison.",
   qualityTitle: "Que signifie l’absence d’un dossier ?",
   qualityNote:
-    "Dans le jeu, chaque départ correspond à une mutation ou à une démission. La liste des mutations est complète. On peut donc conclure que les trois autres personnes ont démissionné. Si un dépôt tardait à envoyer ses dossiers, il faudrait vérifier ces trois cas.",
+    "Dans le jeu, chaque départ correspond à une mutation ou à une démission. La liste des mutations est complète. On peut donc conclure que les trois autres personnes ont démissionné. Si un dépôt tardait à envoyer ses dossiers, il faudrait vérifier ces trois cas. Au travail, vérifiez que vous avez le droit de croiser les dossiers. Les chiffres suffisent à Jo. Omettez les numéros de badge dans le rapport.",
   surveyTitle: "Qui n’a pas pu se faire entendre ?",
   surveyNote:
     "Des horaires élargis aideraient les 60 personnes sans accès. Une relance pourrait toucher les deux qui avaient accès sans répondre. Aucune mesure ne touche les personnes déjà parties. Proposez-leur un entretien confidentiel et résumez les thèmes sans identifier personne.",

@@ -640,7 +640,7 @@ messages.es = {
     "El turno de día perdió al 20 % del equipo y el de noche al 10 %. Al restar obtienes una diferencia de 10 puntos porcentuales. Al dividir ves que la proporción fue el doble de día. Indica siempre la referencia.",
   qualityTitle: "¿Qué significa que falte un registro?",
   qualityNote:
-    "En el juego solo hay traslados y renuncias, y todos los traslados están registrados. Por eso puedes clasificar los otros tres casos como renuncias. Si un depósito se retrasara en enviar sus registros, habría que verificar esos tres casos.",
+    "En el juego solo hay traslados y renuncias, y todos los traslados están registrados. Por eso puedes clasificar los otros tres casos como renuncias. Si un depósito se retrasara en enviar sus registros, habría que verificar esos tres casos. En el trabajo, comprueba que tienes permiso para cruzar los registros. A Jo le bastan las cifras. Omite los números de identificación en el informe.",
   surveyTitle: "¿Qué voces faltan?",
   surveyNote:
     "Ampliar el horario ayudaría a las 60 personas sin acceso. Un recordatorio podría llegar a las dos que podían responder y no lo hicieron. Ninguna medida llega a quienes se fueron. Ofréceles una conversación confidencial y resume los temas sin identificar a nadie.",

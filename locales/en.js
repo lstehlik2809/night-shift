@@ -633,7 +633,7 @@ messages.en = {
     "Day lost 20% of its crew and Night lost 10%. Subtract to get the gap of 10 percentage points. Divide to see that Day lost twice the share. Always say which crew you’re using as the starting point.",
   qualityTitle: "When can you trust a missing record?",
   qualityNote:
-    "Here every departure was either a transfer or a resignation, and every transfer was recorded. That’s why you could classify the remaining three. If one depot sent its records late, those three would still need checking.",
+    "Here every departure was either a transfer or a resignation, and every transfer was recorded. That’s why you could classify the remaining three. If one depot sent its records late, those three would still need checking. At work, check that you have permission to link the records. Jo needs the counts. Keep badge numbers out of her report.",
   surveyTitle: "Whose voices are missing?",
   surveyNote:
     "Longer kiosk hours could reach the 60 who had no access. A reminder could reach the two who had access but didn’t reply. Neither change reaches people who left. Offer them a private way to talk and report themes without identifying anyone.",

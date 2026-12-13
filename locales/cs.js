@@ -629,7 +629,7 @@ messages.cs = {
     "Z denní směny odešlo 20 % lidí, z noční 10 %. Odečtením zjistíš rozdíl 10 procentních bodů. Vydělením zjistíš, že na denní byl podíl odchodů dvakrát vyšší. Vždy řekni, s čím srovnáváš.",
   qualityTitle: "Kdy se dá věřit tomu, co v datech chybí?",
   qualityNote:
-    "Ve hře existují jen dvě možnosti, přesun a výpověď. Seznam přesunů je úplný. Jen díky tomu můžeš zbývající tři lidi zařadit mezi výpovědi. Kdyby jedno depo poslalo doklady pozdě, musely by se tyto případy ještě ověřit.",
+    "Ve hře existují jen dvě možnosti, přesun a výpověď. Seznam přesunů je úplný. Jen díky tomu můžeš zbývající tři lidi zařadit mezi výpovědi. Kdyby jedno depo poslalo doklady pozdě, musely by se tyto případy ještě ověřit. V práci si před propojením záznamů ověř, že k tomu máš oprávnění. Jo stačí počty, čísla průkazů nepotřebuje.",
   surveyTitle: "Čí hlas v průzkumu chybí?",
   surveyNote:
     "Delší provoz kiosku by pomohl 60 lidem bez přístupu. Připomínka by mohla oslovit ty dva, kteří měli přístup, ale neodpověděli. Ani jedno nepomůže lidem, kteří už odešli. Těm nabídni důvěrný rozhovor a shrň témata tak, aby nikoho nešlo poznat.",

@@ -637,7 +637,7 @@ messages.de = {
     "Tagsüber gingen 20 % des Teams, nachts 10 %. Ziehst du die Anteile voneinander ab, erhältst du 10 Prozentpunkte. Teilst du 20 durch 10, siehst du, dass der Anteil tagsüber doppelt so hoch war. Nenne immer die Vergleichsgruppe.",
   qualityTitle: "Was bedeutet ein fehlender Beleg?",
   qualityNote:
-    "Im Spiel gibt es nur Versetzungen und Kündigungen. Alle Versetzungen sind erfasst. Deshalb kannst du die übrigen drei Fälle als Kündigungen zählen. Hätte ein Depot seine Belege verspätet geliefert, müsstest du diese Fälle noch prüfen.",
+    "Im Spiel gibt es nur Versetzungen und Kündigungen. Alle Versetzungen sind erfasst. Deshalb kannst du die übrigen drei Fälle als Kündigungen zählen. Hätte ein Depot seine Belege verspätet geliefert, müsstest du diese Fälle noch prüfen. Prüfe in der Praxis zuerst, ob du die Daten verknüpfen darfst. Jo braucht nur die Zahlen. Lass die Ausweisnummern aus dem Bericht.",
   surveyTitle: "Wessen Stimme fehlt?",
   surveyNote:
     "Längere Öffnungszeiten helfen den 60 Personen ohne Zugang. Eine Erinnerung erreicht vielleicht die zwei, die trotz Zugang nicht geantwortet haben. Wer die Schicht verlassen hat, wird so nicht erreicht. Biete ihnen vertrauliche Gespräche an und fasse die Themen so zusammen, dass niemand erkennbar ist.",
